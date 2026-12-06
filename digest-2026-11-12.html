@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Sector Intelligence Digest — 12 November 2026 · Group Technology Architecture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Hanken+Grotesk:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f6f3ec;
+    --paper-2:#efeae0;
+    --ink:#1b2a3a;
+    --ink-soft:#42546a;
+    --navy:#1b3a5c;
+    --navy-deep:#142c45;
+    --red:#c8102e;
+    --red-deep:#9c0c23;
+    --amber:#b7791f;
+    --slate:#64748b;
+    --line:#d9d2c4;
+    --line-strong:#c3baa8;
+    --card:#fffdf8;
+    --shadow:0 1px 0 rgba(20,44,69,.04), 0 8px 24px -16px rgba(20,44,69,.35);
+    --serif:'Fraunces',Georgia,serif;
+    --sans:'Hanken Grotesk',system-ui,sans-serif;
+    --mono:'IBM Plex Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:130px}
+  body{
+    font-family:var(--sans);
+    color:var(--ink);
+    background-color:var(--paper);
+    background-image:
+      radial-gradient(circle at 12% -10%, rgba(27,58,92,.05), transparent 40%),
+      radial-gradient(circle at 100% 0%, rgba(200,16,46,.04), transparent 35%);
+    background-attachment:fixed;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.5;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.03'/%3E%3C/svg%3E");
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px;position:relative;z-index:2}
+
+  /* ---------- MASTHEAD ---------- */
+  .masthead{padding:34px 0 22px;border-bottom:3px double var(--navy)}
+  .brandline{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+  .brand{font-family:var(--mono);font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--navy);font-weight:600}
+  .brand .mark{color:var(--red)}
+  .brand .co{font-size:1.5em}
+  .issue{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--ink-soft)}
+  h1.title{
+    font-family:var(--serif);font-weight:600;font-size:clamp(38px,6.5vw,76px);
+    line-height:.95;letter-spacing:-.02em;color:var(--navy-deep);margin:14px 0 10px;
+    font-optical-sizing:auto;
+  }
+  .title .em{font-style:italic;color:var(--red)}
+  .dateline{display:flex;gap:18px;flex-wrap:wrap;font-family:var(--mono);font-size:12px;color:var(--ink-soft);letter-spacing:.04em}
+  .dateline b{color:var(--navy);font-weight:600}
+
+  /* ---------- STICKY NAV ---------- */
+  .nav{position:sticky;top:0;z-index:40;background:rgba(246,243,236,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-strong)}
+  .nav-inner{max-width:1180px;margin:0 auto;padding:9px 28px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  .nav a{font-family:var(--mono);font-size:11px;letter-spacing:.03em;text-decoration:none;color:var(--ink-soft);
+    padding:5px 9px;border-radius:6px;display:inline-flex;align-items:center;gap:6px;transition:.15s;white-space:nowrap}
+  .nav a:hover{background:var(--paper-2);color:var(--navy)}
+  .nav a .ct{font-weight:600;color:var(--navy);font-size:10px;background:var(--paper-2);padding:1px 5px;border-radius:20px}
+  .nav a.reds{color:var(--red);font-weight:600}
+  .nav a.reds .dot{width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 0 3px rgba(200,16,46,.15)}
+  .nav-sep{flex:1}
+
+  section{padding:38px 0;border-bottom:1px solid var(--line)}
+  .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--red);font-weight:600;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+  .kicker::after{content:"";flex:1;height:1px;background:var(--line-strong)}
+
+  /* ---------- HERO (pattern + diff) ---------- */
+  .hero{display:grid;grid-template-columns:1.15fr 1fr;gap:42px;align-items:start}
+  .pattern .ph{font-family:var(--serif);font-size:clamp(24px,3vw,34px);line-height:1.12;color:var(--navy-deep);font-weight:600;margin-bottom:16px;letter-spacing:-.01em}
+  .pattern .ph .teeth{color:var(--red);font-style:italic}
+  .pattern p{font-size:16.5px;color:var(--ink-soft);margin-bottom:14px;max-width:54ch}
+  .pattern p strong{color:var(--navy);font-weight:700}
+  .pattern .ag-take{border-left:3px solid var(--red);padding:8px 0 8px 16px;font-size:15.5px;color:var(--ink)}
+  .pattern .ag-take b{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--red);display:block;margin-bottom:4px}
+
+  .diff h3{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--navy);margin-bottom:14px;font-weight:600}
+  .diff-list{display:flex;flex-direction:column;gap:11px}
+  .diff-item{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:12px 14px;box-shadow:var(--shadow)}
+  .diff-states{display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:11px;margin-bottom:5px;flex-wrap:wrap}
+  .st{padding:2px 7px;border-radius:5px;letter-spacing:.02em}
+  .st.old{background:var(--paper-2);color:var(--slate)}
+  .st.new{background:rgba(200,16,46,.1);color:var(--red-deep);font-weight:600}
+  .arrow{color:var(--red);font-weight:700}
+  .diff-topic{font-weight:700;font-size:13.5px;color:var(--navy-deep)}
+  .diff-detail{font-size:13px;color:var(--ink-soft);margin-top:3px}
+
+  /* ---------- ACTION REQUIRED ---------- */
+  .action-band{background:linear-gradient(180deg,var(--navy-deep),var(--navy));color:#fff;border-radius:14px;padding:26px 28px;box-shadow:0 20px 50px -28px rgba(20,44,69,.7)}
+  .action-band .kicker{color:#ff8a98}
+  .action-band .kicker::after{background:rgba(255,255,255,.18)}
+  .action-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px;margin-bottom:4px}
+  .action-head h2{font-family:var(--serif);font-size:26px;font-weight:600;letter-spacing:-.01em}
+  .action-sub{font-family:var(--mono);font-size:11px;color:rgba(255,255,255,.6);letter-spacing:.05em}
+  .actions{margin-top:18px;display:flex;flex-direction:column;gap:12px}
+  .act{display:grid;grid-template-columns:auto 1fr;gap:16px;padding:16px 18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-left:4px solid var(--red);border-radius:10px}
+  .act .num{font-family:var(--serif);font-size:30px;color:rgba(255,255,255,.35);line-height:1;font-weight:600}
+  .act h4{font-size:15.5px;font-weight:700;margin-bottom:7px;line-height:1.3}
+  .act .domain-tag{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#ffb3bd}
+  .act .sug{font-size:13.5px;color:rgba(255,255,255,.82);margin:6px 0 10px}
+  .act .sug b{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#ff8a98;font-weight:600}
+  .act .meta-row{display:flex;gap:22px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;color:rgba(255,255,255,.55)}
+  .act .meta-row span b{color:#fff;font-weight:600}
+
+  /* ---------- FILTER BAR ---------- */
+  .filterbar{position:sticky;top:42px;z-index:30;background:rgba(246,243,236,.94);backdrop-filter:blur(8px);
+    border:1px solid var(--line-strong);border-radius:12px;padding:12px 16px;margin:30px 0 0;
+    display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+  .fgroup{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  .flabel{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--slate);margin-right:2px}
+  .chip{font-family:var(--mono);font-size:11px;letter-spacing:.02em;border:1px solid var(--line-strong);background:var(--card);
+    color:var(--ink-soft);padding:5px 11px;border-radius:20px;cursor:pointer;transition:.15s;user-select:none}
+  .chip:hover{border-color:var(--navy);color:var(--navy)}
+  .chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .chip.sev-crit.on{background:var(--red);border-color:var(--red)}
+  .chip.sev-watch.on{background:var(--amber);border-color:var(--amber)}
+  .chip.sev-fyi.on{background:var(--slate);border-color:var(--slate)}
+  .chip .sw{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:middle}
+  .sw.crit{background:var(--red)} .sw.watch{background:var(--amber)} .sw.fyi{background:var(--slate)}
+  .toggle{margin-left:auto;display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;color:var(--ink-soft);cursor:pointer}
+  .toggle input{appearance:none;width:34px;height:19px;background:var(--line-strong);border-radius:20px;position:relative;cursor:pointer;transition:.2s}
+  .toggle input::after{content:"";position:absolute;width:15px;height:15px;background:#fff;border-radius:50%;top:2px;left:2px;transition:.2s}
+  .toggle input:checked{background:var(--red)}
+  .toggle input:checked::after{left:17px}
+
+  /* ---------- DOMAIN SECTIONS / CARDS ---------- */
+  .dom-head{display:flex;align-items:baseline;gap:14px;margin-bottom:20px}
+  .dom-num{font-family:var(--serif);font-size:44px;font-weight:600;color:var(--line-strong);line-height:.8}
+  .dom-titleblock h2{font-family:var(--serif);font-size:26px;font-weight:600;color:var(--navy-deep);letter-spacing:-.01em;line-height:1.05}
+  .dom-titleblock .dcount{font-family:var(--mono);font-size:11px;color:var(--slate);letter-spacing:.06em;margin-top:3px}
+
+  .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:18px 20px;box-shadow:var(--shadow);
+    position:relative;display:flex;flex-direction:column;transition:transform .15s, box-shadow .15s;border-left-width:4px}
+  .card:hover{transform:translateY(-2px);box-shadow:0 14px 34px -20px rgba(20,44,69,.5)}
+  .card.crit{border-left-color:var(--red)}
+  .card.watch{border-left-color:var(--amber)}
+  .card.fyi{border-left-color:var(--slate)}
+  .card .sevtag{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;
+    text-transform:uppercase;font-weight:600;margin-bottom:9px;align-self:flex-start}
+  .card.crit .sevtag{color:var(--red)} .card.watch .sevtag{color:var(--amber)} .card.fyi .sevtag{color:var(--slate)}
+  .sevtag .pip{width:9px;height:9px;border-radius:50%}
+  .crit .pip{background:var(--red)} .watch .pip{background:var(--amber)} .fyi .pip{background:var(--slate)}
+  .card h3{font-size:16px;font-weight:700;line-height:1.28;color:var(--navy-deep);margin-bottom:10px}
+  .card .src{font-family:var(--mono);font-size:11px;margin-bottom:12px}
+  .card .src a{color:var(--navy);text-decoration:none;border-bottom:1px dotted var(--line-strong)}
+  .card .src a:hover{color:var(--red);border-color:var(--red)}
+  .card .why{margin-top:auto;background:var(--paper);border-radius:8px;padding:11px 13px;font-size:13.5px;color:var(--ink-soft)}
+  .card .why .wl{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--navy);font-weight:600;display:block;margin-bottom:4px}
+  .card .why b{color:var(--navy);font-weight:700}
+  .tag-fact{font-family:var(--mono);font-size:9.5px;background:rgba(27,58,92,.1);color:var(--navy);padding:1px 5px;border-radius:4px;letter-spacing:.05em;text-transform:uppercase;font-weight:600}
+  .tag-assum{font-family:var(--mono);font-size:9.5px;background:rgba(183,121,31,.14);color:var(--amber);padding:1px 5px;border-radius:4px;letter-spacing:.05em;text-transform:uppercase;font-weight:600}
+  .tag-inf{font-family:var(--mono);font-size:9.5px;background:rgba(100,116,139,.16);color:var(--slate);padding:1px 5px;border-radius:4px;letter-spacing:.05em;text-transform:uppercase;font-weight:600}
+  .card.full{grid-column:1/-1}
+
+  /* compliance table inside gov card */
+  table.compliance{width:100%;border-collapse:collapse;margin:6px 0 12px;font-size:12.5px}
+  table.compliance th{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;text-align:left;
+    color:var(--slate);border-bottom:1.5px solid var(--line-strong);padding:7px 10px;font-weight:600}
+  table.compliance td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  table.compliance tr:last-child td{border-bottom:none}
+  .badge{font-family:var(--mono);font-size:10px;font-weight:600;padding:2px 8px;border-radius:20px;letter-spacing:.04em;white-space:nowrap}
+  .b-live{background:rgba(200,16,46,.12);color:var(--red-deep)}
+  .b-def{background:var(--paper-2);color:var(--slate)}
+  .b-new{background:rgba(27,58,92,.12);color:var(--navy)}
+
+  /* ---------- RADAR ---------- */
+  .radar{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 4px}
+  .radar .ritem{display:grid;grid-template-columns:auto 1fr;gap:14px;padding:13px 16px;border-bottom:1px solid var(--line)}
+  .radar .ritem:last-child{border-bottom:none}
+  .radar .rdot{width:9px;height:9px;border-radius:50%;background:var(--slate);margin-top:6px}
+  .radar .rtext{font-size:14px;color:var(--ink-soft)}
+  .radar .rtext b{color:var(--navy-deep);font-weight:700}
+  .radar .rtext .nt{display:block;font-family:var(--mono);font-size:11px;color:var(--slate);margin-top:4px;letter-spacing:.02em}
+
+  .empty{display:none;text-align:center;padding:40px;font-family:var(--mono);font-size:13px;color:var(--slate)}
+  .empty-dom{grid-column:1/-1;font-family:var(--mono);font-size:12px;color:var(--slate);background:var(--paper);border:1px dashed var(--line-strong);border-radius:10px;padding:18px 16px;text-align:center;letter-spacing:.02em}
+
+  /* ---------- LEGEND + FOOTER ---------- */
+  .legend{display:flex;gap:28px;flex-wrap:wrap;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:16px 22px}
+  .legend .li{display:flex;gap:9px;align-items:flex-start;font-size:13px;color:var(--ink-soft);max-width:240px}
+  .legend .pip{width:11px;height:11px;border-radius:50%;margin-top:4px;flex:none}
+  .legend .li b{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--navy)}
+  footer{padding:34px 0 60px}
+  footer .src-line{font-family:var(--mono);font-size:11px;color:var(--slate);line-height:1.9;letter-spacing:.02em}
+  footer .colophon{margin-top:18px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--navy);border-top:1px solid var(--line);padding-top:16px}
+  footer .colophon .mark{color:var(--red)}
+
+  /* ---------- ALERT BANNER ---------- */
+  .pub-alert{background:rgba(200,16,46,.08);border:1px solid var(--red);border-left:4px solid var(--red);border-radius:10px;padding:14px 18px;margin:0 0 6px;font-size:13.5px;color:var(--ink)}
+  .pub-alert b{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--red-deep);display:block;margin-bottom:5px}
+
+  .reveal{opacity:0;transform:translateY(14px);animation:rise .6s cubic-bezier(.2,.7,.2,1) forwards}
+  @keyframes rise{to{opacity:1;transform:none}}
+
+  @media(max-width:860px){
+    .hero{grid-template-columns:1fr;gap:32px}
+    .cards{grid-template-columns:1fr}
+    .act{grid-template-columns:1fr}
+    .act .num{display:none}
+    h1.title{font-size:44px}
+    .filterbar{top:40px}
+  }
+  @media print{
+    .nav,.filterbar,body::before{display:none}
+    .card,.act,.diff-item{break-inside:avoid;box-shadow:none}
+    body{background:#fff}
+  }
+</style>
+</head>
+<body>
+
+<!-- MASTHEAD -->
+<header class="masthead">
+  <div class="wrap">
+    <div class="brandline">
+      <div class="brand"><span class="mark">&#9648;</span> <span class="co">Group</span> &middot; Technology Architecture</div>
+      <div class="issue">ISSUE #103 &middot; 2 DOMAINS &middot; 4 ITEMS</div>
+    </div>
+    <h1 class="title">Daily Sector <span class="em">Intelligence</span> Digest</h1>
+    <div class="dateline">
+      <span><b>Thursday, 12 November 2026</b></span>
+      <span>4 primary items &middot; 3 critical &middot; 1 watch</span>
+      <span>7 open decisions &middot; IBM Aspera Faspex federal deadline today &middot; Barracuda ESG due tomorrow</span>
+      <span>~5 min read</span>
+    </div>
+  </div>
+</header>
+
+
+<!-- STICKY NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#sec">Security &amp; Resilience <span class="ct">3</span></a>
+    <a href="#platform">Platform &amp; Cloud <span class="ct">1</span></a>
+    <a href="#radar">Radar <span class="ct">5</span></a>
+    <span class="nav-sep"></span>
+    <a href="archive.html">Past editions &#8599;</a>
+    <a href="#action" class="reds"><span class="dot"></span> 7 need action</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <div class="pub-alert" style="margin-top:26px">
+    <b>&#9888; Live site not updated this run</b>
+    Web publishing could not complete again this session, so <a href="https://digest.blackbox.icu/">https://digest.blackbox.icu/</a> was not refreshed &mdash; it still shows <b>Issue #82 (3 October)</b>, now <b>twenty-one editions behind</b> (#83&ndash;#103). The blocker is unchanged from the corrected diagnosis: this is a scheduled <em>cloud</em> run, and the cloud egress git proxy refuses the push because <span style="font-family:var(--mono)">vbahar2014-ux/work</span> is not in the session&rsquo;s authorised &ldquo;source&rdquo; repository set (HTTP 403) &mdash; so a PAT in <span style="font-family:var(--mono)">gh_token.txt</span> does not help, and no <span style="font-family:var(--mono)">add_repo</span> tool is available in this session. The device-VM path is also down this run: the computer&rsquo;s shell had <b>no network at all</b> (n8n <span style="font-family:var(--mono)">localhost:5678</span>, <span style="font-family:var(--mono)">api.github.com</span> and the live site all returned no response), and the bridge to the computer dropped repeatedly. This Issue #103, its HTML / Markdown editions and the updated archive are saved to the project folder and delivered by e-mail and Slack. <b>To restore the live site, one of:</b> (1) add <span style="font-family:var(--mono)">vbahar2014-ux/work</span> to this session&rsquo;s authorised source repositories (claude.ai &rarr; Settings &rarr; Capabilities) so the cloud push is allowed; (2) with the computer and n8n online, run the n8n &ldquo;GitHub Push&rdquo; workflow (<span style="font-family:var(--mono)">BAZBpmqMpMjMbnIM</span>); or (3) push the #83&ndash;#103 backlog (<span style="font-family:var(--mono)">index.html</span> + <span style="font-family:var(--mono)">archive.html</span> + the dated editions) manually so Cloudflare Pages redeploys.
+  </div>
+
+    <!-- HERO: EXECUTIVE BRIEF + PATTERN + DIFF -->
+  <section class="hero reveal" style="border-bottom:1px solid var(--line)">
+    <div class="pattern">
+      <div class="kicker">&#9889; Executive Brief &amp; Pattern of the Day</div>
+      <div class="ph">The security cluster meets the patch load &mdash; and the live edge is the <span class="teeth">identity and messaging plane.</span></div>
+      <p><strong>Executive brief.</strong> Microsoft shipped a <strong>record November Patch Tuesday &mdash; roughly 1,094 CVEs on 10 November</strong> &mdash; whose single actively-exploited zero-day sits in Outlook (<strong>CVE-2026-124194</strong>, an NTLMv2-hash leak CISA added to KEV the same day), alongside critical RCEs in Windows Search, LDAP and Schannel. The same 10 November CISA batch flagged a <strong>Barracuda email-gateway chain that turns an unauthenticated request into root</strong> (CVE-2026-116606 + CVE-2026-111560, federal deadline 13 November, public exploit) and escalated <strong>Chrome&rsquo;s eighth 2026 zero-day to KEV</strong> (CVE-2026-125350). Yesterday&rsquo;s IBM Aspera Faspex deadline (CVSS 9.8) falls <strong>today</strong>, and the VMware ESX and Brotli federal cliffs are now overdue.</p>
+      <p>The through-line of the week &mdash; exploitation moving up into the control and transfer planes &mdash; now lands squarely on the layer that <strong>authenticates users and moves their data</strong>: mail gateways (Barracuda), Outlook / NTLM, SSH, and managed file transfer (Aspera). Because the fresh material is security- and patch-weighted, the edition over-indexes on Security &amp; Operational Resilience and Platform by design, not by padding; sovereignty, AI, data centres, networking and the Turkish sector produced no new card-level event and sit in Radar and the carried decisions.</p>
+      <div class="ag-take">
+        <b>For Group</b>
+        Patch / isolate the internet-facing items on their clocks &mdash; <strong>IBM Aspera Faspex today</strong>, <strong>Barracuda ESG by 13 November</strong>, the <strong>Outlook zero-day now</strong>; prove per-asset closure on the overdue federal cluster (ESX, Brotli, WordPress, SonicWall, GitLab); and <strong>triage the ~1,094 CVEs by exploitability and exposure</strong> &mdash; internet-facing identity / transfer nodes first &mdash; rather than by CVSS or by trying to clear the whole release at once.
+      </div>
+    </div>
+
+    <div class="diff">
+      <h3>&#128260; What&rsquo;s changed since Issue #102 (11 Nov)</h3>
+      <div class="diff-list">
+        <div class="diff-item">
+          <div class="diff-states"><span class="st old">T&minus;1 (tomorrow)</span><span class="arrow">&rarr;</span><span class="st new">due TODAY (T&minus;0)</span></div>
+          <div class="diff-topic">IBM Aspera Faspex CVE-2026-123218</div>
+          <div class="diff-detail">The CISA-KEV remediation deadline for the CVSS-9.8 managed-file-transfer authorization flaw is <b>12 November &mdash; today</b>. Upgrade to 5.0.19 PL1 and remove internet exposure now; there is no further grace. [Fact]</div>
+        </div>
+        <div class="diff-item">
+          <div class="diff-states"><span class="st old">Radar &middot; not KEV-listed</span><span class="arrow">&rarr;</span><span class="st new">KEV &middot; Act</span></div>
+          <div class="diff-topic">Chrome 8th 2026 zero-day CVE-2026-125350</div>
+          <div class="diff-detail">The use-after-free in Chrome&rsquo;s XML component, carried as a Radar signal at #102, was <b>added to CISA KEV on 10 November</b> (federal date 24 Nov), confirming active exploitation. Confirm managed Chrome / Chromium auto-update and forced restart. [Fact]</div>
+        </div>
+        <div class="diff-item">
+          <div class="diff-states"><span class="st old">not present</span><span class="arrow">&rarr;</span><span class="st new">fresh: unauth &rarr; root, due 13 Nov</span></div>
+          <div class="diff-topic">Barracuda ESG chain (CVE-2026-116606 + -111560)</div>
+          <div class="diff-detail">CISA added two Barracuda flaws to KEV on 10 November; chained, an unauthenticated attacker restores a crafted backup and runs commands as <b>root</b> on the email gateway. Public exploit code exists; federal deadline <b>13 November</b>. [Fact]</div>
+        </div>
+        <div class="diff-item">
+          <div class="diff-states"><span class="st old">not present</span><span class="arrow">&rarr;</span><span class="st new">fresh: ~1,094 CVEs, 1 exploited</span></div>
+          <div class="diff-topic">Record November Patch Tuesday (10 Nov)</div>
+          <div class="diff-detail">Microsoft&rsquo;s largest-ever monthly release (~1,094 CVEs) carried one actively-exploited zero-day &mdash; <b>Outlook CVE-2026-124194</b> (NTLMv2-hash leak, also KEV-listed 10 Nov) &mdash; plus critical RCEs in Windows Search, LDAP and Schannel. [Fact]</div>
+        </div>
+        <div class="diff-item">
+          <div class="diff-states"><span class="st old">due today (T&minus;0)</span><span class="arrow">&rarr;</span><span class="st new">OVERDUE</span></div>
+          <div class="diff-topic">VMware ESX CVE-2026-41709</div>
+          <div class="diff-detail">The WARP PANDA logging-evasion flaw&rsquo;s US federal deadline was 11 November and has now passed. The external pacing is gone; prove ESX fixed builds and immutable off-host syslog per host rather than assume closure. [Fact]</div>
+        </div>
+        <div class="diff-item">
+          <div class="diff-states"><span class="st old">T&minus;21</span><span class="arrow">&rarr;</span><span class="st new">T&minus;20</span></div>
+          <div class="diff-topic">EU AI Act Art. 50(2) marking</div>
+          <div class="diff-detail">The 2 December 2026 machine-readable content-marking deadline for pre-existing generative AI is now <b>20 days out</b>. The Digital Omnibus proposal would defer it to 2 Feb 2027 but is not yet law &mdash; execute to the 2 Dec date. [Fact]</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+    <!-- ACTION REQUIRED -->
+  <section id="action" style="border:none;padding-top:34px">
+    <div class="action-band reveal">
+      <div class="kicker">Decisions &amp; Actions</div>
+      <div class="action-head">
+        <h2>Seven open decisions &mdash; IBM Aspera Faspex&rsquo;s federal deadline is today (T&minus;0), the Barracuda email-gateway chain is due tomorrow (13 Nov), the exploited Outlook zero-day needs the Office update now, and VMware ESX, Brotli, WordPress and GitLab remain overdue.</h2>
+        <span class="action-sub">7 open decisions &middot; Aspera T&minus;0 &middot; Barracuda T&minus;1 &middot; Outlook zero-day live &middot; Chrome now KEV &middot; four overdue &middot; verify closure, do not assume it</span>
+      </div>
+      <div class="actions">
+        <div class="act">
+          <div class="num">01</div>
+          <div>
+            <span class="domain-tag">Security &amp; Operational Resilience &middot; CARRIED (#102) &middot; CISA KEV 9 Nov &middot; CVSS 9.8 &middot; DEADLINE TODAY (T&minus;0)</span>
+            <h4>Patch IBM Aspera Faspex (CVE-2026-123218) &mdash; managed file transfer, KEV-listed, due today</h4>
+            <div class="sug"><b>Suggested action &middot; </b> The CISA-KEV remediation deadline is now <b>T&minus;0</b> (12 Nov). The incorrect-authorization flaw (CVSS 9.8) in Aspera Faspex 5.0.0&ndash;5.0.19 lets a user escalate to full Faspex administrative privileges &mdash; managed file transfer is a partner-facing, high-value target (the MOVEit class). Inventory any Aspera Faspex across operating companies and suppliers, upgrade affected deployments to <b>5.0.19 PL1</b> (confirm faspex-core build 1ce4b13, Fix Pack 1), remove internet exposure, and review admin-role changes and transfer logs for abuse. Consequence of inaction: an actor gains administrative control of a file-transfer hub carrying inter-company and partner data, past its federal date.</div>
+            <div class="meta-row"><span>Owner: <b>Integration / MFT Platform + SecOps</b></span><span>By when: <b>today &mdash; CISA KEV remediation date (T&minus;0)</b></span></div>
+          </div>
+        </div>
+        <div class="act">
+          <div class="num">02</div>
+          <div>
+            <span class="domain-tag">Security &amp; Operational Resilience &middot; NEW &middot; CISA KEV 10 Nov &middot; CVSS 9.3 / 8.6 &middot; public exploit &middot; DEADLINE TOMORROW (13 Nov)</span>
+            <h4>Patch the Barracuda Email Security Gateway chain (CVE-2026-116606 + CVE-2026-111560) &mdash; unauthenticated path to root</h4>
+            <div class="sug"><b>Suggested action &middot; </b> Fresh: CISA added two Barracuda flaws to KEV on 10 November with a federal deadline of <b>13 November</b>. Chained, an unauthenticated attacker uses an authentication-bypass (CVE-2026-116606, CVSS 9.3) to restore a crafted backup and then OS-command-injection (CVE-2026-111560, CVSS 8.6, timezone field) to run commands as <b>root</b>; public exploit code exists and six Barracuda products are affected. Email security gateways sit at the mail perimeter and Barracuda ESG has a 2023 mass-exploitation precedent (persistent backdoors, no clean remediation). Inventory Barracuda ESG / appliances, patch to fixed builds, remove the admin interface from the internet, and hunt for signs of compromise. Consequence of inaction: unauthenticated remote root on a mail gateway &mdash; mailbox / credential compromise and a durable foothold.</div>
+            <div class="meta-row"><span>Owner: <b>Messaging / Email Security + SecOps (IR &amp; Threat Hunt)</b></span><span>By when: <b>by 13 Nov &mdash; CISA KEV remediation date (T&minus;1)</b></span></div>
+          </div>
+        </div>
+        <div class="act">
+          <div class="num">03</div>
+          <div>
+            <span class="domain-tag">Platform &amp; Cloud / Security &middot; NEW &middot; Patch Tuesday 10 Nov &middot; exploited zero-day &middot; CISA KEV 10 Nov</span>
+            <h4>Deploy the Office update for the exploited Outlook zero-day (CVE-2026-124194) and triage the record ~1,094-CVE November release</h4>
+            <div class="sug"><b>Suggested action &middot; </b> Microsoft&rsquo;s November Patch Tuesday (10 Nov) is its largest ever (~1,094 CVEs) and its only actively-exploited zero-day is <b>Outlook CVE-2026-124194</b> &mdash; unsafe external content leaks NTLMv2 hashes, enabling relay / credential theft / lateral movement; CISA added it to KEV the same day (federal date 24 Nov). Prioritise the Office update for the Outlook flaw now, then triage the critical RCEs &mdash; <b>Windows Search, LDAP and Schannel</b> &mdash; patching internet-facing and domain-controller-adjacent systems first. Given the volume, sequence by exploitability and exposure rather than raw CVSS. Consequence of inaction: an exploited Outlook flaw leaks domain credentials, and critical network-facing RCEs sit unpatched inside a release too large to clear by brute force.</div>
+            <div class="meta-row"><span>Owner: <b>Endpoint / M365 + Windows Platform + SecOps</b></span><span>By when: <b>Outlook update now (exploited); Search / LDAP / Schannel this cycle</b></span></div>
+          </div>
+        </div>
+        <div class="act">
+          <div class="num">04</div>
+          <div>
+            <span class="domain-tag">Security &amp; Operational Resilience &middot; CARRIED &middot; OVERDUE &middot; verify closure</span>
+            <h4>Prove per-asset closure of the overdue federal cluster &mdash; VMware ESX, Brotli, WordPress, SonicWall and GitLab</h4>
+            <div class="sug"><b>Suggested action &middot; </b> All carried, all past their federal dates, all with the external pacing gone. <b>VMware ESX (CVE-2026-41709)</b> &mdash; federal deadline 11 Nov passed; confirm fixed builds and immutable off-host syslog per host. <b>Brotli &lsquo;Node2Shell&rsquo; (CVE-2026-111497)</b> &mdash; overdue since 10 Nov; confirm every decode point patched / blocked / disabled and images rebuilt. <b>WordPress Core (CVE-2026-119977)</b> &mdash; overdue since 6 Nov; confirm the brand estate on 7.1.4 and hunt for pre-patch compromise. <b>SonicWall SSL-VPN (CVE-2026-19868)</b> &mdash; patch to 7.3.4-7013 / 8.2.3-8015 and review for SAML-bypass logins. <b>GitLab CI/CD RCE (CVE-2026-97229, CVSS 10)</b> &mdash; upgrade self-managed instances, rotate CI/CD tokens and runner secrets, hunt. Consequence of inaction: each is a still-open, actively-exploited unauthenticated or privileged route, now with no federal clock to pace it.</div>
+            <div class="meta-row"><span>Owner: <b>Virtualisation + Web/App Platform + CMS + Network Edge + DevOps + SecOps</b></span><span>By when: <b>immediate &mdash; all overdue vs their federal proxies</b></span></div>
+          </div>
+        </div>
+        <div class="act">
+          <div class="num">05</div>
+          <div>
+            <span class="domain-tag">Security &amp; Operational Resilience &middot; ESCALATED Radar&rarr;Act &middot; CISA KEV 10 Nov &middot; CVSS 8.8</span>
+            <h4>Confirm managed browser patching for Chrome&rsquo;s eighth 2026 zero-day (CVE-2026-125350) &mdash; now KEV-listed</h4>
+            <div class="sug"><b>Suggested action &middot; </b> The use-after-free in Chrome&rsquo;s XML component, carried as a Radar signal at #102, was <b>added to CISA KEV on 10 November</b> (federal date 24 Nov), confirming active exploitation &mdash; the eighth exploited Chrome zero-day of 2026. Confirm every managed Chrome / Chromium estate is auto-updated to the fixed build and that enterprise policy forces a restart to apply it; include the Cisco BroadWorks XXE flaw (CVE-2026-20320, same KEV batch, federal date 24 Nov) for any VoIP platform in scope. Consequence of inaction: a drive-by code-execution path on endpoints that have deferred the browser restart.</div>
+            <div class="meta-row"><span>Owner: <b>Endpoint / Workplace + (VoIP owners for BroadWorks) + SecOps</b></span><span>By when: <b>by 24 Nov (KEV); browser restart enforcement now</b></span></div>
+          </div>
+        </div>
+        <div class="act">
+          <div class="num">06</div>
+          <div>
+            <span class="domain-tag">Security &amp; Operational Resilience &middot; CARRIED (#102) &middot; Prepare &middot; RMM / MSP supply chain</span>
+            <h4>Close out N-able N-central exposure (&ldquo;Able2Shell&rdquo;, 33 zero-days) &mdash; validate and isolate</h4>
+            <div class="sug"><b>Suggested action &middot; </b> Carried from #102 and still open: a researcher disclosed 33 N-central zero-days with working PoC on 10 Nov; N-able took its Hosted N-central environment offline and urged on-prem customers to shut servers down. N-central is RMM software with privileged, agent-level reach into managed estates &mdash; a Kaseya-class blast radius. Finish determining within 24h whether any operating company or managed-service provider runs N-central; if so, follow N-able&rsquo;s shutdown / isolation guidance, pull the management plane off the internet, and review agent activity. In-the-wild exploitation beyond PoC is not yet confirmed, so this remains Prepare. Consequence of inaction: a compromised RMM is estate-wide, privileged and ships to every managed endpoint.</div>
+            <div class="meta-row"><span>Owner: <b>IT Operations / Endpoint + Vendor Management + SecOps</b></span><span>By when: <b>validate exposure within 24h; isolate if present</b></span></div>
+          </div>
+        </div>
+        <div class="act">
+          <div class="num">07</div>
+          <div>
+            <span class="domain-tag">Security &amp; Operational Resilience &middot; CARRIED (#97/#100) &middot; the standing stack &middot; verify closure</span>
+            <h4>Hold the carried stack &mdash; OpenSSH &ldquo;SSHhole&rdquo;, APT package-swap, Node-RED/Siemens OT RCE, the Ivanti/Cisco VPN edge, PHP2Shell/PAN-OS, Exchange EOL, and the Oracle/SAP/BeyondTrust bundle</h4>
+            <div class="sug"><b>Suggested action &middot; </b> No new escalation this window, but these remain open and unverified-closed. <b>OpenSSH &ldquo;SSHhole&rdquo; (CVE-2026-123158, KEV 9 Nov)</b> &mdash; upgrade musl / Alpine sshd to 10.6p2 or enforce PAM / keys-only and rebuild images. <b>Debian / Ubuntu APT package-swap RCE (CVE-2026-109518)</b> &mdash; keep updating APT fleet-wide, prefer HTTPS / signed mirrors, rebuild base images. <b>Node-RED CVE-2026-58115</b> (CVSS 10, exploited, Siemens SIMATIC Industrial OS) &mdash; inventory IT + OT, remove public reach, enforce <span style="font-family:var(--mono)">adminAuth</span>. <b>Ivanti Connect Secure + Cisco ASA/FTD</b> &mdash; patch remote-access edge, hunt. <b>PHP2Shell / PAN-OS</b> &mdash; remove mgmt planes from the internet. <b>Exchange 2016/2019</b> ESU ended &mdash; migrate to SE / M365. <b>Oracle CPU, SAP HotNews, BeyondTrust, Drupal Commerce</b> &mdash; patch-and-rotate internet-facing first. Consequence of inaction: each is a still-open unauthenticated or privileged route into containers, OT, remote access, ERP, PAM, mail or e-commerce.</div>
+            <div class="meta-row"><span>Owner: <b>Platform / Container Eng + OT/ICS + Network Edge + ERP/Basis + Messaging + PAM + SecOps</b></span><span>By when: <b>emergency for internet-facing; this cycle for the rest</b></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FILTER BAR -->
+  <div class="filterbar" id="filterbar">
+    <div class="fgroup">
+      <span class="flabel">Domain</span>
+      <span class="chip dom on" data-dom="all">All</span>
+      <span class="chip dom" data-dom="sec">Security &amp; Resilience</span>
+      <span class="chip dom" data-dom="platform">Platform &amp; Cloud</span>
+    </div>
+    <div class="fgroup">
+      <span class="flabel">Severity</span>
+      <span class="chip sev sev-crit on" data-sev="crit"><span class="sw crit"></span>Critical</span>
+      <span class="chip sev sev-watch on" data-sev="watch"><span class="sw watch"></span>Watch</span>
+      <span class="chip sev sev-fyi on" data-sev="fyi"><span class="sw fyi"></span>FYI</span>
+    </div>
+    <label class="toggle"><input type="checkbox" id="actionOnly">Action only</label>
+  </div>
+
+  <div id="grid"></div>
+  <div class="empty" id="empty">No items match the current filter.</div>
+
+    <!-- RADAR -->
+  <section id="radar">
+    <div class="kicker">&#128225; Radar &mdash; early &amp; longer-horizon signals</div>
+    <div class="radar">
+      <div class="ritem"><span class="rdot"></span><div class="rtext"><b>Enterprise &lsquo;agent orchestration&rsquo; consolidates into a control-plane market.</b> OpenAI Frontier (manage agents across vendors), Microsoft Agent 365 and Anthropic&rsquo;s enterprise push are converging on a single layer that registers, identifies and audits agents from any vendor &mdash; the choice that sets an enterprise&rsquo;s agent identity, audit and lock-in model. No single 24&ndash;48h event, but the category is hardening as Group stands up agentic workflows. <span class="nt">Next trigger: a dominant agent-orchestration / governance standard, or an AG-adopted platform&rsquo;s control-plane model &mdash; moves to an AI card.</span></div></div>
+      <div class="ritem"><span class="rdot"></span><div class="rtext"><b>Hyperscaler 2026 data-centre capex clears ~$700&ndash;725B as custom silicon advances.</b> Industry trackers put 2026 hyperscaler data-centre spend around $700&ndash;725B, with the custom-silicon inflection continuing (Meta&rsquo;s MTIA line, Nvidia&rsquo;s $2B Nebius commitment for ~5&nbsp;GW) against a hard power-grid constraint. Shapes Group&rsquo;s cloud-cost, GPU-availability and capacity-planning assumptions. <span class="nt">Next trigger: a capacity or power constraint, or a price signal, reaching Group&rsquo;s cloud regions.</span></div></div>
+      <div class="ritem"><span class="rdot"></span><div class="rtext"><b>EU AI Act Art. 50(2) marking is T&minus;20; a Digital Omnibus deferral is proposed but not law.</b> The 2 December 2026 machine-readable content-marking deadline for pre-existing generative AI (and a new Art. 5 prohibition the same day) is 20 days out. The Commission&rsquo;s Digital Omnibus proposal would move the pre-existing-GenAI marking date to 2 February 2027, but it is not adopted &mdash; execute to the binding 2 Dec date rather than bank an unlegislated deferral. <span class="nt">Next trigger: adoption of the Digital Omnibus deferral, or the first Art. 50 enforcement action.</span></div></div>
+      <div class="ritem"><span class="rdot"></span><div class="rtext"><b>KVKK activity keeps third-party / retail exposure live in T&uuml;rkiye.</b> The carried processor-side breach wave stands (16 of 26 recent breach notifications were at a data processor), and the Board&rsquo;s new principle decision on <b>loyalty programmes</b> (a six-month compliance window for data controllers) is directly relevant to Group&rsquo;s retail and loyalty operations and their vendor data-processing agreements. <span class="nt">Next trigger: a KVKK decision naming a Group opco or shared processor, or the loyalty-programme compliance clock reaching an operating company &mdash; moves to a tr card.</span></div></div>
+      <div class="ritem"><span class="rdot"></span><div class="rtext"><b>EU sovereign-cloud procurement hardens the &lsquo;sovereignty as a line item&rsquo; model.</b> The Commission&rsquo;s own &euro;180M sovereign-cloud framework (SEAL-2 / SEAL-3 levels; four EU providers, with Google reachable only indirectly via the Thales&ndash;Google S3NS joint venture) and the continuing Broadcom&ndash;VMware sovereignty test set the reference for what qualifies as &ldquo;sovereign&rdquo; &mdash; feeding Group&rsquo;s virtualisation TCO and sovereign-cloud options, including in T&uuml;rkiye. <span class="nt">Next trigger: an EU sovereignty qualification ruling, or a VMware licensing / portability change affecting Group contracts.</span></div></div>
+    </div>
+  </section>
+
+  <!-- LEGEND -->
+  <section style="border-bottom:none">
+    <div class="kicker">Severity Key</div>
+    <div class="legend">
+      <div class="li"><span class="pip" style="background:var(--red)"></span><span><b>Critical</b>Acts on a deadline or live threat — decide this cycle.</span></div>
+      <div class="li"><span class="pip" style="background:var(--amber)"></span><span><b>Watch</b>Material shift to factor into a model or roadmap.</span></div>
+      <div class="li"><span class="pip" style="background:var(--slate)"></span><span><b>FYI</b>Context worth knowing; no action implied.</span></div>
+      <div class="li"><span class="tag-fact" style="margin-top:2px">Fact</span><span style="margin-left:2px">Verified from source.</span></div>
+      <div class="li"><span class="tag-inf" style="margin-top:2px">Inference</span><span style="margin-left:2px">Editorial reading of the evidence.</span></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="src-line">
+      <strong style="color:var(--navy)">Sources &middot;</strong> CISA KEV Catalog (additions 10 Nov) &middot; SecurityOnline / BleepingComputer / The Hacker News (Barracuda ESG CVE-2026-116606 / -111560) &middot; Tenable / SOCRadar / The Register / TechRepublic (November 2026 Patch Tuesday &middot; Outlook CVE-2026-124194) &middot; IBM Security Bulletin / CISA (Aspera Faspex CVE-2026-123218) &middot; Google / CISA (Chrome CVE-2026-125350) &middot; Cisco PSIRT (BroadWorks CVE-2026-20320) &middot; Broadcom VMSA-2026-0006 &middot; Google Brotli / CISA &middot; SonicWall PSIRT &middot; GitLab / Shadowserver &middot; European Commission / EU AI Act &middot; KVKK &nbsp;&middot;&nbsp; <em>Issue #103 (Thursday, 12 November 2026) follows Issue #102 (11 November). The material change this window is a continued security cluster meeting the November patch load: Microsoft shipped a record ~1,094-CVE Patch Tuesday (10 Nov) whose only exploited zero-day is Outlook CVE-2026-124194 (NTLMv2-hash leak, KEV-listed 10 Nov), while CISA&rsquo;s 10 November batch added a Barracuda email-gateway chain (unauthenticated &rarr; root, due 13 Nov) and escalated Chrome&rsquo;s eighth 2026 zero-day (CVE-2026-125350) to KEV; yesterday&rsquo;s IBM Aspera Faspex deadline (CVSS 9.8) falls today, and VMware ESX and Brotli are now overdue. The edition publishes 4 primary items (Security &times;3, Platform &times;1) plus 5 Radar signals and 7 open Act decisions; because the fresh material was security- and patch-weighted, Security &amp; Operational Resilience carries three cards by design, not padding, and sovereignty, AI, data centres, networking and the Turkish sector produced no new card-level event and sit in Radar or the carried decisions. Fact / Inference are labelled on each item; dates, deadlines, versions, CVSS scores and KEV entries were verified against primary / vendor sources before publishing. Live-site note: web publishing could not complete again this run &mdash; this is a scheduled cloud run and the cloud git proxy refuses pushes to <span style="font-family:var(--mono)">vbahar2014-ux/work</span> (not an authorised source repository, HTTP 403), while the device VM had no network this run and the bridge dropped repeatedly &mdash; the twenty-first consecutive unpublished edition (#83&ndash;#103); the edition was delivered by e-mail and Slack and saved to the project folder, and a failure alert was sent.</em>
+    </div>
+    <div class="colophon"><span class="mark">&#9648;</span> Group &middot; Technology Architecture &middot; Daily Sector Intelligence Digest &middot; Issue #103</div>
+  </footer>
+
+
+</div>
+
+<script>
+const DOMAINS = [
+  {id:"sec",      num:"1", title:"Security & Operational Resilience"},
+  {id:"platform", num:"2", title:"Platform & Cloud Economics"},
+  {id:"gov",      num:"3", title:"Regulation & Compliance"},
+  {id:"ai",       num:"4", title:"AI & Agentic Systems"},
+  {id:"dc",       num:"5", title:"Infrastructure & Data Centers"},
+  {id:"sovereign",num:"6", title:"Data Sovereignty & Sovereign AI"},
+  {id:"net",      num:"7", title:"Connectivity & Networking"},
+  {id:"tr",       num:"8", title:"Turkish IT Sector"},
+  {id:"tech",     num:"9", title:"Technology & Sector Shifts"},
+];
+
+const ITEMS = [
+  {dom:"sec",sev:"crit",action:true,status:"act",evidence:"fact",title:"CISA added two Barracuda Email Security Gateway flaws to its KEV catalog on 10 November that chain into unauthenticated remote root. An authentication-bypass (CVE-2026-116606, CVSS 9.3) lets an attacker restore a crafted backup, and an OS-command-injection in the timezone field (CVE-2026-111560, CVSS 8.6) then runs commands as root; public exploit code exists and six Barracuda products are affected. The federal remediation deadline is 13 November.",src:"CISA KEV &middot; SecurityOnline &middot; BleepingComputer &middot; The Hacker News",url:"https://www.bleepingcomputer.com/news/security/barracuda-warns-of-critical-flaws-allowing-root-access-to-devices/",why:"<span class='tag-fact'>Fact</span> Both flaws were KEV-listed 10 Nov with a 13 Nov federal date and a working public exploit; chained they give unauthenticated root on the email gateway. <span class='tag-inf'>Inference</span> Email security gateways sit at Group&rsquo;s mail perimeter and Barracuda ESG carries a 2023 mass-exploitation precedent (China-nexus UNC4841, persistent backdoors, no clean remediation), so an exposed ESG is a credential- and mailbox-level foothold. <b>Act:</b> inventory Barracuda ESG / appliances, patch to fixed builds, remove the admin interface from the internet, and hunt for signs of compromise. <b>Owner:</b> Messaging / Email Security + SecOps (IR &amp; Threat Hunt). <b>Deadline:</b> 13 Nov (KEV, T&minus;1). <b>Next trigger:</b> Barracuda ESG exploitation IoCs in Group telemetry, or an ESG confirmed internet-reachable in the estate."},
+
+  {dom:"sec",sev:"crit",action:true,status:"act",evidence:"fact",title:"A cluster of US federal patch deadlines now brackets the estate. IBM Aspera Faspex (CVE-2026-123218, CVSS 9.8) &mdash; the incorrect-authorization flaw in the managed-file-transfer product that escalates a user to full Faspex admin &mdash; reaches its CISA-KEV remediation deadline today, 12 November (T&minus;0). The VMware ESX logging-evasion zero-day (CVE-2026-41709) passed its 11 November federal date yesterday and the Brotli &lsquo;Node2Shell&rsquo; decoder RCE (CVE-2026-111497) its 10 November date &mdash; both now overdue &mdash; alongside still-open WordPress Core (CVE-2026-119977), SonicWall SSL-VPN (CVE-2026-19868) and the CVSS-10 GitLab CI/CD RCE (CVE-2026-97229).",src:"CISA KEV &middot; IBM Security Bulletin &middot; Broadcom VMSA-2026-0006",url:"https://www.cisa.gov/known-exploited-vulnerabilities-catalog",why:"<span class='tag-fact'>Fact</span> Aspera Faspex is due today (12 Nov); ESX (11 Nov) and Brotli (10 Nov) are overdue, and WordPress, SonicWall and GitLab remain unresolved. <span class='tag-inf'>Inference</span> These sit across Group&rsquo;s transfer, virtualisation, web and build planes, where one unpatched or internet-reachable node is an estate-wide route and, with the federal pacing gone, closure must be proven per asset rather than assumed. <b>Act:</b> upgrade Faspex to 5.0.19 PL1 and remove internet exposure today; prove ESX fixed builds + immutable off-host syslog, every Brotli decode point patched / blocked / disabled, WordPress on 7.1.4, SonicWall on 7.3.4-7013 / 8.2.3-8015, and self-managed GitLab upgraded with CI/CD secrets rotated. <b>Owner:</b> Integration / MFT + Virtualisation + Web/App Platform + Network Edge + DevOps + SecOps. <b>Deadline:</b> Aspera today; the rest immediate (overdue). <b>Next trigger:</b> IoCs for any of these in Group telemetry, or any named asset still unpatched."},
+
+  {dom:"sec",sev:"watch",action:true,status:"prepare",evidence:"fact",title:"Chrome&rsquo;s eighth actively-exploited zero-day of 2026 was confirmed as exploited: the use-after-free in Chrome&rsquo;s XML component (CVE-2026-125350, CVSS 8.8), fixed on 9 November, was added to CISA&rsquo;s KEV catalog on 10 November with a 24 November federal date &mdash; escalating it from the Radar signal carried at #102. The same 10 November KEV batch also added a Cisco BroadWorks blind-XXE flaw (CVE-2026-20320) and a Microsoft Outlook NTLMv2-leak flaw (CVE-2026-124194, covered in the Platform item), concentrating on the browser, VoIP and mail-client endpoints.",src:"CISA KEV &middot; Google Chrome release &middot; Cisco PSIRT",url:"https://securityonline.info/cisa-kev-six-vulnerabilities-november-2026/",why:"<span class='tag-fact'>Fact</span> Chrome CVE-2026-125350 moved from &lsquo;fixed, not yet KEV&rsquo; at #102 to KEV-listed (exploited) on 10 Nov, federal date 24 Nov; BroadWorks CVE-2026-20320 is in the same batch. <span class='tag-inf'>Inference</span> Browser and client endpoints are Group&rsquo;s widest attack surface, and an exploited UAF turns a deferred browser restart into a drive-by code-execution path. <b>Prepare:</b> confirm managed Chrome / Chromium estates are auto-updated to the fixed build and that policy forces a restart; patch Cisco BroadWorks where VoIP is run. <b>Owner:</b> Endpoint / Workplace + (VoIP owners) + SecOps. <b>Next trigger:</b> Chrome exploitation IoCs on a Group endpoint, or a BroadWorks node found internet-reachable &mdash; moves to Act."},
+
+  {dom:"platform",sev:"crit",action:true,status:"act",evidence:"fact",title:"Microsoft&rsquo;s November 2026 Patch Tuesday (10 November) is its largest monthly release on record &mdash; roughly 1,094 CVEs &mdash; and carried a single actively-exploited zero-day: Outlook CVE-2026-124194, a spoofing / unsafe-external-content flaw that leaks NTLMv2 hashes, which CISA added to its KEV catalog the same day (federal date 24 November). The release also includes critical remote-code-execution flaws in Windows Search, LDAP and Schannel.",src:"Tenable &middot; SOCRadar &middot; The Register &middot; TechRepublic",url:"https://www.tenable.com/blog/microsoft-november-2026-patch-tuesday-addresses-1093-cves-cve-2026-124194",why:"<span class='tag-fact'>Fact</span> ~1,094 CVEs, one exploited zero-day (Outlook CVE-2026-124194, KEV 10 Nov), plus critical Windows Search / LDAP / Schannel RCEs. <span class='tag-inf'>Inference</span> M365 / Outlook is ubiquitous at Group and an NTLMv2 leak feeds relay, credential theft and lateral movement; the record volume is itself a platform patch-operations event &mdash; the estate cannot clear ~1,094 CVEs by raw CVSS, so triage must run on exploitability and exposure. <b>Act:</b> deploy the Office update for the Outlook zero-day now, then patch the Windows Search / LDAP / Schannel criticals on internet-facing and domain-controller-adjacent systems first. <b>Owner:</b> Endpoint / M365 + Windows Platform + SecOps. <b>Deadline:</b> Outlook now (exploited; KEV 24 Nov); criticals this cycle. <b>Next trigger:</b> Outlook CVE-2026-124194 exploitation IoCs, or a weaponised exploit for the Search / LDAP / Schannel RCEs."},
+];
+
+const SEVLABEL = {crit:"Critical",watch:"Watch",fyi:"FYI"};
+
+function govWhy(){
+  return `<div class="why">
+    <span class="wl">Why it matters for Group</span>
+    No gov card this edition &mdash; see the Radar signal on the EU AI Act Art. 50(2) marking deadline (T&minus;20).
+  </div>`;
+}
+
+function cardHTML(it){
+  const why = it.gov ? govWhy() : `<div class="why"><span class="wl">Why it matters for Group</span>${it.why}</div>`;
+  return `<div class="card ${it.sev} ${it.full?'full':''}" data-dom="${it.dom}" data-sev="${it.sev}" data-action="${it.action?1:0}">
+    <span class="sevtag"><span class="pip"></span>${SEVLABEL[it.sev]}</span>
+    <h3>${it.title}</h3>
+    <div class="src"><a href="${it.url}" target="_blank" rel="noopener">${it.src} &#8599;</a></div>
+    ${why}
+  </div>`;
+}
+
+function render(){
+  const grid = document.getElementById('grid');
+  grid.innerHTML = '';
+  DOMAINS.forEach(d=>{
+    const items = ITEMS.filter(i=>i.dom===d.id);
+    if(!items.length) return; // hide domains with zero items this edition
+    const sec = document.createElement('section');
+    sec.id = d.id; sec.dataset.section = d.id; sec.dataset.empty = "0";
+    sec.innerHTML = `
+      <div class="dom-head">
+        <div class="dom-num">${d.num}</div>
+        <div class="dom-titleblock">
+          <h2>${d.title}</h2>
+          <div class="dcount">${items.length} item${items.length>1?'s':''} &middot; <span class="visc">${items.length}</span> shown</div>
+        </div>
+      </div>
+      <div class="cards">${items.map(cardHTML).join('')}</div>`;
+    grid.appendChild(sec);
+  });
+  applyFilters();
+}
+
+const state = {dom:"all", sev:new Set(["crit","watch","fyi"]), actionOnly:false};
+
+function applyFilters(){
+  let anyVisible=false;
+  document.querySelectorAll('section[data-section]').forEach(sec=>{
+    let shown=0;
+    sec.querySelectorAll('.card').forEach(c=>{
+      const okDom = state.dom==="all" || c.dataset.dom===state.dom;
+      const okSev = state.sev.has(c.dataset.sev);
+      const okAct = !state.actionOnly || c.dataset.action==="1";
+      const vis = okDom && okSev && okAct;
+      c.style.display = vis?'':'none';
+      if(vis){shown++;anyVisible=true;}
+    });
+    sec.style.display = shown ? '' : 'none';
+    const v = sec.querySelector('.visc'); if(v) v.textContent = shown;
+  });
+  document.getElementById('empty').style.display = anyVisible?'none':'block';
+}
+
+document.querySelectorAll('.chip.dom').forEach(ch=>{
+  ch.addEventListener('click',()=>{
+    document.querySelectorAll('.chip.dom').forEach(x=>x.classList.remove('on'));
+    ch.classList.add('on');
+    state.dom = ch.dataset.dom;
+    applyFilters();
+  });
+});
+document.querySelectorAll('.chip.sev').forEach(ch=>{
+  ch.addEventListener('click',()=>{
+    const s = ch.dataset.sev;
+    if(state.sev.has(s)){state.sev.delete(s);ch.classList.remove('on');}
+    else{state.sev.add(s);ch.classList.add('on');}
+    applyFilters();
+  });
+});
+document.getElementById('actionOnly').addEventListener('change',e=>{
+  state.actionOnly = e.target.checked; applyFilters();
+});
+
+render();
+
+window.addEventListener('load',()=>{
+  document.querySelectorAll('.card').forEach((c,i)=>{
+    c.style.animation='rise .5s cubic-bezier(.2,.7,.2,1) forwards';
+    c.style.animationDelay=(Math.min(i,12)*0.035)+'s';
+    c.style.opacity=0;
+  });
+});
+</script>
+</body>
+</html>
