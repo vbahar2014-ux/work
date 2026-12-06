@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Sector Intelligence Digest — 20 October 2026 · Group Technology Architecture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Hanken+Grotesk:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f6f3ec;
+    --paper-2:#efeae0;
+    --ink:#1b2a3a;
+    --ink-soft:#42546a;
+    --navy:#1b3a5c;
+    --navy-deep:#142c45;
+    --red:#c8102e;
+    --red-deep:#9c0c23;
+    --amber:#b7791f;
+    --slate:#64748b;
+    --line:#d9d2c4;
+    --line-strong:#c3baa8;
+    --card:#fffdf8;
+    --shadow:0 1px 0 rgba(20,44,69,.04), 0 8px 24px -16px rgba(20,44,69,.35);
+    --serif:'Fraunces',Georgia,serif;
+    --sans:'Hanken Grotesk',system-ui,sans-serif;
+    --mono:'IBM Plex Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:130px}
+  body{
+    font-family:var(--sans);
+    color:var(--ink);
+    background-color:var(--paper);
+    background-image:
+      radial-gradient(circle at 12% -10%, rgba(27,58,92,.05), transparent 40%),
+      radial-gradient(circle at 100% 0%, rgba(200,16,46,.04), transparent 35%);
+    background-attachment:fixed;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.5;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.03'/%3E%3C/svg%3E");
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px;position:relative;z-index:2}
+
+  /* ---------- MASTHEAD ---------- */
+  .masthead{padding:34px 0 22px;border-bottom:3px double var(--navy)}
+  .brandline{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+  .brand{font-family:var(--mono);font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--navy);font-weight:600}
+  .brand .mark{color:var(--red)}
+  .brand .co{font-size:1.5em}
+  .issue{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--ink-soft)}
+  h1.title{
+    font-family:var(--serif);font-weight:600;font-size:clamp(38px,6.5vw,76px);
+    line-height:.95;letter-spacing:-.02em;color:var(--navy-deep);margin:14px 0 10px;
+    font-optical-sizing:auto;
+  }
+  .title .em{font-style:italic;color:var(--red)}
+  .dateline{display:flex;gap:18px;flex-wrap:wrap;font-family:var(--mono);font-size:12px;color:var(--ink-soft);letter-spacing:.04em}
+  .dateline b{color:var(--navy);font-weight:600}
+
+  /* ---------- STICKY NAV ---------- */
+  .nav{position:sticky;top:0;z-index:40;background:rgba(246,243,236,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-strong)}
+  .nav-inner{max-width:1180px;margin:0 auto;padding:9px 28px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  .nav a{font-family:var(--mono);font-size:11px;letter-spacing:.03em;text-decoration:none;color:var(--ink-soft);
+    padding:5px 9px;border-radius:6px;display:inline-flex;align-items:center;gap:6px;transition:.15s;white-space:nowrap}
+  .nav a:hover{background:var(--paper-2);color:var(--navy)}
+  .nav a .ct{font-weight:600;color:var(--navy);font-size:10px;background:var(--paper-2);padding:1px 5px;border-radius:20px}
+  .nav a.reds{color:var(--red);font-weight:600}
+  .nav a.reds .dot{width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 0 3px rgba(200,16,46,.15)}
+  .nav-sep{flex:1}
+
+  section{padding:38px 0;border-bottom:1px solid var(--line)}
+  .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--red);font-weight:600;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+  .kicker::after{content:"";flex:1;height:1px;background:var(--line-strong)}
+
+  /* ---------- HERO (pattern + diff) ---------- */
+  .hero{display:grid;grid-template-columns:1.15fr 1fr;gap:42px;align-items:start}
+  .pattern .ph{font-family:var(--serif);font-size:clamp(24px,3vw,34px);line-height:1.12;color:var(--navy-deep);font-weight:600;margin-bottom:16px;letter-spacing:-.01em}
+  .pattern .ph .teeth{color:var(--red);font-style:italic}
+  .pattern p{font-size:16.5px;color:var(--ink-soft);margin-bottom:14px;max-width:54ch}
+  .pattern p strong{color:var(--navy);font-weight:700}
+  .pattern .ag-take{border-left:3px solid var(--red);padding:8px 0 8px 16px;font-size:15.5px;color:var(--ink)}
+  .pattern .ag-take b{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--red);display:block;margin-bottom:4px}
+
+  .diff h3{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--navy);margin-bottom:14px;font-weight:600}
+  .diff-list{display:flex;flex-direction:column;gap:11px}
+  .diff-item{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:12px 14px;box-shadow:var(--shadow)}
+  .diff-states{display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:11px;margin-bottom:5px;flex-wrap:wrap}
+  .st{padding:2px 7px;border-radius:5px;letter-spacing:.02em}
+  .st.old{background:var(--paper-2);color:var(--slate)}
+  .st.new{background:rgba(200,16,46,.1);color:var(--red-deep);font-weight:600}
+  .arrow{color:var(--red);font-weight:700}
+  .diff-topic{font-weight:700;font-size:13.5px;color:var(--navy-deep)}
+  .diff-detail{font-size:13px;color:var(--ink-soft);margin-top:3px}
+
+  /* ---------- ACTION REQUIRED ---------- */
+  .action-band{background:linear-gradient(180deg,var(--navy-deep),var(--navy));color:#fff;border-radius:14px;padding:26px 28px;box-shadow:0 20px 50px -28px rgba(20,44,69,.7)}
+  .action-band .kicker{color:#ff8a98}
+  .action-band .kicker::after{background:rgba(255,255,255,.18)}
+  .action-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px;margin-bottom:4px}
+  .action-head h2{font-family:var(--serif);font-size:26px;font-weight:600;letter-spacing:-.01em}
+  .action-sub{font-family:var(--mono);font-size:11px;color:rgba(255,255,255,.6);letter-spacing:.05em}
+  .actions{margin-top:18px;display:flex;flex-direction:column;gap:12px}
+  .act{display:grid;grid-template-columns:auto 1fr;gap:16px;padding:16px 18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-left:4px solid var(--red);border-radius:10px}
+  .act .num{font-family:var(--serif);font-size:30px;color:rgba(255,255,255,.35);line-height:1;font-weight:600}
+  .act h4{font-size:15.5px;font-weight:700;margin-bottom:7px;line-height:1.3}
+  .act .domain-tag{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#ffb3bd}
+  .act .sug{font-size:13.5px;color:rgba(255,255,255,.82);margin:6px 0 10px}
+  .act .sug b{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#ff8a98;font-weight:600}
+  .act .meta-row{display:flex;gap:22px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;color:rgba(255,255,255,.55)}
+  .act .meta-row span b{color:#fff;font-weight:600}
+
+  /* ---------- FILTER BAR ---------- */
+  .filterbar{position:sticky;top:42px;z-index:30;background:rgba(246,243,236,.94);backdrop-filter:blur(8px);
+    border:1px solid var(--line-strong);border-radius:12px;padding:12px 16px;margin:30px 0 0;
+    display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+  .fgroup{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  .flabel{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--slate);margin-right:2px}
+  .chip{font-family:var(--mono);font-size:11px;letter-spacing:.02em;border:1px solid var(--line-strong);background:var(--card);
+    color:var(--ink-soft);padding:5px 11px;border-radius:20px;cursor:pointer;transition:.15s;user-select:none}
+  .chip:hover{border-color:var(--navy);color:var(--navy)}
+  .chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .chip.sev-crit.on{background:var(--red);border-color:var(--red)}
+  .chip.sev-watch.on{background:var(--amber);border-color:var(--amber)}
+  .chip.sev-fyi.on{background:var(--slate);border-color:var(--slate)}
+  .chip .sw{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:middle}
+  .sw.crit{background:var(--red)} .sw.watch{background:var(--amber)} .sw.fyi{background:var(--slate)}
+  .toggle{margin-left:auto;display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;color:var(--ink-soft);cursor:pointer}
+  .toggle input{appearance:none;width:34px;height:19px;background:var(--line-strong);border-radius:20px;position:relative;cursor:pointer;transition:.2s}
+  .toggle input::after{content:"";position:absolute;width:15px;height:15px;background:#fff;border-radius:50%;top:2px;left:2px;transition:.2s}
+  .toggle input:checked{background:var(--red)}
+  .toggle input:checked::after{left:17px}
+
+  /* ---------- DOMAIN SECTIONS / CARDS ---------- */
+  .dom-head{display:flex;align-items:baseline;gap:14px;margin-bottom:20px}
+  .dom-num{font-family:var(--serif);font-size:44px;font-weight:600;color:var(--line-strong);line-height:.8}
+  .dom-titleblock h2{font-family:var(--serif);font-size:26px;font-weight:600;color:var(--navy-deep);letter-spacing:-.01em;line-height:1.05}
+  .dom-titleblock .dcount{font-family:var(--mono);font-size:11px;color:var(--slate);letter-spacing:.06em;margin-top:3px}
+
+  .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:18px 20px;box-shadow:var(--shadow);
+    position:relative;display:flex;flex-direction:column;transition:transform .15s, box-shadow .15s;border-left-width:4px}
+  .card:hover{transform:translateY(-2px);box-shadow:0 14px 34px -20px rgba(20,44,69,.5)}
+  .card.crit{border-left-color:var(--red)}
+  .card.watch{border-left-color:var(--amber)}
+  .card.fyi{border-left-color:var(--slate)}
+  .card .sevtag{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;
+    text-transform:uppercase;font-weight:600;margin-bottom:9px;align-self:flex-start}
+  .card.crit .sevtag{color:var(--red)} .card.watch .sevtag{color:var(--amber)} .card.fyi .sevtag{color:var(--slate)}
+  .sevtag .pip{width:9px;height:9px;border-radius:50%}
+  .crit .pip{background:var(--red)} .watch .pip{background:var(--amber)} .fyi .pip{background:var(--slate)}
+  .card h3{font-size:16px;font-weight:700;line-height:1.28;color:var(--navy-deep);margin-bottom:10px}
+  .card .src{font-family:var(--mono);font-size:11px;margin-bottom:12px}
+  .card .src a{color:var(--navy);text-decoration:none;border-bottom:1px dotted var(--line-strong)}
+  .card .src a:hover{color:var(--red);border-color:var(--red)}
+  .card .why{margin-top:auto;background:var(--paper);border-radius:8px;padding:11px 13px;font-size:13.5px;color:var(--ink-soft)}
+  .card .why .wl{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--navy);font-weight:600;display:block;margin-bottom:4px}
+  .card .why b{color:var(--navy);font-weight:700}
+  .tag-fact{font-family:var(--mono);font-size:9.5px;background:rgba(27,58,92,.1);color:var(--navy);padding:1px 5px;border-radius:4px;letter-spacing:.05em;text-transform:uppercase;font-weight:600}
+  .tag-assum{font-family:var(--mono);font-size:9.5px;background:rgba(183,121,31,.14);color:var(--amber);padding:1px 5px;border-radius:4px;letter-spacing:.05em;text-transform:uppercase;font-weight:600}
+  .tag-inf{font-family:var(--mono);font-size:9.5px;background:rgba(100,116,139,.16);color:var(--slate);padding:1px 5px;border-radius:4px;letter-spacing:.05em;text-transform:uppercase;font-weight:600}
+  .card.full{grid-column:1/-1}
+
+  /* compliance table inside gov card */
+  table.compliance{width:100%;border-collapse:collapse;margin:6px 0 12px;font-size:12.5px}
+  table.compliance th{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;text-align:left;
+    color:var(--slate);border-bottom:1.5px solid var(--line-strong);padding:7px 10px;font-weight:600}
+  table.compliance td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  table.compliance tr:last-child td{border-bottom:none}
+  .badge{font-family:var(--mono);font-size:10px;font-weight:600;padding:2px 8px;border-radius:20px;letter-spacing:.04em;white-space:nowrap}
+  .b-live{background:rgba(200,16,46,.12);color:var(--red-deep)}
+  .b-def{background:var(--paper-2);color:var(--slate)}
+  .b-new{background:rgba(27,58,92,.12);color:var(--navy)}
+
+  /* ---------- RADAR ---------- */
+  .radar{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 4px}
+  .radar .ritem{display:grid;grid-template-columns:auto 1fr;gap:14px;padding:13px 16px;border-bottom:1px solid var(--line)}
+  .radar .ritem:last-child{border-bottom:none}
+  .radar .rdot{width:9px;height:9px;border-radius:50%;background:var(--slate);margin-top:6px}
+  .radar .rtext{font-size:14px;color:var(--ink-soft)}
+  .radar .rtext b{color:var(--navy-deep);font-weight:700}
+  .radar .rtext .nt{display:block;font-family:var(--mono);font-size:11px;color:var(--slate);margin-top:4px;letter-spacing:.02em}
+
+  .empty{display:none;text-align:center;padding:40px;font-family:var(--mono);font-size:13px;color:var(--slate)}
+  .empty-dom{grid-column:1/-1;font-family:var(--mono);font-size:12px;color:var(--slate);background:var(--paper);border:1px dashed var(--line-strong);border-radius:10px;padding:18px 16px;text-align:center;letter-spacing:.02em}
+
+  /* ---------- LEGEND + FOOTER ---------- */
+  .legend{display:flex;gap:28px;flex-wrap:wrap;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:16px 22px}
+  .legend .li{display:flex;gap:9px;align-items:flex-start;font-size:13px;color:var(--ink-soft);max-width:240px}
+  .legend .pip{width:11px;height:11px;border-radius:50%;margin-top:4px;flex:none}
+  .legend .li b{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--navy)}
+  footer{padding:34px 0 60px}
+  footer .src-line{font-family:var(--mono);font-size:11px;color:var(--slate);line-height:1.9;letter-spacing:.02em}
+  footer .colophon{margin-top:18px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--navy);border-top:1px solid var(--line);padding-top:16px}
+  footer .colophon .mark{color:var(--red)}
+
+  /* ---------- ALERT BANNER ---------- */
+  .pub-alert{background:rgba(200,16,46,.08);border:1px solid var(--red);border-left:4px solid var(--red);border-radius:10px;padding:14px 18px;margin:0 0 6px;font-size:13.5px;color:var(--ink)}
+  .pub-alert b{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--red-deep);display:block;margin-bottom:5px}
+
+  .reveal{opacity:0;transform:translateY(14px);animation:rise .6s cubic-bezier(.2,.7,.2,1) forwards}
+  @keyframes rise{to{opacity:1;transform:none}}
+
+  @media(max-width:860px){
+    .hero{grid-template-columns:1fr;gap:32px}
+    .cards{grid-template-columns:1fr}
+    .act{grid-template-columns:1fr}
+    .act .num{display:none}
+    h1.title{font-size:44px}
+    .filterbar{top:40px}
+  }
+  @media print{
+    .nav,.filterbar,body::before{display:none}
+    .card,.act,.diff-item{break-inside:avoid;box-shadow:none}
+    body{background:#fff}
+  }
+</style>
+</head>
+<body>
+
+<!-- MASTHEAD -->
+<header class="masthead">
+  <div class="wrap">
+    <div class="brandline">
+      <div class="brand"><span class="mark">&#9648;</span> <span class="co">Group</span> &middot; Technology Architecture</div>
+      <div class="issue">ISSUE #90 &middot; 4 DOMAINS &middot; 5 ITEMS</div>
+    </div>
+    <h1 class="title">Daily Sector <span class="em">Intelligence</span> Digest</h1>
+    <div class="dateline">
+      <span><b>Tuesday, 20 October 2026</b></span>
+      <span>2 critical</span>
+      <span>3 act</span>
+      <span>~4 min read</span>
+    </div>
+  </div>
+</header>
+
+
+<!-- STICKY NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#sec">Security &amp; Resilience <span class="ct">2</span></a>
+    <a href="#ai">AI &amp; Agentic <span class="ct">1</span></a>
+    <a href="#platform">Platform &amp; Cloud <span class="ct">1</span></a>
+    <a href="#net">Connectivity &amp; Networking <span class="ct">1</span></a>
+    <a href="#radar">Radar <span class="ct">5</span></a>
+    <span class="nav-sep"></span>
+    <a href="archive.html">Past editions &#8599;</a>
+    <a href="#action" class="reds"><span class="dot"></span> 3 need action</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <div class="pub-alert" style="margin-top:26px">
+    <b>&#9888; Live site not updated this run</b>
+    The local n8n publishing workflow (GitHub Push) was unavailable this session &mdash; the n8n MCP tools are absent again (no n8n server is registered), the local VM cannot reach the Mac&rsquo;s n8n (<span style="font-family:var(--mono)">localhost:5678</span> refused) or GitHub (<span style="font-family:var(--mono)">github.com</span> blocked by the device proxy, HTTP 000), and <span style="font-family:var(--mono)">gh_token.txt</span> is empty. So <a href="https://digest.blackbox.icu/">https://digest.blackbox.icu/</a> was not refreshed; it still shows <b>Issue #82 (3 October)</b> &mdash; now <b>eight editions behind</b> (#83&ndash;#90). This Issue #90, its HTML / Markdown editions and the updated archive are saved to the project folder and delivered by email and Slack. To restore the live site, re-run the n8n &ldquo;GitHub Push&rdquo; workflow (<span style="font-family:var(--mono)">BAZBpmqMpMjMbnIM</span>) once the computer / n8n is back online, or push <span style="font-family:var(--mono)">index.html</span> + <span style="font-family:var(--mono)">archive.html</span> and the dated editions <span style="font-family:var(--mono)">digest-2026-10-04.html</span> (#83) through <span style="font-family:var(--mono)">digest-2026-10-20.html</span> (#90) to <span style="font-family:var(--mono)">vbahar2014-ux/work</span> (branch <span style="font-family:var(--mono)">main</span>) so Cloudflare Pages redeploys.
+  </div>
+
+    <!-- HERO: PATTERN + DIFF -->
+  <section class="hero reveal" style="border-bottom:1px solid var(--line)">
+    <div class="pattern">
+      <div class="kicker">&#9889; Pattern of the Day</div>
+      <div class="ph">The pressure moved off the network edge and <span class="teeth">onto the enterprise application and privileged-access core</span> &mdash; the tiers that sit deepest in Group&rsquo;s estate.</div>
+      <p>A quiet 24&ndash;48 hours by volume, but the material developments all land on high-value interior systems rather than the perimeter. <strong>Oracle&rsquo;s October Critical Patch Update</strong> (released today) carries <strong>1,283 fixes</strong>, with remotely-exploitable, unauthenticated CVSS&nbsp;10.0 flaws concentrated in <strong>Fusion Middleware / WebLogic (132 remote-unauth) and E-Business Suite</strong> &mdash; the same EBS that a Cl0p data-theft campaign has been extorting across 100+ organisations. In parallel, <strong>BeyondTrust Remote Support / PRA</strong> is confirmed exploited as a zero-day since late August by a China-nexus espionage actor, and <strong>Palo Alto GlobalProtect</strong> exploitation is now pivoting from the VPN gateway straight into the <strong>VMware vCenter / ESXi</strong> layer.</p>
+      <p>Underneath the security load, one architecture signal: <strong>llm-d reached 1.0</strong> under the CNCF, maturing an open, portable inference stack that claims 5&ndash;10&times; lower cost for agentic workloads on commodity GPUs &mdash; a credible counter-lever to proprietary-API lock-in and a factor in on-prem / sovereign AI TCO. The binding discipline for Group: <strong>the ERP, middleware and privileged-access core now needs the same emergency-patch and assume-breach rigour that has been aimed at the edge</strong> &mdash; because the exploited surface this window is the core, and a foothold there reaches the ESXi tenancy boundary and the credentials for everything else.</p>
+      <div class="ag-take">
+        <b>For Group</b>
+        Triage the <strong>Oracle October CPU</strong> now &mdash; patch internet-facing WebLogic / Fusion Middleware and E-Business Suite on an emergency cadence (CVSS&nbsp;10.0, remote &amp; unauthenticated; EBS already under active Cl0p extortion), schedule the rest this cycle. Treat any <strong>BeyondTrust Remote Support / PRA</strong> appliance as assume-breach for the 29&nbsp;Aug&ndash;patch window: confirm it is patched (SaaS auto-patched 8&nbsp;Oct; self-hosted needs BT26-05-RS), hunt the Sawfly / Bareclaw implants and rotate every credential it could reach. Where Group runs <strong>Palo Alto GlobalProtect</strong>, confirm it is on a fixed PAN-OS and specifically hunt the VPN&rarr;vCenter&rarr;ESXi pivot. The #87&ndash;#89 carried actions (Exchange 2016/2019 ESU ends 1&nbsp;Nov, now T&minus;12; SAP October HotNews; Atlassian / NetScaler / FortiBleed edge wall) still run beneath.
+      </div>
+    </div>
+
+    <div class="diff">
+      <h3>&#128260; What&rsquo;s changed since Issue #89</h3>
+      <div class="diff-list">
+        <div class="diff-item">
+          <div class="diff-states"><span class="st old">&mdash;</span><span class="arrow">&rarr;</span><span class="st new">1,283-fix CPU, CVSS 10 remote-unauth</span></div>
+          <div class="diff-topic">Oracle October 2026 Critical Patch Update</div>
+          <div class="diff-detail">Oracle&rsquo;s quarterly CPU landed today (20 Oct) with 1,283 new security patches; CVSS&nbsp;10.0 remotely-exploitable-without-authentication flaws are concentrated in Fusion Middleware / WebLogic (196 patches, 132 remote-unauth), E-Business Suite (196 patches) and JD Edwards, with 9.9 in Siebel and Essbase. It lands on an EBS estate already under active Cl0p extortion. New Act. [Fact]</div>
+        </div>
+        <div class="diff-item">
+          <div class="diff-states"><span class="st old">open issue (surfaced after #89)</span><span class="arrow">&rarr;</span><span class="st new">KEV-listed, China-nexus, assume-breach</span></div>
+          <div class="diff-topic">BeyondTrust Remote Support / PRA CVE-2026-102764</div>
+          <div class="diff-detail">A critical (CVSS 9.3) authentication bypass exploited as a zero-day since 29 August; advisory BT26-05 published 15 Oct, added to CISA KEV 16 Oct (federal deadline 19 Oct, now passed). Attributed to China-nexus ARMORY CASTLE / UNC5221 (Mandiant / GTIG), deploying the Sawfly webshell and Bareclaw tunneler. Not captured in #89; now a standing Act. [Fact]</div>
+        </div>
+        <div class="diff-item">
+          <div class="diff-states"><span class="st old">KEV-listed (May), ransomware</span><span class="arrow">&rarr;</span><span class="st new">VPN&rarr;vCenter&rarr;ESXi pivot confirmed</span></div>
+          <div class="diff-topic">PAN-OS GlobalProtect CVE-2026-0257</div>
+          <div class="diff-detail">Unit 42&rsquo;s 19 Oct update reports continued exploitation by ransomware operators (Qilin / Spikey Scorpius, Inc / Tarnished Scorpius, Settra), including a case pivoting from the VPN gateway to the vCenter appliance, disabling ESXi controls and dumping credentials from a domain-controller VMDK. [Fact]</div>
+        </div>
+        <div class="diff-item">
+          <div class="diff-states"><span class="st old">Act (16 Oct deadline)</span><span class="arrow">&rarr;</span><span class="st new">deadline passed &mdash; verify &amp; close</span></div>
+          <div class="diff-topic">#89 Ivanti Connect Secure + Windows Shell KEV ring</div>
+          <div class="diff-detail">The 16 October federal remediation deadline for Ivanti Connect Secure CVE-2026-104935 (mass exploitation) and the Windows Shell Mark-of-the-Web bypass CVE-2026-96951 has passed. Both move from open Act to verify-remediation-complete-and-close unless Group telemetry shows otherwise. [Fact]</div>
+        </div>
+        <div class="diff-item">
+          <div class="diff-states"><span class="st old">T&minus;17</span><span class="arrow">&rarr;</span><span class="st new">T&minus;12</span></div>
+          <div class="diff-topic">Exchange Server 2016/2019 ESU cliff + carried actions</div>
+          <div class="diff-detail">Exchange Server 2016/2019 extended security updates end 1 November &mdash; now T&minus;12. The SAP October HotNews, Atlassian CVE-2026-21589, the NetScaler CVE-2026-107406 build work and the FortiBleed / lapsed-KEV edge wall carry unchanged. <strong>No new 24&ndash;48h material item in data sovereignty, infrastructure / DC capacity or the Turkish IT sector</strong> &mdash; held in Radar. [Fact]</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+    <!-- ACTION REQUIRED -->
+  <section id="action" style="border:none;padding-top:34px">
+    <div class="action-band reveal">
+      <div class="kicker">Action Required</div>
+      <div class="action-head">
+        <h2>Shift emergency-patch and assume-breach rigour onto the application and privileged-access core: the Oracle October CPU, the China-nexus BeyondTrust zero-day, and the still-open #87&ndash;#89 carried wall</h2>
+        <span class="action-sub">3 open decisions &middot; assign owner &amp; date</span>
+      </div>
+      <div class="actions">
+        <div class="act">
+          <div class="num">01</div>
+          <div>
+            <span class="domain-tag">Security &amp; Operational Resilience &middot; NEW &middot; CVSS 10.0 remote-unauth</span>
+            <h4>Triage the Oracle October 2026 Critical Patch Update (1,283 fixes) now &mdash; emergency-patch internet-facing WebLogic / Fusion Middleware and E-Business Suite</h4>
+            <div class="sug"><b>Suggested action &middot; </b> Oracle&rsquo;s quarterly CPU (released 20 Oct) carries 1,283 new security patches, with CVSS&nbsp;10.0 remotely-exploitable-without-authentication flaws concentrated in Fusion Middleware / WebLogic (132 remote-unauth of 196 fixes), E-Business Suite (196 fixes) and JD Edwards, plus 9.9 in Siebel CRM and Essbase and 9.8 in Communications, PeopleSoft and MySQL. Inventory Group&rsquo;s Oracle estate, patch any internet-reachable WebLogic / Fusion Middleware and E-Business Suite instances on an emergency cadence and schedule the remainder this patch cycle; E-Business Suite warrants priority because a Cl0p data-theft campaign is already extorting EBS users at scale. Consequence of inaction: an unauthenticated, remotely-exploitable CVSS-10 flaw on a public-facing WebLogic or EBS node is a direct, pre-authentication route to the ERP / middleware core &mdash; and EBS is a confirmed, actively-targeted extortion surface right now.</div>
+            <div class="meta-row"><span>Owner: <b>Oracle / DBA Platform + ERP &amp; Middleware App Owners + SecOps (Vulnerability Mgmt)</b></span><span>By when: <b>emergency for internet-facing WebLogic / Fusion MW / EBS; this cycle for the rest</b></span></div>
+          </div>
+        </div>
+        <div class="act">
+          <div class="num">02</div>
+          <div>
+            <span class="domain-tag">Security &amp; Operational Resilience &middot; NEW &middot; exploited zero-day &middot; China-nexus</span>
+            <h4>Treat every BeyondTrust Remote Support / PRA appliance as assume-breach &mdash; confirm patched, hunt the implants and rotate all reachable credentials</h4>
+            <div class="sug"><b>Suggested action &middot; </b> CVE-2026-102764 (CVSS 9.3 authentication bypass &rarr; root) was exploited as a zero-day from 29 August; BeyondTrust published advisory BT26-05 on 15 October and CISA added it to KEV on 16 October. Mandiant / Google Threat Intelligence attribute exploitation to China-nexus ARMORY CASTLE / UNC5221, deploying the Sawfly webshell and Bareclaw tunneler, deleting logs and exfiltrating via the appliance&rsquo;s file-transfer feature. Cloud (SaaS) instances were auto-patched 8 October; self-hosted appliances need patch BT26-05-RS. Because the appliance was exploitable before most patches, do not treat patching as closure: hunt for Sawfly / Bareclaw artefacts and unexpected web-root files, review audit logs for gaps, rotate every credential the appliance could reach (high-privilege first), and map every system it brokered access to during the exposure window. Consequence of inaction: a remote-support / privileged-access appliance compromise hands an espionage-grade actor root and a trusted path into every system it connects &mdash; patching alone leaves any planted webshell or tunneler in place.</div>
+            <div class="meta-row"><span>Owner: <b>PAM / Identity Infra + SecOps (Incident Response &amp; Threat Hunt)</b></span><span>By when: <b>immediate &mdash; federal deadline (19 Oct) already passed</b></span></div>
+          </div>
+        </div>
+        <div class="act">
+          <div class="num">03</div>
+          <div>
+            <span class="domain-tag">Security &amp; Platform &middot; carried (Issue #87&ndash;#89) &middot; support cliff + SAP + edge wall</span>
+            <h4>Hold the carried clocks &mdash; the Exchange 2016/2019 ESU cliff (now T&minus;12), the SAP October HotNews, and the Atlassian / NetScaler / FortiBleed edge wall</h4>
+            <div class="sug"><b>Suggested action &middot; </b> Finish migrating or isolating Exchange Server 2016/2019 before extended security updates end on 1 November (T&minus;12), alongside the 13 Oct support-cliff stragglers (Windows Server 2012 R2, Windows 10 commercial ESU y1, Office / LTSC 2021, 2016 LTSB). Schedule the SAP October HotNews &mdash; S/4HANA code injection CVE-2026-89107 (9.9) and NetWeaver Visual Composer broken access control CVE-2026-89110 (9.9, allowlist off by default). Keep the edge wall on patch-and-hunt: Atlassian CVE-2026-21589 (9.3, still exploited), NetScaler ADC / Gateway CVE-2026-107406 to fixed builds (14.1-73.46 / 13.1-64.29 + FIPS), and the FortiBleed / FortiGate credential campaign (rotate credentials, phishing-resistant MFA, audit for attacker-created admins). Also verify the #89 Ivanti Connect Secure and Windows Shell MotW remediations completed against their now-passed 16 Oct deadline. Consequence of inaction: legacy systems become permanently unpatchable after the cliff, the SAP authorization layer stays exposed on a rapid-exploitation component, and a credential- or edge-foothold attacker walks in with no vulnerability left to patch.</div>
+            <div class="meta-row"><span>Owner: <b>Windows / Exchange Platform + SAP Basis / Security + Network Edge + SecOps (Threat Hunt)</b></span><span>By when: <b>Exchange 1 Nov; SAP this cycle; edge wall ongoing</b></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FILTER BAR -->
+  <div class="filterbar" id="filterbar">
+    <div class="fgroup">
+      <span class="flabel">Domain</span>
+      <span class="chip dom on" data-dom="all">All</span>
+      <span class="chip dom" data-dom="sec">Security &amp; Resilience</span>
+      <span class="chip dom" data-dom="ai">AI &amp; Agentic</span>
+      <span class="chip dom" data-dom="platform">Platform &amp; Cloud</span>
+      <span class="chip dom" data-dom="net">Connectivity &amp; Networking</span>
+    </div>
+    <div class="fgroup">
+      <span class="flabel">Severity</span>
+      <span class="chip sev sev-crit on" data-sev="crit"><span class="sw crit"></span>Critical</span>
+      <span class="chip sev sev-watch on" data-sev="watch"><span class="sw watch"></span>Watch</span>
+      <span class="chip sev sev-fyi on" data-sev="fyi"><span class="sw fyi"></span>FYI</span>
+    </div>
+    <label class="toggle"><input type="checkbox" id="actionOnly">Action only</label>
+  </div>
+
+  <div id="grid"></div>
+  <div class="empty" id="empty">No items match the current filter.</div>
+
+    <!-- RADAR -->
+  <section id="radar">
+    <div class="kicker">&#128225; Radar &mdash; early &amp; longer-horizon signals</div>
+    <div class="radar">
+      <div class="ritem"><span class="rdot"></span><div class="rtext"><b>AI inside the exploit chain &mdash; and the hypervisor is now the prize.</b> This window&rsquo;s GlobalProtect ransomware cases pivoting VPN&rarr;vCenter&rarr;ESXi sit alongside the broader pattern: AI-assisted exploit development compressing N-day&rarr;weaponisation (the recent public-model Chrome full-chain demo) and Anthropic&rsquo;s warning on self-propagating small-model IoT botnets. The watch as agentic systems enter Group&rsquo;s estate: offence economics keep falling while the VMware tenancy boundary becomes the target of choice. <span class="nt">Next trigger: agent-driven exploitation of a product Group runs, a CISA / ENISA advisory on AI-assisted exploitation, or an ESXi-targeted ransomware case in Group&rsquo;s sector.</span></div></div>
+      <div class="ritem"><span class="rdot"></span><div class="rtext"><b>EU regulatory clocks advance.</b> EU AI Act Article 50(2) marking for generative AI already on the market before 2 Aug 2026 is due <strong>2 December 2026 (~43 days)</strong> &mdash; the Commission&rsquo;s non-binding Art. 50 guidelines (adopted 20 July) are the enforcement reference; GPAI obligations are live; CRA Article 14 reporting is in force (since 11 Sept); NIS2 / DORA management-body liability continues; the EU DMA cloud-gatekeeper decision and a European Parliament report on the Cloud &amp; AI Development Act (CADA) are both expected around year-end. <span class="nt">Next trigger: a first GPAI / Art. 50 enforcement action, the DMA designation decision, or the December CADA report.</span></div></div>
+      <div class="ritem"><span class="rdot"></span><div class="rtext"><b>Open inference stacks mature as a TCO / lock-in counter-lever.</b> Today&rsquo;s llm-d 1.0 (CNCF) &mdash; claiming 5&ndash;10&times; lower cost for agentic workloads on commodity GPUs &mdash; lands against a backdrop of vendor-financed AI-compute at scale (NVIDIA&ndash;OpenAI 10 GW / ~$100B, Micron take-or-pay memory to 2030, Broadcom&rsquo;s Anthropic facility). The question it sharpens for Group: how much enterprise-AI spend can shift onto owned / sovereign GPU capacity and an open serving layer versus proprietary per-token API pricing. <span class="nt">Next trigger: an HBM / DRAM price move, a production reference of an open stack at enterprise scale, or a credit signal from a key Group infrastructure vendor.</span></div></div>
+      <div class="ritem"><span class="rdot"></span><div class="rtext"><b>Broadcom&ndash;VMware &amp; the EU sovereignty test &mdash; a direct Group licensing / architecture watchpoint.</b> Cloud-industry bodies (CISPE and others) continue pressing Brussels over VMware licensing and have sought to challenge the acquisition, while the debate over whether Broadcom-partnered services qualify as &ldquo;sovereign&rdquo; cloud stays unresolved. Because Broadcom = VMware, any EU remedy, licensing change or sovereignty ruling feeds straight into Group&rsquo;s virtualisation TCO, contract terms and sovereign-cloud options. <span class="nt">Next trigger: an EU interim-measures or sovereignty decision, a VMware licensing / portability change affecting Group&rsquo;s contracts, or a named sovereign-cloud qualification ruling.</span></div></div>
+      <div class="ritem"><span class="rdot"></span><div class="rtext"><b>Turkish hyperscale / sovereign-cloud capacity &mdash; an in-country data-residency option to track.</b> The Turkcell&ndash;Google Cloud &ldquo;Sovereign Cloud&rdquo; region in Ankara (three synchronised independent data centres, customer-held keys; Google Cloud&rsquo;s 43rd region; construction from Q1 2026, full capacity targeted 2028) remains a future in-T&uuml;rkiye residency and hyperscale option for Group&rsquo;s Turkish operations. No fresh 24&ndash;48h development this window. <span class="nt">Next trigger: a confirmed construction / go-live milestone, or KVKK / BTK guidance referencing in-country sovereign cloud for regulated workloads.</span></div></div>
+    </div>
+  </section>
+
+  <!-- LEGEND -->
+  <section style="border-bottom:none">
+    <div class="kicker">Severity Key</div>
+    <div class="legend">
+      <div class="li"><span class="pip" style="background:var(--red)"></span><span><b>Critical</b>Acts on a deadline or live threat — decide this cycle.</span></div>
+      <div class="li"><span class="pip" style="background:var(--amber)"></span><span><b>Watch</b>Material shift to factor into a model or roadmap.</span></div>
+      <div class="li"><span class="pip" style="background:var(--slate)"></span><span><b>FYI</b>Context worth knowing; no action implied.</span></div>
+      <div class="li"><span class="tag-fact" style="margin-top:2px">Fact</span><span style="margin-left:2px">Verified from source.</span></div>
+      <div class="li"><span class="tag-assum" style="margin-top:2px">Assumption</span><span style="margin-left:2px">Editorial inference, not yet confirmed.</span></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="src-line">
+      <strong style="color:var(--navy)">Sources &middot;</strong> Oracle Critical Patch Update Advisory (October 2026) &middot; BleepingComputer &middot; SecurityWeek &middot; BeyondTrust advisory BT26-05 &middot; CISA Known Exploited Vulnerabilities Catalog &middot; Mandiant / Google Threat Intelligence Group &middot; Securityaffairs &middot; Unit 42 (Palo Alto Networks) &middot; The Hacker News &middot; IBM Newsroom / Red Hat (llm-d 1.0) &middot; CNCF &middot; Microsoft Foundry model lifecycle &middot; CISPE &middot; Gaia-X &middot; European Commission &middot; artificialintelligenceact.eu &middot; Turkcell&ndash;Google Cloud &nbsp;&middot;&nbsp; <em>Issue #90 (Tuesday, 20 October 2026) is a deliberately short, five-item, security-led edition &mdash; the genuine 24&ndash;48h material was thin, and this is the first run since Issue #89 (15 Oct). The new developments are Oracle&rsquo;s October Critical Patch Update (1,283 fixes, CVSS-10 remote-unauthenticated flaws in Fusion Middleware / WebLogic and E-Business Suite, landing on an EBS estate under active Cl0p extortion), the China-nexus BeyondTrust Remote Support / PRA zero-day CVE-2026-102764 (surfaced since #89; advisory 15 Oct, CISA KEV 16 Oct), Unit 42&rsquo;s 19 Oct confirmation that PAN-OS GlobalProtect exploitation is pivoting into the VMware vCenter / ESXi layer, the CNCF&rsquo;s llm-d 1.0 open-inference release, and the Azure OpenAI GPT-4o / 4o-mini retirement now in effect with region-by-region auto-upgrades. The #87&ndash;#89 carried actions &mdash; the Exchange 2016/2019 ESU cliff (now T&minus;12), the SAP October HotNews and the Atlassian / NetScaler / FortiBleed edge wall &mdash; remain open and are carried in Decisions &amp; Actions rather than re-published as cards; the #89 Ivanti Connect Secure and Windows Shell actions reached their 16 Oct deadline and move to verify-and-close. Data sovereignty, regulation, infrastructure / data-centre capacity and the Turkish IT sector recorded no development meeting the 24&ndash;48h materiality bar and are held in Radar rather than padded. Every CVE, date, CVSS score and version number cited was verified against the primary or authoritative source before publication; four apparently-recent items (an AWS us-east-1 outage, the F5 BIG-IP breach, the Turkey 5G auction and the Article 50 guidelines) were checked and found to be 2025 or mid-2026 events and excluded.</em>
+    </div>
+    <div class="colophon"><span class="mark">&#9648;</span> Group &middot; Technology Architecture &middot; Daily Sector Intelligence Digest &middot; Issue #90</div>
+  </footer>
+
+
+</div>
+
+<script>
+const DOMAINS = [
+  {id:"sec",      num:"1", title:"Security & Operational Resilience"},
+  {id:"ai",       num:"2", title:"AI & Agentic Systems"},
+  {id:"platform", num:"3", title:"Platform & Cloud Economics"},
+  {id:"dc",       num:"4", title:"Infrastructure & Data Centers"},
+  {id:"gov",      num:"5", title:"Regulation & Compliance"},
+  {id:"sovereign",num:"6", title:"Data Sovereignty & Sovereign AI"},
+  {id:"net",      num:"7", title:"Connectivity & Networking"},
+  {id:"tr",       num:"8", title:"Turkish IT Sector"},
+  {id:"tech",     num:"9", title:"Technology & Sector Shifts"},
+];
+
+const ITEMS = [
+  {dom:"sec",sev:"crit",action:true,status:"act",evidence:"fact",title:"Oracle&rsquo;s October 2026 Critical Patch Update ships 1,283 fixes &mdash; CVSS 10.0 remote-unauthenticated flaws concentrated in WebLogic / Fusion Middleware and E-Business Suite, landing on an EBS estate already under Cl0p extortion: Oracle released its quarterly Critical Patch Update on 20 October with 1,283 new security patches across the portfolio. The remotely-exploitable-without-authentication, CVSS&nbsp;10.0 flaws cluster in Fusion Middleware / WebLogic (196 patches, 132 remote-unauth), E-Business Suite (196 patches) and JD Edwards, with 9.9 in Siebel CRM and Essbase and 9.8 in Communications, PeopleSoft, MySQL and the Autonomous Health Framework. It arrives while a Cl0p data-theft campaign is actively extorting Oracle E-Business Suite customers (100+ organisations reported, confirmed victims disclosed), making the EBS fixes the priority of the set.",src:"Oracle Critical Patch Update Advisory &mdash; October 2026 &middot; BleepingComputer &middot; SecurityWeek",url:"https://www.oracle.com/security-alerts/cpuoct2026.html",why:"<span class='tag-fact'>Fact</span> The October CPU carries 1,283 fixes; CVSS&nbsp;10.0 remote-unauth flaws are concentrated in Fusion Middleware / WebLogic (132 remote-unauth), E-Business Suite and JD Edwards; EBS is under an active Cl0p extortion campaign. <span class='tag-assum'>Assumption</span> A group of Anadolu Group&rsquo;s scale runs Oracle Database, E-Business Suite, WebLogic / Fusion Middleware, MySQL and/or Java across ERP and integration layers, some internet-reachable. <b>Act:</b> inventory the Oracle estate; emergency-patch any internet-facing WebLogic / Fusion Middleware and E-Business Suite nodes, prioritising EBS; schedule the remainder this cycle. <b>Owner:</b> Oracle / DBA Platform + ERP &amp; Middleware App Owners + SecOps (Vulnerability Mgmt) &middot; <b>By:</b> emergency for internet-facing WebLogic / Fusion MW / EBS; this cycle for the rest. <b>Next trigger:</b> a CISA KEV addition from this CPU, a public PoC for a WebLogic / EBS CVSS-10, or EBS extortion reaching Group&rsquo;s sector."},
+
+  {dom:"sec",sev:"crit",action:true,status:"act",evidence:"fact",title:"BeyondTrust Remote Support / PRA zero-day CVE-2026-102764 (CVSS 9.3) &mdash; exploited since late August by a China-nexus espionage actor, now KEV-listed; treat exposed appliances as breached: BeyondTrust disclosed (advisory BT26-05, 15 October) a critical authentication-bypass in Remote Support and Privileged Remote Access that lets an unauthenticated attacker perform arbitrary file operations and reach root-level compromise. It was exploited as a zero-day from 29 August; CISA added it to the Known Exploited Vulnerabilities catalogue on 16 October (federal remediation deadline 19 October, now passed). Mandiant and Google Threat Intelligence Group attribute exploitation to China-nexus ARMORY CASTLE (UNC5221 / WARP PANDA), deploying the Sawfly webshell and Bareclaw tunneler, deleting logs and exfiltrating via the appliance&rsquo;s file-transfer feature. SaaS instances were auto-patched 8 October; self-hosted appliances (versions 24.3.1&ndash;26.2.3) need patch BT26-05-RS.",src:"BeyondTrust advisory BT26-05 &middot; CISA KEV &middot; Mandiant / Google TIG &middot; Securityaffairs",url:"https://www.cisa.gov/known-exploited-vulnerabilities-catalog",why:"<span class='tag-fact'>Fact</span> CVE-2026-102764 (CVSS 9.3, auth bypass &rarr; root) was exploited as a zero-day from 29 Aug; on CISA KEV since 16 Oct; China-nexus attribution with Sawfly / Bareclaw implants; SaaS auto-patched 8 Oct, self-hosted needs BT26-05-RS. <span class='tag-assum'>Assumption</span> If Group uses BeyondTrust Remote Support / PRA for vendor or privileged remote access, it brokered trusted sessions into the estate throughout the exposure window. <b>Act (assume-breach):</b> confirm patched; because exploitation preceded the patch, hunt Sawfly / Bareclaw and web-root anomalies, review audit logs for gaps, rotate every credential the appliance could reach (high-privilege first), and map all systems it accessed from 29 Aug. <b>Owner:</b> PAM / Identity Infra + SecOps (IR / Threat Hunt) &middot; <b>By:</b> immediate &mdash; federal deadline (19 Oct) passed. <b>Next trigger:</b> Sawfly / Bareclaw IoCs in Group telemetry, an attacker-created admin, or confirmation BeyondTrust RS / PRA is in the estate."},
+
+  {dom:"net",sev:"watch",action:false,status:"prepare",evidence:"fact",title:"PAN-OS GlobalProtect CVE-2026-0257 exploitation now pivots from the VPN gateway into VMware vCenter / ESXi &mdash; the remote-access flaw becomes a hypervisor-tenancy risk: Unit 42&rsquo;s 19 October update reports continued exploitation of the GlobalProtect authentication-bypass (KEV-listed since 13 May) by ransomware operators &mdash; Qilin (Spikey Scorpius), Inc (Tarnished Scorpius) and actors using Settra ransomware &mdash; across healthcare, financial services, government and energy. In one case attackers pivoted from the VPN gateway to the vCenter appliance, disabled security controls on ESXi hosts, and dumped credentials offline from a domain-controller VMDK, chaining with a Veeam flaw (CVE-2023-27532). The access pattern: foothold &rarr; MFA bypass to a VPN session &rarr; RMM-based recon &rarr; RDP / SMB lateral movement &rarr; credential theft and ransomware.",src:"Unit 42 (Palo Alto Networks) &middot; The Hacker News",url:"https://unit42.paloaltonetworks.com/active-exploitation-of-pan-os-cve-2026-0257/",why:"<span class='tag-fact'>Fact</span> CVE-2026-0257 (GlobalProtect auth bypass, KEV since 13 May) is under continued ransomware exploitation; a confirmed case pivots VPN&rarr;vCenter&rarr;ESXi and dumps DC credentials from a VMDK. <span class='tag-assum'>Assumption</span> Group runs a VMware vSphere / vCenter / ESXi estate; if it also fronts remote access with Palo Alto GlobalProtect, the VPN&rarr;hypervisor path is directly relevant. <b>Prepare:</b> confirm GlobalProtect is on a fixed PAN-OS / mitigated; review VPN authentication and session logs for bypass indicators; and specifically hunt the vCenter / ESXi pivot &mdash; unexpected ESXi control changes, offline VMDK access to domain-controller disks, and the chained Veeam CVE-2023-27532. <b>Owner:</b> Network Edge / Remote Access + Virtualisation (VMware) + SecOps &middot; <b>By:</b> verify this week. <b>Next trigger:</b> GlobalProtect confirmed in the estate, VPN-log detections, or ESXi anomalies in Group telemetry."},
+
+  {dom:"ai",sev:"watch",action:false,status:"monitor",evidence:"fact",title:"llm-d reaches 1.0 under the CNCF &mdash; an open, portable distributed-inference stack claiming 5&ndash;10&times; lower cost for agentic workloads on commodity GPUs: the llm-d project (founded 2025 by Red Hat, IBM, Google Cloud, CoreWeave and NVIDIA, now CNCF-governed) announced its 1.0 release on 20 October, positioning a &lsquo;hardened core for distributed inference&rsquo; for day-two production operations. It runs Kubernetes-native across model servers (vLLM, SGLang) and multiple accelerators, with prefix-cache and load-aware routing, KV-cache offloading, prefill / decode disaggregation, multi-tenant QoS, zero-downtime operations and agent-aware session routing. IBM Research reports ~11.5&times; lower inference cost than an all-proprietary setup, a ~98% prefix-cache hit rate and ~$0.11 per million tokens, and up to 5&ndash;10&times; lower per-token cost than comparable commercial API pricing for context-heavy agent workloads.",src:"IBM Newsroom / Red Hat &middot; CNCF (llm-d 1.0)",url:"https://newsroom.ibm.com/2026-10-20-llm-d-1-0-advances-open,-cost-efficient-ai-inference-for-production-scale",why:"<span class='tag-fact'>Fact</span> llm-d 1.0 is a CNCF-governed, open, Kubernetes-native distributed-inference stack (vLLM / SGLang, multi-accelerator) with vendor-reported 5&ndash;10&times; cost reductions for agentic workloads on existing GPU fleets. <span class='tag-assum'>Assumption</span> Group&rsquo;s enterprise-AI operating model weighs proprietary per-token API pricing against owned / sovereign GPU capacity; a maturing open serving layer changes the inference-economics and lock-in calculus. <b>Monitor:</b> factor an open, portable inference stack into AI-platform strategy and TCO modelling as a counter-lever to proprietary-API lock-in and a route to on-prem / sovereign inference; no immediate action. <b>Owner:</b> Enterprise Architecture + AI Platform / MLOps &middot; <b>Next trigger:</b> a production reference of an open stack at enterprise scale, a supported distribution reaching Group&rsquo;s platform, or an inference-cost inflection in Group&rsquo;s AI roadmap."},
+
+  {dom:"platform",sev:"watch",action:false,status:"prepare",evidence:"fact",title:"Azure OpenAI GPT-4o / GPT-4o-mini retirement is now in effect &mdash; region-by-region auto-upgrades are rolling, and pinned PTU / NoAutoUpgrade deployments break with HTTP 410: the GA gpt-4o (2024-11-20) and gpt-4o-mini (2024-07-18) versions in Azure OpenAI / Microsoft Foundry reached their retirement date (1 October 2026, described as non-extendable). Standard, Data Zone Standard and Global Standard deployments are being auto-upgraded region by region on Microsoft&rsquo;s timeline (suggested targets gpt-5.1 and gpt-4.1-mini); Provisioned (PTU) and any deployment set to NoAutoUpgrade are not auto-upgraded and must be migrated manually or they stop working, with calls to a retired deployment returning HTTP 410 Gone and no automatic fallback. The model contract is broadly compatible but prompts and evaluations must be re-validated.",src:"Microsoft Foundry model lifecycle (Azure OpenAI retirements)",url:"https://learn.microsoft.com/en-us/azure/ai-foundry/concepts/models-sold-directly-by-azure",why:"<span class='tag-fact'>Fact</span> gpt-4o / gpt-4o-mini GA versions retired 1 Oct 2026 on Azure OpenAI; Standard tiers auto-upgrade region-by-region, but PTU / NoAutoUpgrade deployments return HTTP 410 if not migrated; no automatic fallback. <span class='tag-assum'>Assumption</span> If any Group application calls a pinned gpt-4o / gpt-4o-mini Azure OpenAI deployment &mdash; especially on PTU or NoAutoUpgrade &mdash; it faces a hard break rather than a silent upgrade. <b>Prepare:</b> inventory Azure OpenAI deployments for pinned gpt-4o / gpt-4o-mini versions, migrate PTU / NoAutoUpgrade deployments to a supported model, and re-run prompt / evaluation tests before cutover; treat vendor model-retirement cadence as a standing forced-migration risk in the AI roadmap. <b>Owner:</b> AI Platform / App Owners + Cloud Platform (Azure) &middot; <b>By:</b> before any remaining regional auto-upgrade or PTU break. <b>Next trigger:</b> a pinned deployment returning HTTP 410, or the next Azure OpenAI / Foundry model-retirement notice."},
+];
+
+const SEVLABEL = {crit:"Critical",watch:"Watch",fyi:"FYI"};
+
+function govWhy(){
+  return `<div class="why">
+    <span class="wl">Why it matters for Group</span>
+    EU AI Act enforcement is live and <b>not</b> paused. Article 50's transparency duties apply to in-scope systems, but the <b>marking obligation for generative AI already on the market before 2 Aug 2026 carries a transitional deadline of 2 December 2026 (~43 days)</b>. The Commission's non-binding Art. 50 guidelines (20 July 2026) are the enforcement reference.
+    <table class="compliance">
+      <tr><th>Obligation</th><th>Original</th><th>New</th><th>Status</th></tr>
+      <tr><td>GPAI enforcement (fines up to &euro;15M / 3% turnover)</td><td>2 Aug 2026</td><td>2 Aug 2026 <em>unchanged</em></td><td><span class="badge b-live">Live</span></td></tr>
+      <tr><td>Art. 50 marking (generative AI)</td><td>2 Aug 2026</td><td>2 Aug 2026 (new) &middot; 2 Dec 2026 (pre-existing)</td><td><span class="badge b-live">Live &middot; ~43 days</span></td></tr>
+      <tr><td>CRA Art. 14 reporting (24h/72h/14-day, ENISA platform)</td><td>&mdash;</td><td>in force 11 Sept 2026</td><td><span class="badge b-live">Live</span></td></tr>
+      <tr><td>Annex III HRAIS (recruitment, credit scoring)</td><td>2 Aug 2026</td><td>2 Dec 2027</td><td><span class="badge b-def">Deferred</span></td></tr>
+      <tr><td>Annex I HRAIS (medical devices, radio equipment)</td><td>2 Aug 2027</td><td>2 Aug 2028</td><td><span class="badge b-def">Deferred</span></td></tr>
+    </table>
+  </div>`;
+}
+
+function cardHTML(it){
+  const why = it.gov ? govWhy() : `<div class="why"><span class="wl">Why it matters for Group</span>${it.why}</div>`;
+  return `<div class="card ${it.sev} ${it.full?'full':''}" data-dom="${it.dom}" data-sev="${it.sev}" data-action="${it.action?1:0}">
+    <span class="sevtag"><span class="pip"></span>${SEVLABEL[it.sev]}</span>
+    <h3>${it.title}</h3>
+    <div class="src"><a href="${it.url}" target="_blank" rel="noopener">${it.src} ↗</a></div>
+    ${why}
+  </div>`;
+}
+
+function render(){
+  const grid = document.getElementById('grid');
+  grid.innerHTML = '';
+  DOMAINS.forEach(d=>{
+    const items = ITEMS.filter(i=>i.dom===d.id);
+    if(!items.length) return; // hide domains with zero items
+    const sec = document.createElement('section');
+    sec.id = d.id; sec.dataset.section = d.id; sec.dataset.empty = "0";
+    sec.innerHTML = `
+      <div class="dom-head">
+        <div class="dom-num">${d.num}</div>
+        <div class="dom-titleblock">
+          <h2>${d.title}</h2>
+          <div class="dcount">${items.length} items · <span class="visc">${items.length}</span> shown</div>
+        </div>
+      </div>
+      <div class="cards">${items.map(cardHTML).join('')}</div>`;
+    grid.appendChild(sec);
+  });
+  applyFilters();
+}
+
+const state = {dom:"all", sev:new Set(["crit","watch","fyi"]), actionOnly:false};
+
+function applyFilters(){
+  let anyVisible=false;
+  document.querySelectorAll('section[data-section]').forEach(sec=>{
+    let shown=0;
+    sec.querySelectorAll('.card').forEach(c=>{
+      const okDom = state.dom==="all" || c.dataset.dom===state.dom;
+      const okSev = state.sev.has(c.dataset.sev);
+      const okAct = !state.actionOnly || c.dataset.action==="1";
+      const vis = okDom && okSev && okAct;
+      c.style.display = vis?'':'none';
+      if(vis){shown++;anyVisible=true;}
+    });
+    sec.style.display = shown ? '' : 'none';
+    const v = sec.querySelector('.visc'); if(v) v.textContent = shown;
+  });
+  document.getElementById('empty').style.display = anyVisible?'none':'block';
+}
+
+// domain chips
+document.querySelectorAll('.chip.dom').forEach(ch=>{
+  ch.addEventListener('click',()=>{
+    document.querySelectorAll('.chip.dom').forEach(x=>x.classList.remove('on'));
+    ch.classList.add('on');
+    state.dom = ch.dataset.dom;
+    applyFilters();
+  });
+});
+// severity chips (multi-toggle)
+document.querySelectorAll('.chip.sev').forEach(ch=>{
+  ch.addEventListener('click',()=>{
+    const s = ch.dataset.sev;
+    if(state.sev.has(s)){state.sev.delete(s);ch.classList.remove('on');}
+    else{state.sev.add(s);ch.classList.add('on');}
+    applyFilters();
+  });
+});
+document.getElementById('actionOnly').addEventListener('change',e=>{
+  state.actionOnly = e.target.checked; applyFilters();
+});
+
+render();
+
+// stagger reveal for cards on load
+window.addEventListener('load',()=>{
+  document.querySelectorAll('.card').forEach((c,i)=>{
+    c.style.animation='rise .5s cubic-bezier(.2,.7,.2,1) forwards';
+    c.style.animationDelay=(Math.min(i,12)*0.035)+'s';
+    c.style.opacity=0;
+  });
+});
+</script>
+</body>
+</html>
