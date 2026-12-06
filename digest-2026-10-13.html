@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Sector Intelligence Digest — 13 October 2026 · Group Technology Architecture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Hanken+Grotesk:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f6f3ec;
+    --paper-2:#efeae0;
+    --ink:#1b2a3a;
+    --ink-soft:#42546a;
+    --navy:#1b3a5c;
+    --navy-deep:#142c45;
+    --red:#c8102e;
+    --red-deep:#9c0c23;
+    --amber:#b7791f;
+    --slate:#64748b;
+    --line:#d9d2c4;
+    --line-strong:#c3baa8;
+    --card:#fffdf8;
+    --shadow:0 1px 0 rgba(20,44,69,.04), 0 8px 24px -16px rgba(20,44,69,.35);
+    --serif:'Fraunces',Georgia,serif;
+    --sans:'Hanken Grotesk',system-ui,sans-serif;
+    --mono:'IBM Plex Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:130px}
+  body{
+    font-family:var(--sans);
+    color:var(--ink);
+    background-color:var(--paper);
+    background-image:
+      radial-gradient(circle at 12% -10%, rgba(27,58,92,.05), transparent 40%),
+      radial-gradient(circle at 100% 0%, rgba(200,16,46,.04), transparent 35%);
+    background-attachment:fixed;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.5;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.03'/%3E%3C/svg%3E");
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px;position:relative;z-index:2}
+
+  /* ---------- MASTHEAD ---------- */
+  .masthead{padding:34px 0 22px;border-bottom:3px double var(--navy)}
+  .brandline{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+  .brand{font-family:var(--mono);font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--navy);font-weight:600}
+  .brand .mark{color:var(--red)}
+  .brand .co{font-size:1.5em}
+  .issue{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--ink-soft)}
+  h1.title{
+    font-family:var(--serif);font-weight:600;font-size:clamp(38px,6.5vw,76px);
+    line-height:.95;letter-spacing:-.02em;color:var(--navy-deep);margin:14px 0 10px;
+    font-optical-sizing:auto;
+  }
+  .title .em{font-style:italic;color:var(--red)}
+  .dateline{display:flex;gap:18px;flex-wrap:wrap;font-family:var(--mono);font-size:12px;color:var(--ink-soft);letter-spacing:.04em}
+  .dateline b{color:var(--navy);font-weight:600}
+
+  /* ---------- STICKY NAV ---------- */
+  .nav{position:sticky;top:0;z-index:40;background:rgba(246,243,236,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-strong)}
+  .nav-inner{max-width:1180px;margin:0 auto;padding:9px 28px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  .nav a{font-family:var(--mono);font-size:11px;letter-spacing:.03em;text-decoration:none;color:var(--ink-soft);
+    padding:5px 9px;border-radius:6px;display:inline-flex;align-items:center;gap:6px;transition:.15s;white-space:nowrap}
+  .nav a:hover{background:var(--paper-2);color:var(--navy)}
+  .nav a .ct{font-weight:600;color:var(--navy);font-size:10px;background:var(--paper-2);padding:1px 5px;border-radius:20px}
+  .nav a.reds{color:var(--red);font-weight:600}
+  .nav a.reds .dot{width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 0 3px rgba(200,16,46,.15)}
+  .nav-sep{flex:1}
+
+  section{padding:38px 0;border-bottom:1px solid var(--line)}
+  .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--red);font-weight:600;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+  .kicker::after{content:"";flex:1;height:1px;background:var(--line-strong)}
+
+  /* ---------- HERO (pattern + diff) ---------- */
+  .hero{display:grid;grid-template-columns:1.15fr 1fr;gap:42px;align-items:start}
+  .pattern .ph{font-family:var(--serif);font-size:clamp(24px,3vw,34px);line-height:1.12;color:var(--navy-deep);font-weight:600;margin-bottom:16px;letter-spacing:-.01em}
+  .pattern .ph .teeth{color:var(--red);font-style:italic}
+  .pattern p{font-size:16.5px;color:var(--ink-soft);margin-bottom:14px;max-width:54ch}
+  .pattern p strong{color:var(--navy);font-weight:700}
+  .pattern .ag-take{border-left:3px solid var(--red);padding:8px 0 8px 16px;font-size:15.5px;color:var(--ink)}
+  .pattern .ag-take b{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--red);display:block;margin-bottom:4px}
+
+  .diff h3{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--navy);margin-bottom:14px;font-weight:600}
+  .diff-list{display:flex;flex-direction:column;gap:11px}
+  .diff-item{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:12px 14px;box-shadow:var(--shadow)}
+  .diff-states{display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:11px;margin-bottom:5px;flex-wrap:wrap}
+  .st{padding:2px 7px;border-radius:5px;letter-spacing:.02em}
+  .st.old{background:var(--paper-2);color:var(--slate)}
+  .st.new{background:rgba(200,16,46,.1);color:var(--red-deep);font-weight:600}
+  .arrow{color:var(--red);font-weight:700}
+  .diff-topic{font-weight:700;font-size:13.5px;color:var(--navy-deep)}
+  .diff-detail{font-size:13px;color:var(--ink-soft);margin-top:3px}
+
+  /* ---------- ACTION REQUIRED ---------- */
+  .action-band{background:linear-gradient(180deg,var(--navy-deep),var(--navy));color:#fff;border-radius:14px;padding:26px 28px;box-shadow:0 20px 50px -28px rgba(20,44,69,.7)}
+  .action-band .kicker{color:#ff8a98}
+  .action-band .kicker::after{background:rgba(255,255,255,.18)}
+  .action-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px;margin-bottom:4px}
+  .action-head h2{font-family:var(--serif);font-size:26px;font-weight:600;letter-spacing:-.01em}
+  .action-sub{font-family:var(--mono);font-size:11px;color:rgba(255,255,255,.6);letter-spacing:.05em}
+  .actions{margin-top:18px;display:flex;flex-direction:column;gap:12px}
+  .act{display:grid;grid-template-columns:auto 1fr;gap:16px;padding:16px 18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-left:4px solid var(--red);border-radius:10px}
+  .act .num{font-family:var(--serif);font-size:30px;color:rgba(255,255,255,.35);line-height:1;font-weight:600}
+  .act h4{font-size:15.5px;font-weight:700;margin-bottom:7px;line-height:1.3}
+  .act .domain-tag{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#ffb3bd}
+  .act .sug{font-size:13.5px;color:rgba(255,255,255,.82);margin:6px 0 10px}
+  .act .sug b{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#ff8a98;font-weight:600}
+  .act .meta-row{display:flex;gap:22px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;color:rgba(255,255,255,.55)}
+  .act .meta-row span b{color:#fff;font-weight:600}
+
+  /* ---------- FILTER BAR ---------- */
+  .filterbar{position:sticky;top:42px;z-index:30;background:rgba(246,243,236,.94);backdrop-filter:blur(8px);
+    border:1px solid var(--line-strong);border-radius:12px;padding:12px 16px;margin:30px 0 0;
+    display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+  .fgroup{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  .flabel{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--slate);margin-right:2px}
+  .chip{font-family:var(--mono);font-size:11px;letter-spacing:.02em;border:1px solid var(--line-strong);background:var(--card);
+    color:var(--ink-soft);padding:5px 11px;border-radius:20px;cursor:pointer;transition:.15s;user-select:none}
+  .chip:hover{border-color:var(--navy);color:var(--navy)}
+  .chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .chip.sev-crit.on{background:var(--red);border-color:var(--red)}
+  .chip.sev-watch.on{background:var(--amber);border-color:var(--amber)}
+  .chip.sev-fyi.on{background:var(--slate);border-color:var(--slate)}
+  .chip .sw{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:middle}
+  .sw.crit{background:var(--red)} .sw.watch{background:var(--amber)} .sw.fyi{background:var(--slate)}
+  .toggle{margin-left:auto;display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;color:var(--ink-soft);cursor:pointer}
+  .toggle input{appearance:none;width:34px;height:19px;background:var(--line-strong);border-radius:20px;position:relative;cursor:pointer;transition:.2s}
+  .toggle input::after{content:"";position:absolute;width:15px;height:15px;background:#fff;border-radius:50%;top:2px;left:2px;transition:.2s}
+  .toggle input:checked{background:var(--red)}
+  .toggle input:checked::after{left:17px}
+
+  /* ---------- DOMAIN SECTIONS / CARDS ---------- */
+  .dom-head{display:flex;align-items:baseline;gap:14px;margin-bottom:20px}
+  .dom-num{font-family:var(--serif);font-size:44px;font-weight:600;color:var(--line-strong);line-height:.8}
+  .dom-titleblock h2{font-family:var(--serif);font-size:26px;font-weight:600;color:var(--navy-deep);letter-spacing:-.01em;line-height:1.05}
+  .dom-titleblock .dcount{font-family:var(--mono);font-size:11px;color:var(--slate);letter-spacing:.06em;margin-top:3px}
+
+  .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:18px 20px;box-shadow:var(--shadow);
+    position:relative;display:flex;flex-direction:column;transition:transform .15s, box-shadow .15s;border-left-width:4px}
+  .card:hover{transform:translateY(-2px);box-shadow:0 14px 34px -20px rgba(20,44,69,.5)}
+  .card.crit{border-left-color:var(--red)}
+  .card.watch{border-left-color:var(--amber)}
+  .card.fyi{border-left-color:var(--slate)}
+  .card .sevtag{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;
+    text-transform:uppercase;font-weight:600;margin-bottom:9px;align-self:flex-start}
+  .card.crit .sevtag{color:var(--red)} .card.watch .sevtag{color:var(--amber)} .card.fyi .sevtag{color:var(--slate)}
+  .sevtag .pip{width:9px;height:9px;border-radius:50%}
+  .crit .pip{background:var(--red)} .watch .pip{background:var(--amber)} .fyi .pip{background:var(--slate)}
+  .card h3{font-size:16px;font-weight:700;line-height:1.28;color:var(--navy-deep);margin-bottom:10px}
+  .card .src{font-family:var(--mono);font-size:11px;margin-bottom:12px}
+  .card .src a{color:var(--navy);text-decoration:none;border-bottom:1px dotted var(--line-strong)}
+  .card .src a:hover{color:var(--red);border-color:var(--red)}
+  .card .why{margin-top:auto;background:var(--paper);border-radius:8px;padding:11px 13px;font-size:13.5px;color:var(--ink-soft)}
+  .card .why .wl{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--navy);font-weight:600;display:block;margin-bottom:4px}
+  .card .why b{color:var(--navy);font-weight:700}
+  .tag-fact{font-family:var(--mono);font-size:9.5px;background:rgba(27,58,92,.1);color:var(--navy);padding:1px 5px;border-radius:4px;letter-spacing:.05em;text-transform:uppercase;font-weight:600}
+  .tag-assum{font-family:var(--mono);font-size:9.5px;background:rgba(183,121,31,.14);color:var(--amber);padding:1px 5px;border-radius:4px;letter-spacing:.05em;text-transform:uppercase;font-weight:600}
+  .card.full{grid-column:1/-1}
+
+  /* compliance table inside gov card */
+  table.compliance{width:100%;border-collapse:collapse;margin:6px 0 12px;font-size:12.5px}
+  table.compliance th{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;text-align:left;
+    color:var(--slate);border-bottom:1.5px solid var(--line-strong);padding:7px 10px;font-weight:600}
+  table.compliance td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  table.compliance tr:last-child td{border-bottom:none}
+  .badge{font-family:var(--mono);font-size:10px;font-weight:600;padding:2px 8px;border-radius:20px;letter-spacing:.04em;white-space:nowrap}
+  .b-live{background:rgba(200,16,46,.12);color:var(--red-deep)}
+  .b-def{background:var(--paper-2);color:var(--slate)}
+  .b-new{background:rgba(27,58,92,.12);color:var(--navy)}
+
+  /* ---------- RADAR ---------- */
+  .radar{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 4px}
+  .radar .ritem{display:grid;grid-template-columns:auto 1fr;gap:14px;padding:13px 16px;border-bottom:1px solid var(--line)}
+  .radar .ritem:last-child{border-bottom:none}
+  .radar .rdot{width:9px;height:9px;border-radius:50%;background:var(--slate);margin-top:6px}
+  .radar .rtext{font-size:14px;color:var(--ink-soft)}
+  .radar .rtext b{color:var(--navy-deep);font-weight:700}
+  .radar .rtext .nt{display:block;font-family:var(--mono);font-size:11px;color:var(--slate);margin-top:4px;letter-spacing:.02em}
+
+  .empty{display:none;text-align:center;padding:40px;font-family:var(--mono);font-size:13px;color:var(--slate)}
+  .empty-dom{grid-column:1/-1;font-family:var(--mono);font-size:12px;color:var(--slate);background:var(--paper);border:1px dashed var(--line-strong);border-radius:10px;padding:18px 16px;text-align:center;letter-spacing:.02em}
+
+  /* ---------- LEGEND + FOOTER ---------- */
+  .legend{display:flex;gap:28px;flex-wrap:wrap;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:16px 22px}
+  .legend .li{display:flex;gap:9px;align-items:flex-start;font-size:13px;color:var(--ink-soft);max-width:240px}
+  .legend .pip{width:11px;height:11px;border-radius:50%;margin-top:4px;flex:none}
+  .legend .li b{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--navy)}
+  footer{padding:34px 0 60px}
+  footer .src-line{font-family:var(--mono);font-size:11px;color:var(--slate);line-height:1.9;letter-spacing:.02em}
+  footer .colophon{margin-top:18px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--navy);border-top:1px solid var(--line);padding-top:16px}
+  footer .colophon .mark{color:var(--red)}
+
+  /* ---------- ALERT BANNER ---------- */
+  .pub-alert{background:rgba(200,16,46,.08);border:1px solid var(--red);border-left:4px solid var(--red);border-radius:10px;padding:14px 18px;margin:0 0 6px;font-size:13.5px;color:var(--ink)}
+  .pub-alert b{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--red-deep);display:block;margin-bottom:5px}
+
+  .reveal{opacity:0;transform:translateY(14px);animation:rise .6s cubic-bezier(.2,.7,.2,1) forwards}
+  @keyframes rise{to{opacity:1;transform:none}}
+
+  @media(max-width:860px){
+    .hero{grid-template-columns:1fr;gap:32px}
+    .cards{grid-template-columns:1fr}
+    .act{grid-template-columns:1fr}
+    .act .num{display:none}
+    h1.title{font-size:44px}
+    .filterbar{top:40px}
+  }
+  @media print{
+    .nav,.filterbar,body::before{display:none}
+    .card,.act,.diff-item{break-inside:avoid;box-shadow:none}
+    body{background:#fff}
+  }
+</style>
+</head>
+<body>
+
+<!-- MASTHEAD -->
+<header class="masthead">
+  <div class="wrap">
+    <div class="brandline">
+      <div class="brand"><span class="mark">&#9648;</span> <span class="co">Group</span> &middot; Technology Architecture</div>
+      <div class="issue">ISSUE #87 &middot; 2 DOMAINS &middot; 4 ITEMS</div>
+    </div>
+    <h1 class="title">Daily Sector <span class="em">Intelligence</span> Digest</h1>
+    <div class="dateline">
+      <span><b>Tuesday, 13 October 2026</b></span>
+      <span>4 critical</span>
+      <span>4 act</span>
+      <span>~5 min read</span>
+    </div>
+  </div>
+</header>
+
+
+<!-- STICKY NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#sec">Security &amp; Resilience <span class="ct">3</span></a>
+    <a href="#platform">Platform &amp; Cloud <span class="ct">1</span></a>
+    <a href="#radar">Radar <span class="ct">5</span></a>
+    <span class="nav-sep"></span>
+    <a href="archive.html">Past editions &#8599;</a>
+    <a href="#action" class="reds"><span class="dot"></span> 4 need action</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <div class="pub-alert" style="margin-top:26px">
+    <b>&#9888; Live site not updated this run</b>
+    The local n8n publishing workflow (GitHub Push) was unavailable this session (the n8n MCP tools were absent and the local VM cannot reach the Mac&rsquo;s n8n or GitHub), so <a href="https://digest.blackbox.icu/">https://digest.blackbox.icu/</a> was not refreshed. It currently shows <b>Issue #82 (3 October)</b> &mdash; now <b>five editions behind</b>. This Issue #87, its HTML / Markdown editions and the updated archive are saved to the project folder and delivered by email and Slack. To restore the live site, re-run the n8n &ldquo;GitHub Push&rdquo; workflow (<span style="font-family:var(--mono)">BAZBpmqMpMjMbnIM</span>) once the computer / n8n is back online, or push <span style="font-family:var(--mono)">index.html</span> + <span style="font-family:var(--mono)">archive.html</span> and the dated editions <span style="font-family:var(--mono)">digest-2026-10-04.html</span> (#83), <span style="font-family:var(--mono)">digest-2026-10-06.html</span> (#84), <span style="font-family:var(--mono)">digest-2026-10-09.html</span> (#85), <span style="font-family:var(--mono)">digest-2026-10-10.html</span> (#86) and <span style="font-family:var(--mono)">digest-2026-10-13.html</span> (#87) to <span style="font-family:var(--mono)">vbahar2014-ux/work</span> (branch <span style="font-family:var(--mono)">main</span>) so Cloudflare Pages redeploys.
+  </div>
+
+    <!-- HERO: PATTERN + DIFF -->
+  <section class="hero reveal" style="border-bottom:1px solid var(--line)">
+    <div class="pattern">
+      <div class="kicker">&#9889; Pattern of the Day</div>
+      <div class="ph">On the one day Microsoft hands out its largest-ever patch bundle, it also stops patching the past &mdash; and <span class="teeth">both edges of that cut</span> fall on the same estate.</div>
+      <p>October&rsquo;s Patch Tuesday is simultaneously the biggest on record (about <strong>1,411 fixes</strong>, 70 Critical, 57 of them remote code execution) and a hard lifecycle boundary. The same 13 October that ships an actively-exploited <strong>Windows Shell Mark-of-the-Web bypass (CVE-2026-96951)</strong> and a Critical <strong>Active Directory Domain Services RCE (CVE-2026-70229)</strong> is also the day <strong>Windows Server 2012 R2</strong> exhausts its final ESU &mdash; no further patch at any price &mdash; and Windows 10 commercial ESU year one, Windows Server 2022 mainstream, Office 2021 / LTSC 2021 and 2016 LTSB all end. The supported estate gets a very long queue to triage by exploitability; the end-of-support estate gets nothing, permanently.</p>
+      <p>This lands on a security picture that has not relented. The <strong>Atlassian</strong> pre-authentication file read (CVE-2026-21589, CVSS 9.3) is still under <strong>active in-the-wild exploitation</strong> a week after its public watchTowr proof-of-concept, and <strong>FortiBleed</strong> plus the lapsed-KEV edge wall still trade on credentials and footholds a patch cannot undo. The binding discipline for Group is therefore triage-by-exploitability on the supported estate &mdash; the exploited zero-day and the identity-core RCE first &mdash; while treating the end-of-support estate as an inventory-and-isolate problem, not a patch problem, because for it there is no longer a patch to apply.</p>
+      <div class="ag-take">
+        <b>For Group</b>
+        Emergency-patch <strong>CVE-2026-96951</strong> (exploited) and <strong>CVE-2026-70229</strong> (AD DS RCE) across the estate now, and run the rest of the ~1,411-fix bundle through this cycle by exploitability. Confirm <strong>today</strong> that no Windows Server 2012 R2, Windows 10, Office 2021 / LTSC 2021, 2016 LTSB or Windows 11 24H2 Home/Pro system remains without a migration path or purchased ESU, and put <strong>Exchange 2016 / 2019</strong> on its 1 November ESU clock. Hold the <strong>Atlassian Data Center estate</strong> and the <strong>FortiBleed / lapsed-KEV edge wall</strong> (NetScaler CVE-2026-88779, FortiMail, Cisco SD-WAN, Apple, SharePoint ToolShell / Warlock) on patch-and-hunt with credential rotation and assume-compromise. Standing: software-supply-chain hygiene, AI-compute TCO / memory lock-ins, the ccTLD trust-chain watchpoint (CT / CAA / DNSSEC for Group domains), and EU AI Act Art.&nbsp;50 marking due 2&nbsp;Dec&nbsp;2026 (~50 days).
+      </div>
+    </div>
+
+    <div class="diff">
+      <h3>&#128260; What&rsquo;s changed since Issue #86</h3>
+      <div class="diff-list">
+        <div class="diff-item">
+          <div class="diff-states"><span class="st old">&mdash;</span><span class="arrow">&rarr;</span><span class="st new">landed &middot; 1 exploited zero-day</span></div>
+          <div class="diff-topic">Microsoft October Patch Tuesday</div>
+          <div class="diff-detail">Today&rsquo;s release fixes about <strong>1,411 flaws</strong> (70 Critical, 57 RCE) with three zero-days &mdash; including an <strong>actively-exploited Windows Shell Mark-of-the-Web bypass (CVE-2026-96951)</strong> and a Critical <strong>Active Directory Domain Services RCE (CVE-2026-70229)</strong>. The exploited zero-day and the identity-core RCE jump the patch queue. [Fact]</div>
+        </div>
+        <div class="diff-item">
+          <div class="diff-states"><span class="st old">T&minus;3 (Prepare)</span><span class="arrow">&rarr;</span><span class="st new">effective today (Act)</span></div>
+          <div class="diff-topic">Microsoft 13 October support cliff arrives</div>
+          <div class="diff-detail">Windows Server 2012 R2 final ESU, Windows 10 commercial ESU year one, Windows Server 2022 mainstream, Office 2021 / LTSC 2021 and 2016 LTSB all end <strong>today</strong>; there is no further patch for Server 2012 R2 at any price, and today&rsquo;s Patch Tuesday is the last bundle these products will ever receive. Was &ldquo;Prepare, T&minus;3&rdquo; in #86. [Fact]</div>
+        </div>
+        <div class="diff-item">
+          <div class="diff-states"><span class="st old">public PoC</span><span class="arrow">&rarr;</span><span class="st new">still exploited (carried)</span></div>
+          <div class="diff-topic">Atlassian CVE-2026-21589</div>
+          <div class="diff-detail">Active in-the-wild exploitation continues a week after the public watchTowr PoC; no confirmed post-compromise / credential-use escalation has been reported yet. Remains a patch-and-hunt emergency. [Fact]</div>
+        </div>
+        <div class="diff-item">
+          <div class="diff-states"><span class="st old">carried</span><span class="arrow">&rarr;</span><span class="st new">no new state</span></div>
+          <div class="diff-topic">The edge / credential wall holds</div>
+          <div class="diff-detail">FortiBleed stays active (FBI/USSS advisory); NetScaler CVE-2026-88779 remains DoS-only; FortiMail, Cisco SD-WAN Manager, Apple CoreGraphics and SharePoint ToolShell / Warlock hold on assume-compromise. [Fact]</div>
+        </div>
+        <div class="diff-item">
+          <div class="diff-states"><span class="st old">Monitor</span><span class="arrow">&rarr;</span><span class="st new">Radar watchpoint</span></div>
+          <div class="diff-topic">ccTLD registry TLS-forgery demoted; other domains quiet</div>
+          <div class="diff-detail">The .gh / .sl / .as registry hijack is now beyond the 24&ndash;48h window and moves to a standing Radar trust-chain watchpoint (CT / CAA / DNSSEC monitoring for Group domains). <strong>No new 24&ndash;48h material item in AI, data sovereignty, regulation, infrastructure / DC, connectivity, the Turkish IT sector or cross-cutting tech.</strong> [Fact]</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+    <!-- ACTION REQUIRED -->
+  <section id="action" style="border:none;padding-top:34px">
+    <div class="action-band reveal">
+      <div class="kicker">Action Required</div>
+      <div class="action-head">
+        <h2>Deploy the actively-exploited Windows Shell zero-day and the Active Directory RCE from today&rsquo;s Patch Tuesday on an emergency cadence; confirm nothing legacy is left unpatched as the 13 October support cliff arrives; and hold Atlassian and the FortiBleed / lapsed-KEV edge wall on patch-and-hunt</h2>
+        <span class="action-sub">4 decisions &middot; assign owner &amp; date</span>
+      </div>
+      <div class="actions">
+        <div class="act">
+          <div class="num">01</div>
+          <div>
+            <span class="domain-tag">Security &amp; Operational Resilience &middot; NEW &middot; Patch Tuesday &middot; 1 exploited zero-day + AD DS RCE</span>
+            <h4>Emergency-patch the exploited Windows Shell zero-day (CVE-2026-96951) and the Active Directory Domain Services RCE (CVE-2026-70229); schedule the rest of the ~1,411-fix bundle by exploitability</h4>
+            <div class="sug"><b>Suggested action &middot; </b> Deploy CVE-2026-96951 (Windows Shell Mark-of-the-Web security-feature-bypass, actively exploited) and CVE-2026-70229 (Windows Active Directory Domain Services remote code execution, Critical) on an emergency ring across endpoints, servers and domain controllers; confirm the Mark-of-the-Web and Windows Defender Application Control (WDAC) controls still hold given the two disclosed SFB zero-days (CVE-2026-96951 and the .NET / WDAC bypass CVE-2026-108398); then run the remainder of the release (70 Critical, 57 RCE) through this patch cycle ranked by exploitability. Consequence of inaction: an actively-exploited bypass of a primary anti-phishing / anti-malware control stays open, and an unauthenticated / low-privilege path to AD DS RCE threatens the identity core of the estate.</div>
+            <div class="meta-row"><span>Owner: <b>Endpoint / Digital Workplace + Windows Platform + SecOps (Vulnerability Mgmt)</b></span><span>By when: <b>emergency ring within 72h; full cycle this window</b></span></div>
+          </div>
+        </div>
+        <div class="act">
+          <div class="num">02</div>
+          <div>
+            <span class="domain-tag">Platform &amp; Cloud Economics &middot; deadline arrived today &middot; final patch bundle</span>
+            <h4>The Microsoft 13 October support cliff is live &mdash; confirm today that no in-scope legacy Windows / Office system is left unpatched, unmigrated or without purchased ESU</h4>
+            <div class="sug"><b>Suggested action &middot; </b> As of today there is no further patch for Windows Server 2012 / 2012 R2 at any price (free Azure-VM ESU also ends), and Windows 10 commercial ESU year one, Windows Server 2022 mainstream, Office 2021 / LTSC 2021 and Windows 10 / IoT 2016 LTSB all end; Windows 11 24H2 Home &amp; Pro stop receiving monthly updates until moved to 25H2 / 26H2. Confirm no in-scope system remains without a migration path or a purchased ESU subscription; isolate any that do and schedule migration / ESU immediately; include kiosk / OT / industrial 2016 LTSB devices in the inventory; and put Exchange Server 2016 / 2019 on its 1 November ESU-end clock. Consequence of inaction: any lingering legacy Windows / Office host is, from today, permanently unpatchable and a standing compliance and security liability &mdash; a post-cliff zero-day would have no vendor fix.</div>
+            <div class="meta-row"><span>Owner: <b>Infrastructure / Windows Platform + Endpoint / Digital Workplace + Compliance</b></span><span>By when: <b>today (deadline arrived); Exchange by 1 Nov</b></span></div>
+          </div>
+        </div>
+        <div class="act">
+          <div class="num">03</div>
+          <div>
+            <span class="domain-tag">Security &amp; Operational Resilience &middot; carried &middot; CVSS 9.3 &middot; still actively exploited</span>
+            <h4>Hold the Atlassian Data Center estate on patch-and-hunt &mdash; CVE-2026-21589 is still under active exploitation a week after the public PoC</h4>
+            <div class="sug"><b>Suggested action &middot; </b> Confirm every self-managed Atlassian Data Center product &mdash; Bitbucket, Confluence, Jira Software, Jira Service Management, Bamboo, Crowd, Crucible / Fisheye &mdash; is on the fixed builds (Confluence 9.2.26 / 10.2.19; Jira Software &amp; JSM 10.3.26 / 11.3.12 plus 9.12.40 / 5.12.40; Bitbucket 9.4.26 / 10.2.8 / 10.5.1; Bamboo 10.2.24 / 12.1.12; Crowd 6.3.7 / 7.0.3 / 7.1.7 / 7.2.4; Crucible/Fisheye 4.9.15). Where any instance was reachable before patching, hunt for the advisory&rsquo;s traversal patterns and rotate any stored secrets / tokens; active in-the-wild exploitation (fingerprinting / sweeping for config files and secrets) continues. Consequence of inaction: an unauthenticated attacker reads files from the platforms holding Group&rsquo;s source code, pipelines, tickets and the credentials that unlock the rest of the estate.</div>
+            <div class="meta-row"><span>Owner: <b>Platform Engineering / DevOps + Collaboration + SecOps</b></span><span>By when: <b>immediately (exploitation ongoing)</b></span></div>
+          </div>
+        </div>
+        <div class="act">
+          <div class="num">04</div>
+          <div>
+            <span class="domain-tag">Security &amp; Operational Resilience &middot; carried &middot; patch alone insufficient &middot; assume-compromise</span>
+            <h4>Hold the FortiBleed credential campaign and the lapsed-KEV edge wall on assume-compromise &mdash; NetScaler, FortiMail, Cisco SD-WAN, Apple and SharePoint ToolShell / Warlock</h4>
+            <div class="sug"><b>Suggested action &middot; </b> FortiBleed (FBI / USSS advisory IC3 CSA 261006, 6 Oct) remains an active credential-harvesting campaign on internet-facing FortiGate firewalls and SSL-VPN &mdash; rotate admin and SSL-VPN credentials, terminate sessions / cookies, enforce phishing-resistant MFA, audit for attacker-created admin accounts, and rebuild where admins were locked out (a patch does not remediate it). In parallel, confirm the correct NetScaler fixed build for CVE-2026-88779 (14.1-73.41 / 13.1-64.28, not the September zero-day builds) and hold FortiMail CVE-2026-104286, Cisco Catalyst SD-WAN Manager CVE-2026-76504, Apple CoreGraphics CVE-2026-86950 and on-prem SharePoint ToolShell CVE-2026-65660 (Warlock ransomware active) on verify-and-hunt. Consequence of inaction: an attacker already holding valid credentials or an edge foothold walks in with no vulnerability to patch, and SharePoint ToolShell has a confirmed ransomware endgame.</div>
+            <div class="meta-row"><span>Owner: <b>Network Edge / Firewall Ops + Remote Access + Collaboration / SharePoint + Identity Infra + SecOps (Threat Hunt)</b></span><span>By when: <b>immediately (campaign ongoing / deadlines lapsed)</b></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FILTER BAR -->
+  <div class="filterbar" id="filterbar">
+    <div class="fgroup">
+      <span class="flabel">Domain</span>
+      <span class="chip dom on" data-dom="all">All</span>
+      <span class="chip dom" data-dom="sec">Security &amp; Resilience</span>
+      <span class="chip dom" data-dom="platform">Platform &amp; Cloud</span>
+    </div>
+    <div class="fgroup">
+      <span class="flabel">Severity</span>
+      <span class="chip sev sev-crit on" data-sev="crit"><span class="sw crit"></span>Critical</span>
+      <span class="chip sev sev-watch on" data-sev="watch"><span class="sw watch"></span>Watch</span>
+      <span class="chip sev sev-fyi on" data-sev="fyi"><span class="sw fyi"></span>FYI</span>
+    </div>
+    <label class="toggle"><input type="checkbox" id="actionOnly">Action only</label>
+  </div>
+
+  <div id="grid"></div>
+  <div class="empty" id="empty">No items match the current filter.</div>
+
+    <!-- RADAR -->
+  <section id="radar">
+    <div class="kicker">&#128225; Radar &mdash; early &amp; longer-horizon signals</div>
+    <div class="radar">
+      <div class="ritem"><span class="rdot"></span><div class="rtext"><b>AI-compute stays vendor-financed at scale &mdash; the on-prem AI TCO / memory watchpoint hardens.</b> A run of AI-infrastructure financing (multi-billion-dollar Anthropic compute contracts, the OpenAI&ndash;Nvidia $100B / 10GW programme, a ~$35bn Blackstone&ndash;Apollo infrastructure SPV and a reported Nvidia ~$500B financing push with six financial institutions) sits on top of the carried structural tightness: Micron&rsquo;s ~$100B of take-or-pay hyperscaler memory contracts through 2030 (HBM / DRAM shortages guided to end-2027) and Broadcom&rsquo;s offer to lend Anthropic up to $42B. Together they harden Group&rsquo;s on-prem AI TCO and vendor-concentration assumptions (Broadcom = VMware). <span class="nt">Next trigger: an HBM / DRAM price move, another vendor-financed compute megadeal, or a credit signal from a key Group infrastructure vendor that shifts Group&rsquo;s build-vs-buy.</span></div></div>
+      <div class="ritem"><span class="rdot"></span><div class="rtext"><b>Agentic governance shifts to runtime and identity.</b> Vendor and conference signals this week (Dell&rsquo;s AI Leadership Symposium on runtime governance for always-on agents, 12 Oct; Google&rsquo;s consolidation of enterprise AI into a single Gemini agent; Workday and Boomi &ldquo;guardrail&rdquo; platforms) point to enterprise AI operating models moving agent governance from design-time policy to runtime controls anchored on machine identity. No decision-forcing event for Group yet. <span class="nt">Next trigger: an agent-governance standard or platform capability Group would adopt, or EU AI Act guidance on agentic / autonomous-system governance.</span></div></div>
+      <div class="ritem"><span class="rdot"></span><div class="rtext"><b>ccTLD-registry TLS forgery &mdash; a standing DNS-to-certificate trust-chain watchpoint.</b> Last week&rsquo;s hijack of the .gh / .sl / .as registries to mint browser-trusted certificates for Google / YouTube domains is now beyond the 24&ndash;48h window but remains an architecture watchpoint: the registry &rarr; DNS &rarr; domain-validated-certificate chain can be subverted upstream of any Group system, and browser blocks do not protect non-Chrome users. <span class="nt">Next trigger: a fraudulent certificate observed for a Group domain in Certificate Transparency logs, or another registry compromise in Group&rsquo;s ccTLD footprint &mdash; add CT monitoring + CAA records + DNSSEC + registrar / registry locks for Group domains.</span></div></div>
+      <div class="ritem"><span class="rdot"></span><div class="rtext"><b>Turkish hyperscale / sovereign cloud capacity &mdash; an in-country data-residency option to track.</b> The Turkcell&ndash;Google Cloud &ldquo;Sovereign Cloud&rdquo; region in Ankara (three synchronised, independent data centres with customer-held encryption keys; positioned as Google Cloud&rsquo;s 43rd global region; construction from Q1 2026, full capacity targeted for 2028) stands as a future in-Türkiye data-residency and hyperscale option for Group&rsquo;s Turkish operations. No fresh 24&ndash;48h development this window. <span class="nt">Next trigger: a confirmed construction / region go-live milestone, or KVKK / BTK guidance referencing in-country sovereign cloud for regulated workloads.</span></div></div>
+      <div class="ritem"><span class="rdot"></span><div class="rtext"><b>EU regulatory clocks advance.</b> EU AI Act Article 50 marking for pre-existing generative AI is now ~50 days out (2 Dec 2026); GPAI enforcement live; CRA Article 14 reporting in force since 11 Sept; NIS2 / DORA autumn convergence and management-body liability continue; the EU DMA AWS+Azure cloud-gatekeeper decision is due by November. <span class="nt">Next trigger: a first GPAI enforcement action, Commission guidance on Art. 50 marking formats, or the DMA designation decision.</span></div></div>
+    </div>
+  </section>
+
+  <!-- LEGEND -->
+  <section style="border-bottom:none">
+    <div class="kicker">Severity Key</div>
+    <div class="legend">
+      <div class="li"><span class="pip" style="background:var(--red)"></span><span><b>Critical</b>Acts on a deadline or live threat — decide this cycle.</span></div>
+      <div class="li"><span class="pip" style="background:var(--amber)"></span><span><b>Watch</b>Material shift to factor into a model or roadmap.</span></div>
+      <div class="li"><span class="pip" style="background:var(--slate)"></span><span><b>FYI</b>Context worth knowing; no action implied.</span></div>
+      <div class="li"><span class="tag-fact" style="margin-top:2px">Fact</span><span style="margin-left:2px">Verified from source.</span></div>
+      <div class="li"><span class="tag-assum" style="margin-top:2px">Assumption</span><span style="margin-left:2px">Editorial inference, not yet confirmed.</span></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="src-line">
+      <strong style="color:var(--navy)">Sources &middot;</strong> Microsoft Security Update Guide (October 2026) &middot; BleepingComputer &middot; SANS ISC &middot; endoflife.ai &middot; Microsoft Lifecycle &middot; Atlassian security advisory (CVE-2026-21589) &middot; watchTowr &middot; The Hacker News &middot; Help Net Security &middot; BleepingComputer (Atlassian exploitation) &middot; FBI / US Secret Service joint advisory (IC3 CSA 261006, 6 Oct) &middot; SOCRadar &middot; CISA Known Exploited Vulnerabilities Catalog &middot; Citrix CTX697174 &middot; Fortinet PSIRT &middot; Cisco PSIRT &middot; Apple &middot; Google Security Blog (ccTLD registry hijacks) &middot; Certificate Transparency logs &middot; Micron &middot; Broadcom &middot; Anadolu Agency (Turkcell&ndash;Google Cloud) &middot; artificialintelligenceact.eu &middot; European Commission &nbsp;&middot;&nbsp; <em>Issue #87 (Tuesday, 13 October 2026) is a focused edition: the last 24&ndash;48 hours produced material change almost entirely in Security &amp; Operational Resilience and Platform &amp; Cloud Economics, dominated by two events that fall on the same day &mdash; Microsoft&rsquo;s October Patch Tuesday (~1,411 fixes, three zero-days including the actively-exploited Windows Shell Mark-of-the-Web bypass CVE-2026-96951 and a Critical Active Directory Domain Services RCE CVE-2026-70229) and the arrival of the 13 October Microsoft support cliff (Windows Server 2012 R2 final ESU, Windows 10 commercial ESU year one, Windows Server 2022 mainstream, Office 2021 / LTSC 2021 and 2016 LTSB). The Atlassian pre-authentication file read (CVE-2026-21589) remains under active exploitation, and FortiBleed with the lapsed-KEV edge wall (NetScaler CVE-2026-88779, FortiMail, Cisco SD-WAN Manager, Apple CoreGraphics, SharePoint ToolShell / Warlock) hold on assume-compromise. AI, data sovereignty, regulation, infrastructure / data centres, connectivity, the Turkish IT sector and cross-cutting tech recorded no development meeting the 24&ndash;48h materiality bar and are held in Radar rather than padded. Every date, deadline, CVSS score and version number cited was verified against the primary or authoritative source before publication.</em>
+    </div>
+    <div class="colophon"><span class="mark">&#9648;</span> Group &middot; Technology Architecture &middot; Daily Sector Intelligence Digest &middot; Issue #87</div>
+  </footer>
+
+
+</div>
+
+<script>
+const DOMAINS = [
+  {id:"sec",      num:"1", title:"Security & Operational Resilience"},
+  {id:"ai",       num:"2", title:"AI & Agentic Systems"},
+  {id:"platform", num:"3", title:"Platform & Cloud Economics"},
+  {id:"dc",       num:"4", title:"Infrastructure & Data Centers"},
+  {id:"gov",      num:"5", title:"Regulation & Compliance"},
+  {id:"sovereign",num:"6", title:"Data Sovereignty & Sovereign AI"},
+  {id:"net",      num:"7", title:"Connectivity & Networking"},
+  {id:"tr",       num:"8", title:"Turkish IT Sector"},
+  {id:"tech",     num:"9", title:"Technology & Sector Shifts"},
+];
+
+const ITEMS = [
+  {dom:"sec",sev:"crit",action:true,status:"act",evidence:"fact",title:"Microsoft's October Patch Tuesday (13 Oct) fixes about 1,411 vulnerabilities including three zero-days &mdash; one, a Windows Shell flaw, already under active attack: the release addresses roughly 1,411 flaws on Patch Tuesday itself (70 rated Critical, 57 of them remote code execution; a further 348 were fixed earlier in the month), the largest single Patch Tuesday on record. Three are zero-days. CVE-2026-96951, a Windows Shell security-feature-bypass that defeats the Mark-of-the-Web (MotW) protection, is actively exploited in the wild. CVE-2026-108398, a .NET Framework security-feature-bypass reported by Google Project Zero (James Forshaw), is publicly disclosed and can bypass Windows Defender Application Control (WDAC). CVE-2026-92707, a MessagePack-CSharp denial-of-service in .NET, is publicly disclosed. Among the Critical remote-code-execution fixes is CVE-2026-70229 in Windows Active Directory Domain Services. Because 13 October is also the Microsoft support cliff, several legacy Windows and Office products reach end of support on the same day and do not receive this bundle at all.",src:"Microsoft Security Update Guide &middot; BleepingComputer &middot; SANS ISC",url:"https://www.bleepingcomputer.com/news/microsoft/microsoft-october-2026-patch-tuesday-fixes-1-411-flaws-3-zero-days/",why:"<span class='tag-fact'>Fact</span> The 13 Oct release fixes ~1,411 flaws (70 Critical, 57 RCE) with three zero-days: CVE-2026-96951 (Windows Shell MotW bypass, actively exploited), CVE-2026-108398 (.NET / WDAC bypass, publicly disclosed, Google Project Zero), CVE-2026-92707 (MessagePack-CSharp DoS, publicly disclosed); the Critical set includes CVE-2026-70229 (Windows Active Directory Domain Services RCE). <span class='tag-assum'>Assumption</span> Group runs Windows endpoints, servers and Active Directory at scale; an actively-exploited bypass of the Mark-of-the-Web anti-malware control weakens a primary phishing / download defence, and an AD DS RCE threatens the identity core. <b>Act:</b> deploy CVE-2026-96951 and CVE-2026-70229 on an emergency ring across endpoints, servers and domain controllers; verify MotW / WDAC-dependent controls still hold; schedule the remainder by exploitability this cycle. <b>Owner:</b> Endpoint / Digital Workplace + Windows Platform + SecOps (Vulnerability Mgmt) &middot; <b>By:</b> emergency ring within 72h; full cycle this window. <b>Next trigger:</b> a CISA KEV addition for CVE-2026-96951, a public exploit for the AD DS RCE, or detections in Group telemetry."},
+
+  {dom:"sec",sev:"crit",action:true,status:"act",evidence:"fact",title:"Atlassian CVE-2026-21589 (CVSS 9.3) is still under active in-the-wild exploitation a week after its public proof-of-concept &mdash; the critical unauthenticated file-access flaw in eight self-managed Data Center products remains a patch-and-hunt emergency: disclosed by Atlassian on 5 October and affecting all versions of Bitbucket, Confluence, Jira Software, Jira Service Management, Bamboo, Crowd and Crucible/Fisheye Data Center, the flaw lets an unauthenticated attacker read files from an application's web root given the exact path. A public watchTowr proof-of-concept and scanning tool are out, and exploitation (so far fingerprinting and sweeping for configuration files and secrets, not yet confirmed post-compromise) continues this week. Fixed builds: Confluence 9.2.26 / 10.2.19; Jira Software and JSM 10.3.26 / 11.3.12 plus 9.12.40 / 5.12.40; Bitbucket 9.4.26 / 10.2.8 / 10.5.1; Bamboo 10.2.24 / 12.1.12; Crowd 6.3.7 / 7.0.3 / 7.1.7 / 7.2.4; Crucible/Fisheye 4.9.15. Affected cloud products are already patched.",src:"watchTowr &middot; BleepingComputer &middot; The Hacker News &middot; Atlassian advisory",url:"https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-atlassian-flaw-after-public-poc-release/",why:"<span class='tag-fact'>Fact</span> CVE-2026-21589 (CVSS 9.3) has a public watchTowr PoC and scanning tool and remains under active in-the-wild exploitation a week on; it affects all versions of eight self-managed Atlassian Data Center products, with fixed builds released; no confirmed post-compromise / credential-use escalation reported yet. <span class='tag-assum'>Assumption</span> A group of Group's scale very likely runs one or more as core developer-collaboration and ITSM platforms; an unauthenticated file read exposes source, pipeline configuration and stored secrets / tokens. <b>Act:</b> confirm all affected instances on the fixed builds; where any was reachable before patching, hunt for the advisory's traversal patterns and rotate stored secrets / tokens. <b>Owner:</b> Platform Engineering / DevOps + Collaboration + SecOps &middot; <b>By:</b> immediately (exploitation ongoing). <b>Next trigger:</b> confirmed post-compromise / credential use, a KEV addition, or signs of compromise in Group's Atlassian estate."},
+
+  {dom:"sec",sev:"crit",action:true,status:"act",evidence:"fact",full:true,title:"The edge and credential wall holds on assume-compromise &mdash; FortiBleed plus NetScaler CVE-2026-88779, FortiMail, the September NetScaler zero-days, Cisco SD-WAN Manager, Apple CoreGraphics and SharePoint ToolShell/Warlock all carry with no new state this window: the FBI/US Secret Service FortiBleed advisory (IC3 CSA 261006, 6 Oct) describes an active credential-harvesting campaign on internet-facing FortiGate firewalls and SSL-VPN gateways that abuses reused / leaked credentials and legacy SHA-256 password storage &mdash; SOCRadar counts 86,644 compromised device credentials across 194 countries, with access sold to INC and Lynx ransomware &mdash; and a software patch alone does not remediate it. Alongside it, everything whose KEV clock has lapsed stays on verify-and-hunt. NetScaler CVE-2026-88779 (CVSS 8.7, SAML-precondition memory overflow &rarr; repeatable DoS; federal deadline lapsed 7 Oct) is confirmed DoS-only by watchTowr and must be on 14.1-73.41 / 13.1-64.28 (FIPS equivalents) &mdash; not the September zero-day builds 14.1-73.37 / 13.1-64.23. FortiMail CVE-2026-104286 (CVSS 9.8, unauthenticated file-write &rarr; RCE; fixed 8.0.2 / 7.6.7 / 7.4.9; lapsed 4 Oct), the September NetScaler zero-days CVE-2026-88771 / 88772 (web shells survive the patch), Cisco Catalyst SD-WAN Manager CVE-2026-76504 (unauthenticated admin-API bypass, CVSS 9.8, no workaround) and Apple CoreGraphics CVE-2026-86950 (out-of-bounds write &rarr; RCE, CVSS 8.8, actively exploited) all hold. On-prem SharePoint 'ToolShell' (CVE-2026-65660, 8.8) stays elevated: the named Warlock ransomware operator is actively exploiting it. The broader wall &mdash; WordPress CVE-2026-87902, MikroTik CVE-2026-67279; WSO2 CVE-2026-5430 + Adobe Commerce CVE-2026-71362; the Check Point, Arista VeloCloud (CVE-2026-93952) and F5 BIG-IP APM (CVE-2026-94127) cluster; Zyxel, Veeam and the standing backlog &mdash; holds.",src:"FBI/USSS advisory (IC3 CSA, 6 Oct) &middot; CISA KEV &middot; Fortinet PSIRT &middot; Cisco PSIRT &middot; Apple",url:"https://www.cisa.gov/known-exploited-vulnerabilities-catalog",why:"<span class='tag-fact'>Fact</span> FortiBleed (FBI/USSS joint advisory, 6 Oct) is an active credential-harvesting campaign on internet-facing FortiGate / SSL-VPN that a patch does not remediate (86,644 compromised device credentials; access sold to INC and Lynx). Each lapsed-KEV item holds with no new state: NetScaler CVE-2026-88779 (8.7, DoS-only, fixed 14.1-73.41/13.1-64.28), FortiMail CVE-2026-104286 (9.8), September NetScaler CVE-2026-88771/88772, Cisco Catalyst SD-WAN Manager CVE-2026-76504 (9.8, no workaround), Apple CoreGraphics CVE-2026-86950 (8.8, targeted), and on-prem SharePoint ToolShell CVE-2026-65660 (8.8) with the Warlock ransomware operator active. <span class='tag-assum'>Assumption</span> Group almost certainly operates FortiGate / SSL-VPN at the edge, and the other classes are plausibly in the estate; each is a credential walk-in or an admin / root / SYSTEM pivot past the point where patching alone remediates. <b>Act:</b> rotate FortiGate admin / SSL-VPN credentials, terminate sessions, enforce phishing-resistant MFA, audit for attacker-created admins, rebuild where locked out; confirm the correct NetScaler build; confirm fixes across the wall, run vendor IoC hunts, keep SharePoint ToolShell at the top of the hunt. <b>Owner:</b> Network Edge / Firewall Ops + Remote Access + Collaboration/SharePoint + Identity Infra + SecOps &middot; <b>By:</b> immediately (campaign ongoing / deadlines lapsed). <b>Next trigger:</b> IoCs matching Group telemetry, an attacker-created admin account, a named Group-sector victim, NetScaler escalation from DoS toward RCE, or ransomware traced to Fortinet access."},
+
+  {dom:"platform",sev:"crit",action:true,status:"act",evidence:"fact",title:"The 13 October Microsoft support cliff arrives today &mdash; Windows Server 2012 R2 reaches its final ESU with no further patch at any price, and Windows 10 commercial ESU year one, Windows Server 2022 mainstream, Office 2021 / LTSC 2021 and 2016 LTSB all end on the same Patch Tuesday: as of 13 October 2026 several Microsoft lifecycle clocks have run out together. Windows Server 2012 / 2012 R2 reaches the end of its third and final Extended Security Update year &mdash; there is no further patch at any price after today, and free ESU for Azure-hosted 2012/R2 VMs also ends. Windows 10's first commercial ESU year ends, forcing a choice between buying escalating ESU years (commercial ESU to 10 October 2028, price doubling each year, year two requiring year one; consumer ESU to 12 October 2027) and migrating to Windows 11. Windows Server 2022 leaves mainstream for extended support (security fixes continue to 14 October 2031; features and non-security updates stop). Office 2021 and Office LTSC 2021 reach complete end of support with no ESU programme, and Windows 10 Enterprise 2016 LTSB and IoT Enterprise LTSB 2016 &mdash; common in kiosk, OT and industrial installations &mdash; end their ten-year cycle. Windows 11 24H2 Home and Pro also stop receiving monthly updates until moved to 25H2 / 26H2. Exchange Server 2016 / 2019 ESU ends 1 November (T&minus;19). Today's Patch Tuesday is the last bundle these end-of-support products will ever receive.",src:"Microsoft Lifecycle &middot; endoflife.ai",url:"https://endoflife.ai/article-october-13-2026",why:"<span class='tag-fact'>Fact</span> Effective today (also Patch Tuesday): Windows Server 2012 / 2012 R2 final ESU ends (no patch at any price, incl. Azure VMs); Windows 10 commercial ESU year one ends (commercial to 10 Oct 2028 with price doubling, consumer to 12 Oct 2027); Windows Server 2022 moves mainstream &rarr; extended (security to 14 Oct 2031); Office 2021 &amp; LTSC 2021 reach EOL (no ESU); Windows 10 Enterprise / IoT 2016 LTSB end; Windows 11 24H2 Home / Pro servicing ends; Exchange 2016 / 2019 ESU ends 1 Nov. <span class='tag-assum'>Assumption</span> A group of Anadolu Group's scale plausibly retains some Windows Server 2012 R2 hosts, un-migrated Windows 10 endpoints, Office 2021 installs or 2016 LTSB OT / kiosk devices; each is now unpatchable or ESU-dependent, and today's Patch Tuesday does not reach them. <b>Act (deadline arrived):</b> confirm today no in-scope Windows Server 2012 R2, Windows 10, Office 2021 / LTSC 2021, 2016 LTSB or Windows 11 24H2 Home/Pro system remains without a migration path or purchased ESU; isolate any that do and migrate / ESU immediately; put Exchange 2016 / 2019 on its 1 Nov clock. <b>Owner:</b> Infrastructure / Windows Platform + Endpoint / Digital Workplace + Compliance &middot; <b>By:</b> today (deadline arrived); Exchange by 1 Nov. <b>Next trigger:</b> an inventory finding affected systems, a post-cliff zero-day on a now-unsupported product, or the 1 Nov Exchange ESU end."},
+];
+
+const SEVLABEL = {crit:"Critical",watch:"Watch",fyi:"FYI"};
+
+function govWhy(){
+  return `<div class="why">
+    <span class="wl">Why it matters for Group</span>
+    EU AI Act enforcement is live and <b>not</b> paused. Article 50's transparency duties apply immediately to all in-scope systems, but the <b>marking obligation for generative AI already on the market carries a transitional deadline of 2 December 2026 (~53 days)</b>. Separately, <b>CRA Article 14 reporting is in force</b> (since 11 Sept).
+    <table class="compliance">
+      <tr><th>Obligation</th><th>Original</th><th>New</th><th>Status</th></tr>
+      <tr><td>GPAI enforcement (fines up to &euro;15M / 3% turnover)</td><td>2 Aug 2026</td><td>2 Aug 2026 <em>unchanged</em></td><td><span class="badge b-live">Live</span></td></tr>
+      <tr><td>Art. 50 marking (generative AI)</td><td>2 Aug 2026</td><td>2 Aug 2026 (new) &middot; 2 Dec 2026 (pre-existing)</td><td><span class="badge b-live">Live &middot; ~53 days</span></td></tr>
+      <tr><td>CRA Art. 14 reporting (24h/72h/14-day, ENISA platform)</td><td>&mdash;</td><td>in force 11 Sept 2026</td><td><span class="badge b-live">Live</span></td></tr>
+      <tr><td>Annex III HRAIS (recruitment, credit scoring)</td><td>2 Aug 2026</td><td>2 Dec 2027</td><td><span class="badge b-def">Deferred</span></td></tr>
+      <tr><td>Annex I HRAIS (medical devices, radio equipment)</td><td>2 Aug 2027</td><td>2 Aug 2028</td><td><span class="badge b-def">Deferred</span></td></tr>
+    </table>
+  </div>`;
+}
+
+function cardHTML(it){
+  const why = it.gov ? govWhy() : `<div class="why"><span class="wl">Why it matters for Group</span>${it.why}</div>`;
+  return `<div class="card ${it.sev} ${it.full?'full':''}" data-dom="${it.dom}" data-sev="${it.sev}" data-action="${it.action?1:0}">
+    <span class="sevtag"><span class="pip"></span>${SEVLABEL[it.sev]}</span>
+    <h3>${it.title}</h3>
+    <div class="src"><a href="${it.url}" target="_blank" rel="noopener">${it.src} ↗</a></div>
+    ${why}
+  </div>`;
+}
+
+function render(){
+  const grid = document.getElementById('grid');
+  grid.innerHTML = '';
+  DOMAINS.forEach(d=>{
+    const items = ITEMS.filter(i=>i.dom===d.id);
+    if(!items.length) return; // hide domains with zero items
+    const sec = document.createElement('section');
+    sec.id = d.id; sec.dataset.section = d.id; sec.dataset.empty = "0";
+    sec.innerHTML = `
+      <div class="dom-head">
+        <div class="dom-num">${d.num}</div>
+        <div class="dom-titleblock">
+          <h2>${d.title}</h2>
+          <div class="dcount">${items.length} items · <span class="visc">${items.length}</span> shown</div>
+        </div>
+      </div>
+      <div class="cards">${items.map(cardHTML).join('')}</div>`;
+    grid.appendChild(sec);
+  });
+  applyFilters();
+}
+
+const state = {dom:"all", sev:new Set(["crit","watch","fyi"]), actionOnly:false};
+
+function applyFilters(){
+  let anyVisible=false;
+  document.querySelectorAll('section[data-section]').forEach(sec=>{
+    let shown=0;
+    sec.querySelectorAll('.card').forEach(c=>{
+      const okDom = state.dom==="all" || c.dataset.dom===state.dom;
+      const okSev = state.sev.has(c.dataset.sev);
+      const okAct = !state.actionOnly || c.dataset.action==="1";
+      const vis = okDom && okSev && okAct;
+      c.style.display = vis?'':'none';
+      if(vis){shown++;anyVisible=true;}
+    });
+    sec.style.display = shown ? '' : 'none';
+    const v = sec.querySelector('.visc'); if(v) v.textContent = shown;
+  });
+  document.getElementById('empty').style.display = anyVisible?'none':'block';
+}
+
+// domain chips
+document.querySelectorAll('.chip.dom').forEach(ch=>{
+  ch.addEventListener('click',()=>{
+    document.querySelectorAll('.chip.dom').forEach(x=>x.classList.remove('on'));
+    ch.classList.add('on');
+    state.dom = ch.dataset.dom;
+    applyFilters();
+  });
+});
+// severity chips (multi-toggle)
+document.querySelectorAll('.chip.sev').forEach(ch=>{
+  ch.addEventListener('click',()=>{
+    const s = ch.dataset.sev;
+    if(state.sev.has(s)){state.sev.delete(s);ch.classList.remove('on');}
+    else{state.sev.add(s);ch.classList.add('on');}
+    applyFilters();
+  });
+});
+document.getElementById('actionOnly').addEventListener('change',e=>{
+  state.actionOnly = e.target.checked; applyFilters();
+});
+
+render();
+
+// stagger reveal for cards on load
+window.addEventListener('load',()=>{
+  document.querySelectorAll('.card').forEach((c,i)=>{
+    c.style.animation='rise .5s cubic-bezier(.2,.7,.2,1) forwards';
+    c.style.animationDelay=(Math.min(i,12)*0.035)+'s';
+    c.style.opacity=0;
+  });
+});
+</script>
+</body>
+</html>
