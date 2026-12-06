@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Sector Intelligence Digest — 15 October 2026 · Group Technology Architecture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Hanken+Grotesk:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f6f3ec;
+    --paper-2:#efeae0;
+    --ink:#1b2a3a;
+    --ink-soft:#42546a;
+    --navy:#1b3a5c;
+    --navy-deep:#142c45;
+    --red:#c8102e;
+    --red-deep:#9c0c23;
+    --amber:#b7791f;
+    --slate:#64748b;
+    --line:#d9d2c4;
+    --line-strong:#c3baa8;
+    --card:#fffdf8;
+    --shadow:0 1px 0 rgba(20,44,69,.04), 0 8px 24px -16px rgba(20,44,69,.35);
+    --serif:'Fraunces',Georgia,serif;
+    --sans:'Hanken Grotesk',system-ui,sans-serif;
+    --mono:'IBM Plex Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:130px}
+  body{
+    font-family:var(--sans);
+    color:var(--ink);
+    background-color:var(--paper);
+    background-image:
+      radial-gradient(circle at 12% -10%, rgba(27,58,92,.05), transparent 40%),
+      radial-gradient(circle at 100% 0%, rgba(200,16,46,.04), transparent 35%);
+    background-attachment:fixed;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.5;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.03'/%3E%3C/svg%3E");
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px;position:relative;z-index:2}
+
+  /* ---------- MASTHEAD ---------- */
+  .masthead{padding:34px 0 22px;border-bottom:3px double var(--navy)}
+  .brandline{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+  .brand{font-family:var(--mono);font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--navy);font-weight:600}
+  .brand .mark{color:var(--red)}
+  .brand .co{font-size:1.5em}
+  .issue{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--ink-soft)}
+  h1.title{
+    font-family:var(--serif);font-weight:600;font-size:clamp(38px,6.5vw,76px);
+    line-height:.95;letter-spacing:-.02em;color:var(--navy-deep);margin:14px 0 10px;
+    font-optical-sizing:auto;
+  }
+  .title .em{font-style:italic;color:var(--red)}
+  .dateline{display:flex;gap:18px;flex-wrap:wrap;font-family:var(--mono);font-size:12px;color:var(--ink-soft);letter-spacing:.04em}
+  .dateline b{color:var(--navy);font-weight:600}
+
+  /* ---------- STICKY NAV ---------- */
+  .nav{position:sticky;top:0;z-index:40;background:rgba(246,243,236,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-strong)}
+  .nav-inner{max-width:1180px;margin:0 auto;padding:9px 28px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  .nav a{font-family:var(--mono);font-size:11px;letter-spacing:.03em;text-decoration:none;color:var(--ink-soft);
+    padding:5px 9px;border-radius:6px;display:inline-flex;align-items:center;gap:6px;transition:.15s;white-space:nowrap}
+  .nav a:hover{background:var(--paper-2);color:var(--navy)}
+  .nav a .ct{font-weight:600;color:var(--navy);font-size:10px;background:var(--paper-2);padding:1px 5px;border-radius:20px}
+  .nav a.reds{color:var(--red);font-weight:600}
+  .nav a.reds .dot{width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 0 3px rgba(200,16,46,.15)}
+  .nav-sep{flex:1}
+
+  section{padding:38px 0;border-bottom:1px solid var(--line)}
+  .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--red);font-weight:600;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+  .kicker::after{content:"";flex:1;height:1px;background:var(--line-strong)}
+
+  /* ---------- HERO (pattern + diff) ---------- */
+  .hero{display:grid;grid-template-columns:1.15fr 1fr;gap:42px;align-items:start}
+  .pattern .ph{font-family:var(--serif);font-size:clamp(24px,3vw,34px);line-height:1.12;color:var(--navy-deep);font-weight:600;margin-bottom:16px;letter-spacing:-.01em}
+  .pattern .ph .teeth{color:var(--red);font-style:italic}
+  .pattern p{font-size:16.5px;color:var(--ink-soft);margin-bottom:14px;max-width:54ch}
+  .pattern p strong{color:var(--navy);font-weight:700}
+  .pattern .ag-take{border-left:3px solid var(--red);padding:8px 0 8px 16px;font-size:15.5px;color:var(--ink)}
+  .pattern .ag-take b{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--red);display:block;margin-bottom:4px}
+
+  .diff h3{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--navy);margin-bottom:14px;font-weight:600}
+  .diff-list{display:flex;flex-direction:column;gap:11px}
+  .diff-item{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:12px 14px;box-shadow:var(--shadow)}
+  .diff-states{display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:11px;margin-bottom:5px;flex-wrap:wrap}
+  .st{padding:2px 7px;border-radius:5px;letter-spacing:.02em}
+  .st.old{background:var(--paper-2);color:var(--slate)}
+  .st.new{background:rgba(200,16,46,.1);color:var(--red-deep);font-weight:600}
+  .arrow{color:var(--red);font-weight:700}
+  .diff-topic{font-weight:700;font-size:13.5px;color:var(--navy-deep)}
+  .diff-detail{font-size:13px;color:var(--ink-soft);margin-top:3px}
+
+  /* ---------- ACTION REQUIRED ---------- */
+  .action-band{background:linear-gradient(180deg,var(--navy-deep),var(--navy));color:#fff;border-radius:14px;padding:26px 28px;box-shadow:0 20px 50px -28px rgba(20,44,69,.7)}
+  .action-band .kicker{color:#ff8a98}
+  .action-band .kicker::after{background:rgba(255,255,255,.18)}
+  .action-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px;margin-bottom:4px}
+  .action-head h2{font-family:var(--serif);font-size:26px;font-weight:600;letter-spacing:-.01em}
+  .action-sub{font-family:var(--mono);font-size:11px;color:rgba(255,255,255,.6);letter-spacing:.05em}
+  .actions{margin-top:18px;display:flex;flex-direction:column;gap:12px}
+  .act{display:grid;grid-template-columns:auto 1fr;gap:16px;padding:16px 18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-left:4px solid var(--red);border-radius:10px}
+  .act .num{font-family:var(--serif);font-size:30px;color:rgba(255,255,255,.35);line-height:1;font-weight:600}
+  .act h4{font-size:15.5px;font-weight:700;margin-bottom:7px;line-height:1.3}
+  .act .domain-tag{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#ffb3bd}
+  .act .sug{font-size:13.5px;color:rgba(255,255,255,.82);margin:6px 0 10px}
+  .act .sug b{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#ff8a98;font-weight:600}
+  .act .meta-row{display:flex;gap:22px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;color:rgba(255,255,255,.55)}
+  .act .meta-row span b{color:#fff;font-weight:600}
+
+  /* ---------- FILTER BAR ---------- */
+  .filterbar{position:sticky;top:42px;z-index:30;background:rgba(246,243,236,.94);backdrop-filter:blur(8px);
+    border:1px solid var(--line-strong);border-radius:12px;padding:12px 16px;margin:30px 0 0;
+    display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+  .fgroup{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  .flabel{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--slate);margin-right:2px}
+  .chip{font-family:var(--mono);font-size:11px;letter-spacing:.02em;border:1px solid var(--line-strong);background:var(--card);
+    color:var(--ink-soft);padding:5px 11px;border-radius:20px;cursor:pointer;transition:.15s;user-select:none}
+  .chip:hover{border-color:var(--navy);color:var(--navy)}
+  .chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .chip.sev-crit.on{background:var(--red);border-color:var(--red)}
+  .chip.sev-watch.on{background:var(--amber);border-color:var(--amber)}
+  .chip.sev-fyi.on{background:var(--slate);border-color:var(--slate)}
+  .chip .sw{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:middle}
+  .sw.crit{background:var(--red)} .sw.watch{background:var(--amber)} .sw.fyi{background:var(--slate)}
+  .toggle{margin-left:auto;display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;color:var(--ink-soft);cursor:pointer}
+  .toggle input{appearance:none;width:34px;height:19px;background:var(--line-strong);border-radius:20px;position:relative;cursor:pointer;transition:.2s}
+  .toggle input::after{content:"";position:absolute;width:15px;height:15px;background:#fff;border-radius:50%;top:2px;left:2px;transition:.2s}
+  .toggle input:checked{background:var(--red)}
+  .toggle input:checked::after{left:17px}
+
+  /* ---------- DOMAIN SECTIONS / CARDS ---------- */
+  .dom-head{display:flex;align-items:baseline;gap:14px;margin-bottom:20px}
+  .dom-num{font-family:var(--serif);font-size:44px;font-weight:600;color:var(--line-strong);line-height:.8}
+  .dom-titleblock h2{font-family:var(--serif);font-size:26px;font-weight:600;color:var(--navy-deep);letter-spacing:-.01em;line-height:1.05}
+  .dom-titleblock .dcount{font-family:var(--mono);font-size:11px;color:var(--slate);letter-spacing:.06em;margin-top:3px}
+
+  .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:18px 20px;box-shadow:var(--shadow);
+    position:relative;display:flex;flex-direction:column;transition:transform .15s, box-shadow .15s;border-left-width:4px}
+  .card:hover{transform:translateY(-2px);box-shadow:0 14px 34px -20px rgba(20,44,69,.5)}
+  .card.crit{border-left-color:var(--red)}
+  .card.watch{border-left-color:var(--amber)}
+  .card.fyi{border-left-color:var(--slate)}
+  .card .sevtag{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;
+    text-transform:uppercase;font-weight:600;margin-bottom:9px;align-self:flex-start}
+  .card.crit .sevtag{color:var(--red)} .card.watch .sevtag{color:var(--amber)} .card.fyi .sevtag{color:var(--slate)}
+  .sevtag .pip{width:9px;height:9px;border-radius:50%}
+  .crit .pip{background:var(--red)} .watch .pip{background:var(--amber)} .fyi .pip{background:var(--slate)}
+  .card h3{font-size:16px;font-weight:700;line-height:1.28;color:var(--navy-deep);margin-bottom:10px}
+  .card .src{font-family:var(--mono);font-size:11px;margin-bottom:12px}
+  .card .src a{color:var(--navy);text-decoration:none;border-bottom:1px dotted var(--line-strong)}
+  .card .src a:hover{color:var(--red);border-color:var(--red)}
+  .card .why{margin-top:auto;background:var(--paper);border-radius:8px;padding:11px 13px;font-size:13.5px;color:var(--ink-soft)}
+  .card .why .wl{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--navy);font-weight:600;display:block;margin-bottom:4px}
+  .card .why b{color:var(--navy);font-weight:700}
+  .tag-fact{font-family:var(--mono);font-size:9.5px;background:rgba(27,58,92,.1);color:var(--navy);padding:1px 5px;border-radius:4px;letter-spacing:.05em;text-transform:uppercase;font-weight:600}
+  .tag-assum{font-family:var(--mono);font-size:9.5px;background:rgba(183,121,31,.14);color:var(--amber);padding:1px 5px;border-radius:4px;letter-spacing:.05em;text-transform:uppercase;font-weight:600}
+  .tag-inf{font-family:var(--mono);font-size:9.5px;background:rgba(100,116,139,.16);color:var(--slate);padding:1px 5px;border-radius:4px;letter-spacing:.05em;text-transform:uppercase;font-weight:600}
+  .card.full{grid-column:1/-1}
+
+  /* compliance table inside gov card */
+  table.compliance{width:100%;border-collapse:collapse;margin:6px 0 12px;font-size:12.5px}
+  table.compliance th{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;text-align:left;
+    color:var(--slate);border-bottom:1.5px solid var(--line-strong);padding:7px 10px;font-weight:600}
+  table.compliance td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  table.compliance tr:last-child td{border-bottom:none}
+  .badge{font-family:var(--mono);font-size:10px;font-weight:600;padding:2px 8px;border-radius:20px;letter-spacing:.04em;white-space:nowrap}
+  .b-live{background:rgba(200,16,46,.12);color:var(--red-deep)}
+  .b-def{background:var(--paper-2);color:var(--slate)}
+  .b-new{background:rgba(27,58,92,.12);color:var(--navy)}
+
+  /* ---------- RADAR ---------- */
+  .radar{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 4px}
+  .radar .ritem{display:grid;grid-template-columns:auto 1fr;gap:14px;padding:13px 16px;border-bottom:1px solid var(--line)}
+  .radar .ritem:last-child{border-bottom:none}
+  .radar .rdot{width:9px;height:9px;border-radius:50%;background:var(--slate);margin-top:6px}
+  .radar .rtext{font-size:14px;color:var(--ink-soft)}
+  .radar .rtext b{color:var(--navy-deep);font-weight:700}
+  .radar .rtext .nt{display:block;font-family:var(--mono);font-size:11px;color:var(--slate);margin-top:4px;letter-spacing:.02em}
+
+  .empty{display:none;text-align:center;padding:40px;font-family:var(--mono);font-size:13px;color:var(--slate)}
+  .empty-dom{grid-column:1/-1;font-family:var(--mono);font-size:12px;color:var(--slate);background:var(--paper);border:1px dashed var(--line-strong);border-radius:10px;padding:18px 16px;text-align:center;letter-spacing:.02em}
+
+  /* ---------- LEGEND + FOOTER ---------- */
+  .legend{display:flex;gap:28px;flex-wrap:wrap;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:16px 22px}
+  .legend .li{display:flex;gap:9px;align-items:flex-start;font-size:13px;color:var(--ink-soft);max-width:240px}
+  .legend .pip{width:11px;height:11px;border-radius:50%;margin-top:4px;flex:none}
+  .legend .li b{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--navy)}
+  footer{padding:34px 0 60px}
+  footer .src-line{font-family:var(--mono);font-size:11px;color:var(--slate);line-height:1.9;letter-spacing:.02em}
+  footer .colophon{margin-top:18px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--navy);border-top:1px solid var(--line);padding-top:16px}
+  footer .colophon .mark{color:var(--red)}
+
+  /* ---------- ALERT BANNER ---------- */
+  .pub-alert{background:rgba(200,16,46,.08);border:1px solid var(--red);border-left:4px solid var(--red);border-radius:10px;padding:14px 18px;margin:0 0 6px;font-size:13.5px;color:var(--ink)}
+  .pub-alert b{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--red-deep);display:block;margin-bottom:5px}
+
+  .reveal{opacity:0;transform:translateY(14px);animation:rise .6s cubic-bezier(.2,.7,.2,1) forwards}
+  @keyframes rise{to{opacity:1;transform:none}}
+
+  @media(max-width:860px){
+    .hero{grid-template-columns:1fr;gap:32px}
+    .cards{grid-template-columns:1fr}
+    .act{grid-template-columns:1fr}
+    .act .num{display:none}
+    h1.title{font-size:44px}
+    .filterbar{top:40px}
+  }
+  @media print{
+    .nav,.filterbar,body::before{display:none}
+    .card,.act,.diff-item{break-inside:avoid;box-shadow:none}
+    body{background:#fff}
+  }
+</style>
+</head>
+<body>
+
+<!-- MASTHEAD -->
+<header class="masthead">
+  <div class="wrap">
+    <div class="brandline">
+      <div class="brand"><span class="mark">&#9648;</span> <span class="co">Group</span> &middot; Technology Architecture</div>
+      <div class="issue">ISSUE #89 &middot; 5 DOMAINS &middot; 6 ITEMS</div>
+    </div>
+    <h1 class="title">Daily Sector <span class="em">Intelligence</span> Digest</h1>
+    <div class="dateline">
+      <span><b>Thursday, 15 October 2026</b></span>
+      <span>2 critical</span>
+      <span>4 act</span>
+      <span>~5 min read</span>
+    </div>
+  </div>
+</header>
+
+
+<!-- STICKY NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#sec">Security &amp; Resilience <span class="ct">1</span></a>
+    <a href="#ai">AI &amp; Agentic <span class="ct">1</span></a>
+    <a href="#platform">Platform &amp; Cloud <span class="ct">2</span></a>
+    <a href="#dc">Infrastructure &amp; DC <span class="ct">1</span></a>
+    <a href="#net">Connectivity &amp; Networking <span class="ct">1</span></a>
+    <a href="#radar">Radar <span class="ct">5</span></a>
+    <span class="nav-sep"></span>
+    <a href="archive.html">Past editions &#8599;</a>
+    <a href="#action" class="reds"><span class="dot"></span> 4 need action</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <div class="pub-alert" style="margin-top:26px">
+    <b>&#9888; Live site not updated this run</b>
+    The local n8n publishing workflow (GitHub Push) was unavailable this session &mdash; the n8n MCP tools are absent again (no n8n server is registered), the local VM cannot reach the Mac&rsquo;s n8n (<span style="font-family:var(--mono)">localhost:5678</span> refused) or GitHub (<span style="font-family:var(--mono)">github.com</span> blocked by the device proxy), and <span style="font-family:var(--mono)">gh_token.txt</span> is empty. So <a href="https://digest.blackbox.icu/">https://digest.blackbox.icu/</a> was not refreshed; it still shows <b>Issue #82 (3 October)</b> &mdash; now <b>seven editions behind</b> (#83&ndash;#89). This Issue #89, its HTML / Markdown editions and the updated archive are saved to the project folder and delivered by email and Slack. To restore the live site, re-run the n8n &ldquo;GitHub Push&rdquo; workflow (<span style="font-family:var(--mono)">BAZBpmqMpMjMbnIM</span>) once the computer / n8n is back online, or push <span style="font-family:var(--mono)">index.html</span> + <span style="font-family:var(--mono)">archive.html</span> and the dated editions <span style="font-family:var(--mono)">digest-2026-10-04.html</span> (#83), <span style="font-family:var(--mono)">digest-2026-10-06.html</span> (#84), <span style="font-family:var(--mono)">digest-2026-10-09.html</span> (#85), <span style="font-family:var(--mono)">digest-2026-10-10.html</span> (#86), <span style="font-family:var(--mono)">digest-2026-10-13.html</span> (#87), <span style="font-family:var(--mono)">digest-2026-10-14.html</span> (#88) and <span style="font-family:var(--mono)">digest-2026-10-15.html</span> (#89) to <span style="font-family:var(--mono)">vbahar2014-ux/work</span> (branch <span style="font-family:var(--mono)">main</span>) so Cloudflare Pages redeploys.
+  </div>
+
+    <!-- HERO: PATTERN + DIFF -->
+  <section class="hero reveal" style="border-bottom:1px solid var(--line)">
+    <div class="pattern">
+      <div class="kicker">&#9889; Pattern of the Day</div>
+      <div class="ph">Two curves crossed today: the exploited edge keeps <span class="teeth">moving across the remote-access and email perimeter</span>, while the <span class="teeth">cost of producing the next exploit collapses</span>.</div>
+      <p>On the demand side, the perimeter stayed under live fire: the <strong>Ivanti Connect Secure</strong> authentication-bypass added to CISA KEV yesterday is now logging mass exploitation attempts (honeypots recorded ~105), and Cisco disclosed and patched a <strong>new, actively-exploited critical flaw in Secure Email Gateway (CVE-2026-76519, CVSS 9.8)</strong> that grants command execution on the appliance that filters inbound mail. Both sit in the internet-facing identity-and-mail tier that was last week&rsquo;s theme.</p>
+      <p>On the supply side, the economics of offence shifted: researchers used a <strong>publicly available OpenAI model to build a $250,000-bounty Chrome full-chain exploit in six days</strong>, and three fresh disclosures &mdash; a <strong>curl</strong> HTTP/2 client-side code-execution flaw, a <strong>Docker Hub</strong> image-spoofing bug, and an AI-found <strong>Linux-kernel guest-to-host escape (&ldquo;Vghost&rdquo;)</strong> &mdash; widen the still-unexploited surface underneath. The binding discipline for Group: <strong>shorten the assumed N-day&rarr;weaponisation window</strong> and keep patch cadence anchored to the internet-facing / identity tier and to the ubiquitous components (curl, container registries, the hypervisor boundary) that sit under everything &mdash; while the Issue&nbsp;#87&ndash;#88 actions still run beneath.</p>
+      <div class="ag-take">
+        <b>For Group</b>
+        Treat <strong>Cisco Secure Email Gateway CVE-2026-76519</strong> as an emergency: confirm exposure of any SEG / former IronPort appliance and patch or mitigate now &mdash; it is exploited and reachable from the inbound-mail path. Escalate the <strong>Ivanti Connect Secure CVE-2026-104935</strong> action from validate-exposure to emergency-patch given confirmed mass exploitation and a 16 Oct federal deadline. Fold the newly-disclosed <strong>curl</strong>, <strong>Docker Hub</strong> and <strong>&ldquo;Vghost&rdquo; kernel</strong> flaws into normal patch and build pipelines before any weaponisation. And keep the open actions live: the exploited Windows Shell zero-day (CVE-2026-96951) KEV ring, the 13&nbsp;Oct support cliff (Exchange 2016/2019 ESU ends 1&nbsp;Nov, T&minus;17), the SAP October HotNews, Atlassian and the FortiBleed / lapsed-KEV edge wall.
+      </div>
+    </div>
+
+    <div class="diff">
+      <h3>&#128260; What&rsquo;s changed since Issue #88</h3>
+      <div class="diff-list">
+        <div class="diff-item">
+          <div class="diff-states"><span class="st old">on CISA KEV</span><span class="arrow">&rarr;</span><span class="st new">mass exploitation observed</span></div>
+          <div class="diff-topic">Ivanti Connect Secure CVE-2026-104935</div>
+          <div class="diff-detail">CISA urged immediate updates as honeypots logged ~105 exploitation attempts against the auth-bypass flaw added to KEV yesterday; the federal remediation deadline is 16 October. The exposure moves from assume-targeted to under-active-attack &mdash; the escalation #88 named as its next trigger. [Fact]</div>
+        </div>
+        <div class="diff-item">
+          <div class="diff-states"><span class="st old">&mdash;</span><span class="arrow">&rarr;</span><span class="st new">new exploited critical</span></div>
+          <div class="diff-topic">Cisco Secure Email Gateway CVE-2026-76519</div>
+          <div class="diff-detail">Cisco warned of active attacks exploiting a new critical (CVSS 9.8) flaw in Secure Email Gateway (the former IronPort appliance), distinct from September&rsquo;s CVE-2026-76461; it allows command execution on the device. Fixed AsyncOS releases are out. [Fact]</div>
+        </div>
+        <div class="diff-item">
+          <div class="diff-states"><span class="st old">&mdash;</span><span class="arrow">&rarr;</span><span class="st new">three new disclosures (not exploited)</span></div>
+          <div class="diff-topic">curl, Docker Hub, &ldquo;Vghost&rdquo; kernel escape</div>
+          <div class="diff-detail">curl patched an HTTP/2 upload flaw enabling client-side code execution (CVE-2026-92392, fixed 8.23.0); Docker fixed a two-year-old Hub bug letting one user push images as another (CVE-2026-105445); and an AI-found Linux-kernel flaw (CVE-2026-74580, &ldquo;Vghost&rdquo;) gives local root and can break a guest out to the host. No exploitation reported for any. [Fact]</div>
+        </div>
+        <div class="diff-item">
+          <div class="diff-states"><span class="st old">&mdash;</span><span class="arrow">&rarr;</span><span class="st new">demonstrated capability</span></div>
+          <div class="diff-topic">AI compresses exploit development</div>
+          <div class="diff-detail">Researchers used a publicly available OpenAI model to build a Chrome full-chain exploit (worth a $250k bounty) in six days, and Anthropic warned that small models could soon form self-propagating IoT botnets. The assumption that N-day&rarr;weaponisation takes weeks is weakening. [Inference]</div>
+        </div>
+        <div class="diff-item">
+          <div class="diff-states"><span class="st old">Act / carried</span><span class="arrow">&rarr;</span><span class="st new">no new state</span></div>
+          <div class="diff-topic">The Issue #87&ndash;#88 actions hold</div>
+          <div class="diff-detail">Windows Shell CVE-2026-96951 stays on its KEV ring (federal deadline 16 Oct); the 13 Oct support cliff runs (Exchange 2016/2019 ESU ends 1 Nov, T&minus;17); the SAP October HotNews, Atlassian CVE-2026-21589, the NetScaler CVE-2026-107406 build work and the FortiBleed / lapsed-KEV edge wall carry unchanged. <strong>No new 24&ndash;48h material item in data sovereignty, regulation, infrastructure / DC capacity or the Turkish IT sector</strong> &mdash; held in Radar. [Fact]</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+    <!-- ACTION REQUIRED -->
+  <section id="action" style="border:none;padding-top:34px">
+    <div class="action-band reveal">
+      <div class="kicker">Action Required</div>
+      <div class="action-head">
+        <h2>Treat the exploited Cisco email-gateway RCE as an emergency, escalate the now-mass-exploited Ivanti perimeter flaw, and keep the open Issue&nbsp;#87&ndash;#88 actions &mdash; Windows Shell / support cliff, SAP, Atlassian and the FortiBleed edge wall &mdash; running</h2>
+        <span class="action-sub">4 open decisions &middot; assign owner &amp; date</span>
+      </div>
+      <div class="actions">
+        <div class="act">
+          <div class="num">01</div>
+          <div>
+            <span class="domain-tag">Security &amp; Operational Resilience &middot; NEW &middot; actively exploited</span>
+            <h4>Treat Cisco Secure Email Gateway CVE-2026-76519 (CVSS 9.8, exploited) as an emergency &mdash; patch or mitigate every SEG / former IronPort appliance now</h4>
+            <div class="sug"><b>Suggested action &middot; </b> Cisco has confirmed active exploitation of a new critical flaw in Secure Email Gateway (formerly the IronPort Email Security Appliance) that allows command execution on the device filtering inbound mail; it is distinct from the September CVE-2026-76461. Inventory all physical and virtual SEG appliances, move them to the fixed AsyncOS release on an emergency cadence, and &mdash; for virtual appliances &mdash; preserve forensic state before redeploying from a fixed image; review the mail-processing path and logs for compromise. Consequence of inaction: an internet-reachable, actively-attacked RCE sits on the appliance that brokers all inbound email &mdash; a direct route to mail interception, malware delivery and lateral movement.</div>
+            <div class="meta-row"><span>Owner: <b>Messaging / Email Security + Network Edge + SecOps (Vulnerability Mgmt)</b></span><span>By when: <b>emergency &mdash; this cycle</b></span></div>
+          </div>
+        </div>
+        <div class="act">
+          <div class="num">02</div>
+          <div>
+            <span class="domain-tag">Connectivity &amp; Networking &middot; ESCALATED &middot; mass exploitation + 16 Oct deadline</span>
+            <h4>Escalate the Ivanti Connect Secure CVE-2026-104935 action to emergency patch &mdash; it is now under mass exploitation with a federal remediation deadline of 16 October</h4>
+            <div class="sug"><b>Suggested action &middot; </b> The auth-bypass-by-spoofing flaw added to CISA KEV yesterday is now logging mass exploitation (honeypots recorded ~105 attempts); CISA set a 16 October federal fix deadline. If Group operates Ivanti Connect Secure for remote access, move from validate-exposure to emergency patch: apply the fixed release now, review authentication / session logs for bypass indicators, rotate exposed credentials and hunt for persistence; if absent, record and close. Consequence of inaction: Ivanti Connect Secure is the most-weaponised remote-access class with a multi-year ransomware / espionage record, and exploitation is no longer theoretical &mdash; it is being attempted at scale right now.</div>
+            <div class="meta-row"><span>Owner: <b>Network Edge / Firewall Ops + Remote Access + Identity Infra + SecOps</b></span><span>By when: <b>emergency if present; align to 16 Oct</b></span></div>
+          </div>
+        </div>
+        <div class="act">
+          <div class="num">03</div>
+          <div>
+            <span class="domain-tag">Security &amp; Platform &middot; carried (Issue #87&ndash;#88) &middot; KEV ring + support cliff + SAP</span>
+            <h4>Hold the carried patch clocks &mdash; the exploited Windows Shell KEV ring, the 13 October support cliff (Exchange T&minus;17) and the SAP October HotNews</h4>
+            <div class="sug"><b>Suggested action &middot; </b> Confirm the CVE-2026-96951 (Windows Shell Mark-of-the-Web bypass, exploited) emergency ring reached every endpoint, server and domain controller against its 16 October KEV deadline, and continue the ~1,400-fix October bundle (incl. AD DS RCE CVE-2026-70229) by exploitability. Finish the 13 October support-cliff inventory (Windows Server 2012 R2, Windows 10 commercial ESU y1, Office 2021 / LTSC 2021, 2016 LTSB) and isolate stragglers; Exchange Server 2016/2019 ESU ends 1 November (T&minus;17). Schedule the SAP October HotNews this cycle &mdash; S/4HANA code injection CVE-2026-89107 (9.9) and NetWeaver Visual Composer broken access control CVE-2026-89110 (9.9, allowlist off by default). Consequence of inaction: an exploited bypass stays open on any missed host, legacy systems become permanently unpatchable after the cliff, and the SAP authorization layer stays exposed on a component with a rapid-exploitation precedent.</div>
+            <div class="meta-row"><span>Owner: <b>Windows Platform + Endpoint + SAP Basis / Security + SecOps</b></span><span>By when: <b>KEV 16 Oct; Exchange 1 Nov; SAP this cycle</b></span></div>
+          </div>
+        </div>
+        <div class="act">
+          <div class="num">04</div>
+          <div>
+            <span class="domain-tag">Security &amp; Operational Resilience &middot; carried (Issue #87&ndash;#88) &middot; assume-compromise</span>
+            <h4>Hold Atlassian, the NetScaler build work and the FortiBleed / lapsed-KEV edge wall on patch-and-hunt</h4>
+            <div class="sug"><b>Suggested action &middot; </b> Atlassian CVE-2026-21589 (CVSS 9.3, unauthenticated file read) remains exploited &mdash; confirm all self-managed Data Center products on fixed builds and hunt / rotate secrets where exposed. Move affected NetScaler ADC / Gateway (SAML IdP / SP) to the fixed builds (14.1-73.46 / 13.1-64.29 + FIPS) for CVE-2026-107406 before weaponisation, alongside the carried DoS-only CVE-2026-88779. FortiBleed (FBI / USSS advisory IC3 CSA 261006) stays an active FortiGate / SSL-VPN credential campaign a patch does not fix: rotate credentials, enforce phishing-resistant MFA, audit for attacker-created admins. Hold FortiMail CVE-2026-104286, Cisco Catalyst SD-WAN Manager CVE-2026-76504, Apple CoreGraphics CVE-2026-86950 and on-prem SharePoint ToolShell CVE-2026-65660 (Warlock active) on verify-and-hunt. Consequence of inaction: an attacker already holding credentials or an edge foothold walks in with no vulnerability to patch, and SharePoint ToolShell has a confirmed ransomware endgame.</div>
+            <div class="meta-row"><span>Owner: <b>Platform Engineering / DevOps + Network Edge + Collaboration / SharePoint + SecOps (Threat Hunt)</b></span><span>By when: <b>immediately (ongoing)</b></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FILTER BAR -->
+  <div class="filterbar" id="filterbar">
+    <div class="fgroup">
+      <span class="flabel">Domain</span>
+      <span class="chip dom on" data-dom="all">All</span>
+      <span class="chip dom" data-dom="sec">Security &amp; Resilience</span>
+      <span class="chip dom" data-dom="ai">AI &amp; Agentic</span>
+      <span class="chip dom" data-dom="platform">Platform &amp; Cloud</span>
+      <span class="chip dom" data-dom="dc">Infrastructure &amp; DC</span>
+      <span class="chip dom" data-dom="net">Connectivity &amp; Networking</span>
+    </div>
+    <div class="fgroup">
+      <span class="flabel">Severity</span>
+      <span class="chip sev sev-crit on" data-sev="crit"><span class="sw crit"></span>Critical</span>
+      <span class="chip sev sev-watch on" data-sev="watch"><span class="sw watch"></span>Watch</span>
+      <span class="chip sev sev-fyi on" data-sev="fyi"><span class="sw fyi"></span>FYI</span>
+    </div>
+    <label class="toggle"><input type="checkbox" id="actionOnly">Action only</label>
+  </div>
+
+  <div id="grid"></div>
+  <div class="empty" id="empty">No items match the current filter.</div>
+
+    <!-- RADAR -->
+  <section id="radar">
+    <div class="kicker">&#128225; Radar &mdash; early &amp; longer-horizon signals</div>
+    <div class="radar">
+      <div class="ritem"><span class="rdot"></span><div class="rtext"><b>AI is moving inside the exploit chain &mdash; as both tool and threat.</b> Today&rsquo;s demonstration that a public model can produce a six-figure Chrome exploit chain in six days sits alongside <strong>Anthropic&rsquo;s warning that small AI models could soon form self-propagating IoT botnets (&ldquo;AI worms&rdquo;)</strong>, and the recent DIVD / GitLab cases (an autonomous agent chaining Zammad zero-days; a critical GitLab AI-Gateway sandbox escape). The pattern to watch as agentic systems enter Group&rsquo;s estate: AI compresses offence economics and is itself a new attack surface. <span class="nt">Next trigger: agent-driven exploitation of a product Group runs, a CISA / ENISA advisory on AI-assisted exploitation, or an AI-gateway / MCP component reaching Group&rsquo;s stack.</span></div></div>
+      <div class="ritem"><span class="rdot"></span><div class="rtext"><b>EU regulatory clocks advance.</b> EU AI Act Article 50 marking for pre-existing generative AI is ~48 days out (2 Dec 2026); GPAI enforcement is live; CRA Article 14 reporting is in force (since 11 Sept); NIS2 / DORA autumn convergence and management-body liability continue; the EU DMA AWS+Azure cloud-gatekeeper decision is due by November. <span class="nt">Next trigger: a first GPAI enforcement action, Commission guidance on Art. 50 marking formats, or the DMA designation decision.</span></div></div>
+      <div class="ritem"><span class="rdot"></span><div class="rtext"><b>AI-compute stays vendor-financed at scale &mdash; the on-prem AI TCO / memory watchpoint holds.</b> The run of vendor-financed AI-infrastructure megadeals (Anthropic compute contracts, OpenAI&ndash;Nvidia, Microsoft&ndash;Nvidia&ndash;Anthropic, Blackstone&ndash;Apollo SPVs) sits on top of Micron&rsquo;s ~$100B take-or-pay memory contracts through 2030 and Broadcom&rsquo;s offer to lend Anthropic up to $42B. Together they harden Group&rsquo;s on-prem AI TCO and vendor-concentration assumptions (Broadcom = VMware). <span class="nt">Next trigger: an HBM / DRAM price move, another vendor-financed compute megadeal, or a credit signal from a key Group infrastructure vendor.</span></div></div>
+      <div class="ritem"><span class="rdot"></span><div class="rtext"><b>Turkish hyperscale / sovereign cloud capacity &mdash; an in-country data-residency option to track.</b> The Turkcell&ndash;Google Cloud &ldquo;Sovereign Cloud&rdquo; region in Ankara (three synchronised, independent data centres with customer-held keys; Google Cloud&rsquo;s 43rd region; construction from Q1 2026, full capacity targeted 2028) stands as a future in-T&uuml;rkiye data-residency and hyperscale option for Group&rsquo;s Turkish operations. No fresh 24&ndash;48h development this window. <span class="nt">Next trigger: a confirmed construction / go-live milestone, or KVKK / BTK guidance referencing in-country sovereign cloud for regulated workloads.</span></div></div>
+      <div class="ritem"><span class="rdot"></span><div class="rtext"><b>ccTLD-registry TLS forgery &mdash; a standing DNS-to-certificate trust-chain watchpoint.</b> The earlier hijack of the .gh / .sl / .as registries to mint browser-trusted certificates for Google / YouTube domains remains an architecture watchpoint: the registry &rarr; DNS &rarr; domain-validated-certificate chain can be subverted upstream of any Group system, and browser blocks do not protect non-Chrome users. <span class="nt">Next trigger: a fraudulent certificate for a Group domain in Certificate Transparency logs, or another registry compromise in Group&rsquo;s ccTLD footprint &mdash; keep CT monitoring + CAA + DNSSEC + registrar / registry locks on Group domains.</span></div></div>
+    </div>
+  </section>
+
+  <!-- LEGEND -->
+  <section style="border-bottom:none">
+    <div class="kicker">Severity Key</div>
+    <div class="legend">
+      <div class="li"><span class="pip" style="background:var(--red)"></span><span><b>Critical</b>Acts on a deadline or live threat — decide this cycle.</span></div>
+      <div class="li"><span class="pip" style="background:var(--amber)"></span><span><b>Watch</b>Material shift to factor into a model or roadmap.</span></div>
+      <div class="li"><span class="pip" style="background:var(--slate)"></span><span><b>FYI</b>Context worth knowing; no action implied.</span></div>
+      <div class="li"><span class="tag-fact" style="margin-top:2px">Fact</span><span style="margin-left:2px">Verified from source.</span></div>
+      <div class="li"><span class="tag-assum" style="margin-top:2px">Assumption</span><span style="margin-left:2px">Editorial inference, not yet confirmed.</span></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="src-line">
+      <strong style="color:var(--navy)">Sources &middot;</strong> Cisco PSIRT &middot; The Hacker News &middot; BleepingComputer &middot; Cybersecurity Dive &middot; securityonline.info &middot; CISA Known Exploited Vulnerabilities Catalog &middot; CISA / Ivanti advisory &middot; curl.se security advisories &middot; Docker security bulletin &middot; Onapsis (SAP October 2026 Patch Day) &middot; SAP Security Patch Day (October 2026) &middot; Citrix security bulletin (NetScaler CVE-2026-107406) &middot; Atlassian security advisory (CVE-2026-21589) &middot; FBI / US Secret Service joint advisory (IC3 CSA 261006) &middot; Anthropic &middot; Micron &middot; Broadcom &middot; Turkcell&ndash;Google Cloud &middot; artificialintelligenceact.eu &middot; European Commission &nbsp;&middot;&nbsp; <em>Issue #89 (Thursday, 15 October 2026) is a six-item, security-led edition. The genuinely new developments in the last 24&ndash;48 hours are the actively-exploited Cisco Secure Email Gateway critical CVE-2026-76519, the escalation of Ivanti Connect Secure CVE-2026-104935 to observed mass exploitation (CISA deadline 16 Oct), three fresh not-yet-exploited disclosures (curl CVE-2026-92392, Docker Hub CVE-2026-105445, the AI-found Linux-kernel escape CVE-2026-74580), and a demonstration that a public AI model can build a six-figure browser exploit chain in days. The Issue #87&ndash;#88 actions &mdash; the Windows Shell KEV ring, the 13 Oct support cliff with Exchange 2016/2019 ESU ending 1 November, the SAP October HotNews, Atlassian, the NetScaler build work and the FortiBleed / lapsed-KEV edge wall &mdash; remain open and are carried in Decisions &amp; Actions rather than re-published as cards. Data sovereignty, regulation, infrastructure / data-centre capacity and the Turkish IT sector recorded no development meeting the 24&ndash;48h materiality bar and are held in Radar rather than padded. Every CVE, date, CVSS score and version number cited was verified against the primary or authoritative source before publication.</em>
+    </div>
+    <div class="colophon"><span class="mark">&#9648;</span> Group &middot; Technology Architecture &middot; Daily Sector Intelligence Digest &middot; Issue #89</div>
+  </footer>
+
+
+</div>
+
+<script>
+const DOMAINS = [
+  {id:"sec",      num:"1", title:"Security & Operational Resilience"},
+  {id:"ai",       num:"2", title:"AI & Agentic Systems"},
+  {id:"platform", num:"3", title:"Platform & Cloud Economics"},
+  {id:"dc",       num:"4", title:"Infrastructure & Data Centers"},
+  {id:"gov",      num:"5", title:"Regulation & Compliance"},
+  {id:"sovereign",num:"6", title:"Data Sovereignty & Sovereign AI"},
+  {id:"net",      num:"7", title:"Connectivity & Networking"},
+  {id:"tr",       num:"8", title:"Turkish IT Sector"},
+  {id:"tech",     num:"9", title:"Technology & Sector Shifts"},
+];
+
+const ITEMS = [
+  {dom:"sec",sev:"crit",action:true,status:"act",evidence:"fact",title:"Cisco warns of active attacks exploiting a new critical Secure Email Gateway flaw (CVE-2026-76519, CVSS 9.8) &mdash; command execution on the appliance that filters inbound mail: Cisco disclosed and patched a new critical vulnerability in Secure Email Gateway (formerly the IronPort Email Security Appliance) that is already being exploited in the wild, allowing an attacker to run commands on the device. It is distinct from the September zero-day CVE-2026-76461; both physical and virtual appliances are affected, and Cisco has released fixed AsyncOS releases. For virtual appliances Cisco advises preserving forensic state before redeploying from a fixed image. The flaw sits on the email-security control that inspects all inbound mail, so a compromise is a route to mail interception, malware delivery and lateral movement.",src:"Cisco PSIRT &middot; The Hacker News &middot; Cybersecurity Dive &middot; securityonline.info",url:"https://thehackernews.com/2026/10/cisco-warns-of-active-attacks.html",why:"<span class='tag-fact'>Fact</span> CVE-2026-76519 is a new critical (CVSS 9.8) Cisco Secure Email Gateway flaw under active exploitation that enables command execution on the appliance; fixed AsyncOS releases are available; it is distinct from September&rsquo;s CVE-2026-76461. <span class='tag-assum'>Assumption</span> A group of Anadolu Group&rsquo;s scale is likely to run Cisco Secure Email Gateway / IronPort (or an equivalent) on the inbound-mail path; that appliance is internet-reachable and brokers trust for all incoming email. <b>Act:</b> inventory all SEG / IronPort appliances (physical and virtual), patch or mitigate on an emergency cadence, preserve forensic state on virtual appliances before redeploy, and review the mail path and logs for compromise. <b>Owner:</b> Messaging / Email Security + Network Edge + SecOps (Vulnerability Mgmt) &middot; <b>By:</b> emergency &mdash; this cycle. <b>Next trigger:</b> a CISA KEV addition for CVE-2026-76519, published IoCs / exploit, or SEG anomalies in Group telemetry."},
+
+  {dom:"net",sev:"crit",action:true,status:"act",evidence:"fact",title:"Ivanti Connect Secure CVE-2026-104935 moves from KEV-listed to observed mass exploitation &mdash; CISA urges immediate updates as honeypots log ~105 attempts, federal deadline 16 October: a day after the authentication-bypass-by-spoofing flaw in Ivanti Connect Secure was added to CISA&rsquo;s Known Exploited Vulnerabilities catalogue, CISA issued a fresh urge to patch as honeypot sensors recorded roughly 105 exploitation attempts against it. Ivanti Connect Secure (formerly Pulse Connect Secure) is a widely-deployed internet-facing SSL-VPN / remote-access appliance with a multi-year record of mass exploitation and ransomware / espionage use once a bypass is public. The CISA Binding Operational Directive remediation deadline for federal agencies is 16 October, the standard signal for private enterprises to treat the flaw as an emergency.",src:"CISA / Ivanti advisory &middot; The Hacker News &middot; BleepingComputer",url:"https://thehackernews.com/2026/10/cisa-ivanti-connect-secure.html",why:"<span class='tag-fact'>Fact</span> CVE-2026-104935 (Ivanti Connect Secure, auth bypass by spoofing) is now being exploited at scale &mdash; ~105 honeypot attempts logged &mdash; with a 16 October federal remediation deadline. <span class='tag-assum'>Assumption</span> If Group fronts remote access with Ivanti Connect Secure, it is an internet-facing identity front door in the most-weaponised appliance class, and the threat is no longer hypothetical. <b>Act (escalated from Prepare):</b> if present, emergency-patch now, review authentication / session logs for bypass indicators, rotate exposed credentials and hunt for persistence; if absent, record and close. <b>Owner:</b> Network Edge / Firewall Ops + Remote Access + Identity Infra + SecOps &middot; <b>By:</b> emergency if present; align to 16 Oct. <b>Next trigger:</b> published exploit / IoCs, confirmation of Ivanti Connect Secure in the estate, or detections in VPN logs."},
+
+  {dom:"ai",sev:"watch",action:false,status:"monitor",evidence:"inference",title:"Researchers build a $250,000-bounty Chrome full-chain exploit in six days using a publicly available OpenAI model &mdash; the cost and time to weaponise collapses: security researchers reported chaining three Chrome bugs into a working full-chain exploit (of the kind that commands a six-figure bounty) in roughly six days with the help of a public OpenAI model; all the bugs involved are fixed. Separately, Anthropic warned that small AI models could soon form self-propagating IoT botnets (&lsquo;AI worms&rsquo;), potentially months away. Neither is a vulnerability in a Group system; both are evidence that AI is compressing the economics and the clock of offensive security &mdash; shrinking the window between a patch / disclosure and a working exploit.",src:"The Hacker News &middot; Anthropic",url:"https://thehackernews.com/2026/10/openai-model-chrome-exploit.html",why:"<span class='tag-inf'>Inference</span> A demonstrated drop in the time and skill needed to weaponise known bugs (AI-assisted full-chain in days) weakens the planning assumption that N-day&rarr;weaponisation takes weeks. <span class='tag-assum'>Assumption</span> Group&rsquo;s patch-SLA and exposure-window models are calibrated to historical weaponisation lead times; if those compress, emergency-patch cadence and internet-facing exposure budgets need revisiting. <b>Monitor:</b> factor a shorter N-day&rarr;exploit window into vulnerability-management SLAs and edge-exposure risk; track whether AI-assisted exploitation reaches products Group runs. <b>Owner:</b> SecOps (Threat Intel / Vulnerability Mgmt) + Enterprise Architecture &middot; <b>Next trigger:</b> AI-assisted exploitation of a Group-run product, a CISA / ENISA advisory on AI-accelerated exploitation, or a documented in-the-wild AI-driven campaign."},
+
+  {dom:"platform",sev:"watch",action:false,status:"prepare",evidence:"fact",title:"curl patches an HTTP/2 upload flaw that can enable client-side code execution (CVE-2026-92392, fixed in curl 8.23.0) &mdash; a ubiquitous component under almost every pipeline and device: the curl project released 8.23.0 to fix a vulnerability in its HTTP/2 upload handling that a proof-of-concept showed can lead to client-side code execution. curl / libcurl is embedded in effectively every operating system image, container base layer, CI/CD runner, appliance and application runtime, so the blast radius of a client-side RCE in it is broad even though no in-the-wild exploitation has been reported. The fix is to upgrade to curl 8.23.0 or apply the vendor backport.",src:"curl.se security advisory &middot; The Hacker News",url:"https://curl.se/docs/security.html",why:"<span class='tag-fact'>Fact</span> CVE-2026-92392 is a curl HTTP/2 upload flaw with a demonstrated path to client-side code execution, fixed in curl 8.23.0; no exploitation reported. <span class='tag-assum'>Assumption</span> curl / libcurl is embedded across Group&rsquo;s OS images, container base layers, CI/CD and appliances; a client-side RCE in it is a wide but low-urgency supply-chain exposure. <b>Prepare:</b> fold curl 8.23.0 (or vendor backports) into the normal patch / base-image rebuild cycle; prioritise hosts that make outbound HTTP/2 calls to untrusted endpoints. <b>Owner:</b> Platform Engineering / DevOps + Endpoint + Infrastructure &middot; <b>By:</b> normal patch cycle. <b>Next trigger:</b> a weaponised PoC, exploitation in the wild, or a KEV addition."},
+
+  {dom:"dc",sev:"watch",action:false,status:"prepare",evidence:"fact",title:"An AI-discovered Linux-kernel flaw (&lsquo;Vghost&rsquo;, CVE-2026-74580) gives local users root and can break a guest out to the host &mdash; a tenancy-boundary exposure for virtualised and containerised estates: researchers (using AI-assisted analysis) disclosed a Linux-kernel vulnerability, dubbed &lsquo;Vghost&rsquo;, that grants local privilege escalation to root and, more seriously, can allow a guest VM to escape to the host. No in-the-wild exploitation is reported. A guest-to-host escape erodes the isolation boundary that multi-tenant virtualisation and container platforms depend on, making it relevant wherever Group runs shared-kernel or hypervisor-hosted workloads.",src:"The Hacker News &middot; Linux kernel security advisory",url:"https://thehackernews.com/2026/10/linux-kernel-vghost.html",why:"<span class='tag-fact'>Fact</span> CVE-2026-74580 (&lsquo;Vghost&rsquo;) is a Linux-kernel flaw giving local root and a guest-to-host VM escape; AI-assisted discovery; no exploitation reported yet. <span class='tag-assum'>Assumption</span> Group runs Linux-based virtualisation / container hosts in its data centres and private cloud; a guest-to-host escape would breach the tenancy-isolation boundary those platforms rely on. <b>Prepare:</b> track vendor kernel backports and schedule patching of virtualisation / container hosts, prioritising multi-tenant and internet-adjacent clusters; review guest-to-host isolation assumptions. <b>Owner:</b> Infrastructure / Linux Platform + Cloud / Virtualisation + SecOps &middot; <b>By:</b> next kernel maintenance window. <b>Next trigger:</b> a public PoC, exploitation in the wild, or a KEV addition for CVE-2026-74580."},
+
+  {dom:"platform",sev:"watch",action:false,status:"monitor",evidence:"fact",title:"Docker fixes a two-year-old Docker Hub flaw that let one user push images as another (CVE-2026-105445) &mdash; a container-registry supply-chain integrity gap, now closed: Docker patched a long-standing vulnerability in Docker Hub that allowed one user to push container images under another user&rsquo;s namespace, undermining the provenance guarantees that pull-by-name relies on. The fix was deployed on the Docker Hub service (30 September) and there is no evidence of exploitation, but the class of flaw &mdash; image-identity spoofing in a public registry &mdash; is a reminder that image provenance must be verified, not assumed.",src:"Docker security bulletin &middot; The Hacker News",url:"https://thehackernews.com/2026/10/docker-hub-flaw.html",why:"<span class='tag-fact'>Fact</span> CVE-2026-105445 let a user push images as another on Docker Hub; fixed service-side on 30 September; no evidence of exploitation. <span class='tag-assum'>Assumption</span> Group&rsquo;s build and deployment pipelines pull base and third-party images from Docker Hub or mirror it; image-identity spoofing would undermine provenance for anything pulled by name without digest pinning or signature verification. <b>Monitor:</b> no patching action on Group systems (service-side fix), but use this to confirm/enforce digest pinning, image signing (e.g. cosign / Notation) and provenance checks in CI/CD. <b>Owner:</b> Platform Engineering / DevOps + Supply-Chain Security &middot; <b>Next trigger:</b> evidence of pre-fix abuse affecting images Group consumed, or a similar provenance flaw in another registry."},
+];
+
+const SEVLABEL = {crit:"Critical",watch:"Watch",fyi:"FYI"};
+
+function govWhy(){
+  return `<div class="why">
+    <span class="wl">Why it matters for Group</span>
+    EU AI Act enforcement is live and <b>not</b> paused. Article 50's transparency duties apply immediately to all in-scope systems, but the <b>marking obligation for generative AI already on the market carries a transitional deadline of 2 December 2026 (~48 days)</b>. Separately, <b>CRA Article 14 reporting is in force</b> (since 11 Sept).
+    <table class="compliance">
+      <tr><th>Obligation</th><th>Original</th><th>New</th><th>Status</th></tr>
+      <tr><td>GPAI enforcement (fines up to &euro;15M / 3% turnover)</td><td>2 Aug 2026</td><td>2 Aug 2026 <em>unchanged</em></td><td><span class="badge b-live">Live</span></td></tr>
+      <tr><td>Art. 50 marking (generative AI)</td><td>2 Aug 2026</td><td>2 Aug 2026 (new) &middot; 2 Dec 2026 (pre-existing)</td><td><span class="badge b-live">Live &middot; ~48 days</span></td></tr>
+      <tr><td>CRA Art. 14 reporting (24h/72h/14-day, ENISA platform)</td><td>&mdash;</td><td>in force 11 Sept 2026</td><td><span class="badge b-live">Live</span></td></tr>
+      <tr><td>Annex III HRAIS (recruitment, credit scoring)</td><td>2 Aug 2026</td><td>2 Dec 2027</td><td><span class="badge b-def">Deferred</span></td></tr>
+      <tr><td>Annex I HRAIS (medical devices, radio equipment)</td><td>2 Aug 2027</td><td>2 Aug 2028</td><td><span class="badge b-def">Deferred</span></td></tr>
+    </table>
+  </div>`;
+}
+
+function cardHTML(it){
+  const why = it.gov ? govWhy() : `<div class="why"><span class="wl">Why it matters for Group</span>${it.why}</div>`;
+  return `<div class="card ${it.sev} ${it.full?'full':''}" data-dom="${it.dom}" data-sev="${it.sev}" data-action="${it.action?1:0}">
+    <span class="sevtag"><span class="pip"></span>${SEVLABEL[it.sev]}</span>
+    <h3>${it.title}</h3>
+    <div class="src"><a href="${it.url}" target="_blank" rel="noopener">${it.src} ↗</a></div>
+    ${why}
+  </div>`;
+}
+
+function render(){
+  const grid = document.getElementById('grid');
+  grid.innerHTML = '';
+  DOMAINS.forEach(d=>{
+    const items = ITEMS.filter(i=>i.dom===d.id);
+    if(!items.length) return; // hide domains with zero items
+    const sec = document.createElement('section');
+    sec.id = d.id; sec.dataset.section = d.id; sec.dataset.empty = "0";
+    sec.innerHTML = `
+      <div class="dom-head">
+        <div class="dom-num">${d.num}</div>
+        <div class="dom-titleblock">
+          <h2>${d.title}</h2>
+          <div class="dcount">${items.length} items · <span class="visc">${items.length}</span> shown</div>
+        </div>
+      </div>
+      <div class="cards">${items.map(cardHTML).join('')}</div>`;
+    grid.appendChild(sec);
+  });
+  applyFilters();
+}
+
+const state = {dom:"all", sev:new Set(["crit","watch","fyi"]), actionOnly:false};
+
+function applyFilters(){
+  let anyVisible=false;
+  document.querySelectorAll('section[data-section]').forEach(sec=>{
+    let shown=0;
+    sec.querySelectorAll('.card').forEach(c=>{
+      const okDom = state.dom==="all" || c.dataset.dom===state.dom;
+      const okSev = state.sev.has(c.dataset.sev);
+      const okAct = !state.actionOnly || c.dataset.action==="1";
+      const vis = okDom && okSev && okAct;
+      c.style.display = vis?'':'none';
+      if(vis){shown++;anyVisible=true;}
+    });
+    sec.style.display = shown ? '' : 'none';
+    const v = sec.querySelector('.visc'); if(v) v.textContent = shown;
+  });
+  document.getElementById('empty').style.display = anyVisible?'none':'block';
+}
+
+// domain chips
+document.querySelectorAll('.chip.dom').forEach(ch=>{
+  ch.addEventListener('click',()=>{
+    document.querySelectorAll('.chip.dom').forEach(x=>x.classList.remove('on'));
+    ch.classList.add('on');
+    state.dom = ch.dataset.dom;
+    applyFilters();
+  });
+});
+// severity chips (multi-toggle)
+document.querySelectorAll('.chip.sev').forEach(ch=>{
+  ch.addEventListener('click',()=>{
+    const s = ch.dataset.sev;
+    if(state.sev.has(s)){state.sev.delete(s);ch.classList.remove('on');}
+    else{state.sev.add(s);ch.classList.add('on');}
+    applyFilters();
+  });
+});
+document.getElementById('actionOnly').addEventListener('change',e=>{
+  state.actionOnly = e.target.checked; applyFilters();
+});
+
+render();
+
+// stagger reveal for cards on load
+window.addEventListener('load',()=>{
+  document.querySelectorAll('.card').forEach((c,i)=>{
+    c.style.animation='rise .5s cubic-bezier(.2,.7,.2,1) forwards';
+    c.style.animationDelay=(Math.min(i,12)*0.035)+'s';
+    c.style.opacity=0;
+  });
+});
+</script>
+</body>
+</html>
