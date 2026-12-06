@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Sector Intelligence Digest — 9 October 2026 · Group Technology Architecture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Hanken+Grotesk:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f6f3ec;
+    --paper-2:#efeae0;
+    --ink:#1b2a3a;
+    --ink-soft:#42546a;
+    --navy:#1b3a5c;
+    --navy-deep:#142c45;
+    --red:#c8102e;
+    --red-deep:#9c0c23;
+    --amber:#b7791f;
+    --slate:#64748b;
+    --line:#d9d2c4;
+    --line-strong:#c3baa8;
+    --card:#fffdf8;
+    --shadow:0 1px 0 rgba(20,44,69,.04), 0 8px 24px -16px rgba(20,44,69,.35);
+    --serif:'Fraunces',Georgia,serif;
+    --sans:'Hanken Grotesk',system-ui,sans-serif;
+    --mono:'IBM Plex Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:130px}
+  body{
+    font-family:var(--sans);
+    color:var(--ink);
+    background-color:var(--paper);
+    background-image:
+      radial-gradient(circle at 12% -10%, rgba(27,58,92,.05), transparent 40%),
+      radial-gradient(circle at 100% 0%, rgba(200,16,46,.04), transparent 35%);
+    background-attachment:fixed;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.5;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.03'/%3E%3C/svg%3E");
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px;position:relative;z-index:2}
+
+  /* ---------- MASTHEAD ---------- */
+  .masthead{padding:34px 0 22px;border-bottom:3px double var(--navy)}
+  .brandline{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+  .brand{font-family:var(--mono);font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--navy);font-weight:600}
+  .brand .mark{color:var(--red)}
+  .brand .co{font-size:1.5em}
+  .issue{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--ink-soft)}
+  h1.title{
+    font-family:var(--serif);font-weight:600;font-size:clamp(38px,6.5vw,76px);
+    line-height:.95;letter-spacing:-.02em;color:var(--navy-deep);margin:14px 0 10px;
+    font-optical-sizing:auto;
+  }
+  .title .em{font-style:italic;color:var(--red)}
+  .dateline{display:flex;gap:18px;flex-wrap:wrap;font-family:var(--mono);font-size:12px;color:var(--ink-soft);letter-spacing:.04em}
+  .dateline b{color:var(--navy);font-weight:600}
+
+  /* ---------- STICKY NAV ---------- */
+  .nav{position:sticky;top:0;z-index:40;background:rgba(246,243,236,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-strong)}
+  .nav-inner{max-width:1180px;margin:0 auto;padding:9px 28px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  .nav a{font-family:var(--mono);font-size:11px;letter-spacing:.03em;text-decoration:none;color:var(--ink-soft);
+    padding:5px 9px;border-radius:6px;display:inline-flex;align-items:center;gap:6px;transition:.15s;white-space:nowrap}
+  .nav a:hover{background:var(--paper-2);color:var(--navy)}
+  .nav a .ct{font-weight:600;color:var(--navy);font-size:10px;background:var(--paper-2);padding:1px 5px;border-radius:20px}
+  .nav a.reds{color:var(--red);font-weight:600}
+  .nav a.reds .dot{width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 0 3px rgba(200,16,46,.15)}
+  .nav-sep{flex:1}
+
+  section{padding:38px 0;border-bottom:1px solid var(--line)}
+  .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--red);font-weight:600;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+  .kicker::after{content:"";flex:1;height:1px;background:var(--line-strong)}
+
+  /* ---------- HERO (pattern + diff) ---------- */
+  .hero{display:grid;grid-template-columns:1.15fr 1fr;gap:42px;align-items:start}
+  .pattern .ph{font-family:var(--serif);font-size:clamp(24px,3vw,34px);line-height:1.12;color:var(--navy-deep);font-weight:600;margin-bottom:16px;letter-spacing:-.01em}
+  .pattern .ph .teeth{color:var(--red);font-style:italic}
+  .pattern p{font-size:16.5px;color:var(--ink-soft);margin-bottom:14px;max-width:54ch}
+  .pattern p strong{color:var(--navy);font-weight:700}
+  .pattern .ag-take{border-left:3px solid var(--red);padding:8px 0 8px 16px;font-size:15.5px;color:var(--ink)}
+  .pattern .ag-take b{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--red);display:block;margin-bottom:4px}
+
+  .diff h3{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--navy);margin-bottom:14px;font-weight:600}
+  .diff-list{display:flex;flex-direction:column;gap:11px}
+  .diff-item{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:12px 14px;box-shadow:var(--shadow)}
+  .diff-states{display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:11px;margin-bottom:5px;flex-wrap:wrap}
+  .st{padding:2px 7px;border-radius:5px;letter-spacing:.02em}
+  .st.old{background:var(--paper-2);color:var(--slate)}
+  .st.new{background:rgba(200,16,46,.1);color:var(--red-deep);font-weight:600}
+  .arrow{color:var(--red);font-weight:700}
+  .diff-topic{font-weight:700;font-size:13.5px;color:var(--navy-deep)}
+  .diff-detail{font-size:13px;color:var(--ink-soft);margin-top:3px}
+
+  /* ---------- ACTION REQUIRED ---------- */
+  .action-band{background:linear-gradient(180deg,var(--navy-deep),var(--navy));color:#fff;border-radius:14px;padding:26px 28px;box-shadow:0 20px 50px -28px rgba(20,44,69,.7)}
+  .action-band .kicker{color:#ff8a98}
+  .action-band .kicker::after{background:rgba(255,255,255,.18)}
+  .action-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px;margin-bottom:4px}
+  .action-head h2{font-family:var(--serif);font-size:26px;font-weight:600;letter-spacing:-.01em}
+  .action-sub{font-family:var(--mono);font-size:11px;color:rgba(255,255,255,.6);letter-spacing:.05em}
+  .actions{margin-top:18px;display:flex;flex-direction:column;gap:12px}
+  .act{display:grid;grid-template-columns:auto 1fr;gap:16px;padding:16px 18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-left:4px solid var(--red);border-radius:10px}
+  .act .num{font-family:var(--serif);font-size:30px;color:rgba(255,255,255,.35);line-height:1;font-weight:600}
+  .act h4{font-size:15.5px;font-weight:700;margin-bottom:7px;line-height:1.3}
+  .act .domain-tag{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#ffb3bd}
+  .act .sug{font-size:13.5px;color:rgba(255,255,255,.82);margin:6px 0 10px}
+  .act .sug b{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#ff8a98;font-weight:600}
+  .act .meta-row{display:flex;gap:22px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;color:rgba(255,255,255,.55)}
+  .act .meta-row span b{color:#fff;font-weight:600}
+
+  /* ---------- FILTER BAR ---------- */
+  .filterbar{position:sticky;top:42px;z-index:30;background:rgba(246,243,236,.94);backdrop-filter:blur(8px);
+    border:1px solid var(--line-strong);border-radius:12px;padding:12px 16px;margin:30px 0 0;
+    display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+  .fgroup{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  .flabel{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--slate);margin-right:2px}
+  .chip{font-family:var(--mono);font-size:11px;letter-spacing:.02em;border:1px solid var(--line-strong);background:var(--card);
+    color:var(--ink-soft);padding:5px 11px;border-radius:20px;cursor:pointer;transition:.15s;user-select:none}
+  .chip:hover{border-color:var(--navy);color:var(--navy)}
+  .chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .chip.sev-crit.on{background:var(--red);border-color:var(--red)}
+  .chip.sev-watch.on{background:var(--amber);border-color:var(--amber)}
+  .chip.sev-fyi.on{background:var(--slate);border-color:var(--slate)}
+  .chip .sw{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:middle}
+  .sw.crit{background:var(--red)} .sw.watch{background:var(--amber)} .sw.fyi{background:var(--slate)}
+  .toggle{margin-left:auto;display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;color:var(--ink-soft);cursor:pointer}
+  .toggle input{appearance:none;width:34px;height:19px;background:var(--line-strong);border-radius:20px;position:relative;cursor:pointer;transition:.2s}
+  .toggle input::after{content:"";position:absolute;width:15px;height:15px;background:#fff;border-radius:50%;top:2px;left:2px;transition:.2s}
+  .toggle input:checked{background:var(--red)}
+  .toggle input:checked::after{left:17px}
+
+  /* ---------- DOMAIN SECTIONS / CARDS ---------- */
+  .dom-head{display:flex;align-items:baseline;gap:14px;margin-bottom:20px}
+  .dom-num{font-family:var(--serif);font-size:44px;font-weight:600;color:var(--line-strong);line-height:.8}
+  .dom-titleblock h2{font-family:var(--serif);font-size:26px;font-weight:600;color:var(--navy-deep);letter-spacing:-.01em;line-height:1.05}
+  .dom-titleblock .dcount{font-family:var(--mono);font-size:11px;color:var(--slate);letter-spacing:.06em;margin-top:3px}
+
+  .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:18px 20px;box-shadow:var(--shadow);
+    position:relative;display:flex;flex-direction:column;transition:transform .15s, box-shadow .15s;border-left-width:4px}
+  .card:hover{transform:translateY(-2px);box-shadow:0 14px 34px -20px rgba(20,44,69,.5)}
+  .card.crit{border-left-color:var(--red)}
+  .card.watch{border-left-color:var(--amber)}
+  .card.fyi{border-left-color:var(--slate)}
+  .card .sevtag{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;
+    text-transform:uppercase;font-weight:600;margin-bottom:9px;align-self:flex-start}
+  .card.crit .sevtag{color:var(--red)} .card.watch .sevtag{color:var(--amber)} .card.fyi .sevtag{color:var(--slate)}
+  .sevtag .pip{width:9px;height:9px;border-radius:50%}
+  .crit .pip{background:var(--red)} .watch .pip{background:var(--amber)} .fyi .pip{background:var(--slate)}
+  .card h3{font-size:16px;font-weight:700;line-height:1.28;color:var(--navy-deep);margin-bottom:10px}
+  .card .src{font-family:var(--mono);font-size:11px;margin-bottom:12px}
+  .card .src a{color:var(--navy);text-decoration:none;border-bottom:1px dotted var(--line-strong)}
+  .card .src a:hover{color:var(--red);border-color:var(--red)}
+  .card .why{margin-top:auto;background:var(--paper);border-radius:8px;padding:11px 13px;font-size:13.5px;color:var(--ink-soft)}
+  .card .why .wl{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--navy);font-weight:600;display:block;margin-bottom:4px}
+  .card .why b{color:var(--navy);font-weight:700}
+  .tag-fact{font-family:var(--mono);font-size:9.5px;background:rgba(27,58,92,.1);color:var(--navy);padding:1px 5px;border-radius:4px;letter-spacing:.05em;text-transform:uppercase;font-weight:600}
+  .tag-assum{font-family:var(--mono);font-size:9.5px;background:rgba(183,121,31,.14);color:var(--amber);padding:1px 5px;border-radius:4px;letter-spacing:.05em;text-transform:uppercase;font-weight:600}
+  .card.full{grid-column:1/-1}
+
+  /* compliance table inside gov card */
+  table.compliance{width:100%;border-collapse:collapse;margin:6px 0 12px;font-size:12.5px}
+  table.compliance th{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;text-align:left;
+    color:var(--slate);border-bottom:1.5px solid var(--line-strong);padding:7px 10px;font-weight:600}
+  table.compliance td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  table.compliance tr:last-child td{border-bottom:none}
+  .badge{font-family:var(--mono);font-size:10px;font-weight:600;padding:2px 8px;border-radius:20px;letter-spacing:.04em;white-space:nowrap}
+  .b-live{background:rgba(200,16,46,.12);color:var(--red-deep)}
+  .b-def{background:var(--paper-2);color:var(--slate)}
+  .b-new{background:rgba(27,58,92,.12);color:var(--navy)}
+
+  /* ---------- RADAR ---------- */
+  .radar{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 4px}
+  .radar .ritem{display:grid;grid-template-columns:auto 1fr;gap:14px;padding:13px 16px;border-bottom:1px solid var(--line)}
+  .radar .ritem:last-child{border-bottom:none}
+  .radar .rdot{width:9px;height:9px;border-radius:50%;background:var(--slate);margin-top:6px}
+  .radar .rtext{font-size:14px;color:var(--ink-soft)}
+  .radar .rtext b{color:var(--navy-deep);font-weight:700}
+  .radar .rtext .nt{display:block;font-family:var(--mono);font-size:11px;color:var(--slate);margin-top:4px;letter-spacing:.02em}
+
+  .empty{display:none;text-align:center;padding:40px;font-family:var(--mono);font-size:13px;color:var(--slate)}
+  .empty-dom{grid-column:1/-1;font-family:var(--mono);font-size:12px;color:var(--slate);background:var(--paper);border:1px dashed var(--line-strong);border-radius:10px;padding:18px 16px;text-align:center;letter-spacing:.02em}
+
+  /* ---------- LEGEND + FOOTER ---------- */
+  .legend{display:flex;gap:28px;flex-wrap:wrap;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:16px 22px}
+  .legend .li{display:flex;gap:9px;align-items:flex-start;font-size:13px;color:var(--ink-soft);max-width:240px}
+  .legend .pip{width:11px;height:11px;border-radius:50%;margin-top:4px;flex:none}
+  .legend .li b{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--navy)}
+  footer{padding:34px 0 60px}
+  footer .src-line{font-family:var(--mono);font-size:11px;color:var(--slate);line-height:1.9;letter-spacing:.02em}
+  footer .colophon{margin-top:18px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--navy);border-top:1px solid var(--line);padding-top:16px}
+  footer .colophon .mark{color:var(--red)}
+
+  .reveal{opacity:0;transform:translateY(14px);animation:rise .6s cubic-bezier(.2,.7,.2,1) forwards}
+  @keyframes rise{to{opacity:1;transform:none}}
+
+  @media(max-width:860px){
+    .hero{grid-template-columns:1fr;gap:32px}
+    .cards{grid-template-columns:1fr}
+    .act{grid-template-columns:1fr}
+    .act .num{display:none}
+    h1.title{font-size:44px}
+    .filterbar{top:40px}
+  }
+  @media print{
+    .nav,.filterbar,body::before{display:none}
+    .card,.act,.diff-item{break-inside:avoid;box-shadow:none}
+    body{background:#fff}
+  }
+</style>
+</head>
+<body>
+
+<!-- MASTHEAD -->
+<header class="masthead">
+  <div class="wrap">
+    <div class="brandline">
+      <div class="brand"><span class="mark">&#9648;</span> <span class="co">Group</span> &middot; Technology Architecture</div>
+      <div class="issue">ISSUE #85 &middot; 2 DOMAINS &middot; 5 ITEMS</div>
+    </div>
+    <h1 class="title">Daily Sector <span class="em">Intelligence</span> Digest</h1>
+    <div class="dateline">
+      <span><b>Friday, 9 October 2026</b></span>
+      <span>4 critical &middot; 1 watch</span>
+      <span>4 act &middot; 1 prepare</span>
+      <span>~5 min read</span>
+    </div>
+  </div>
+</header>
+
+
+<!-- STICKY NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#sec">Security &amp; Resilience <span class="ct">4</span></a>
+    <a href="#platform">Platform &amp; Cloud <span class="ct">1</span></a>
+    <a href="#radar">Radar <span class="ct">5</span></a>
+    <span class="nav-sep"></span>
+    <a href="archive.html">Past editions &#8599;</a>
+    <a href="#action" class="reds"><span class="dot"></span> 7 need action</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+    <!-- HERO: PATTERN + DIFF -->
+  <section class="hero reveal" style="border-bottom:1px solid var(--line)">
+    <div class="pattern">
+      <div class="kicker">&#9889; Pattern of the Day</div>
+      <div class="ph">The perimeter AG trusts is the perimeter being <span class="teeth">turned against it</span> &mdash; and increasingly without a new exploit at all.</div>
+      <p>This week's two fresh campaigns both attack the access and collaboration layers through what has <strong>already leaked</strong> rather than through what is unpatched. <strong>FortiBleed</strong> logs in to Fortinet firewalls and SSL-VPN with harvested credentials and cracks legacy password hashes &mdash; the FBI and US Secret Service are explicit that a software patch does not undo it. The <strong>Atlassian</strong> flaw (CVE-2026-21589) is a pre-authentication file read whose prize is the credentials and tokens stored inside Jira, Confluence and Bitbucket. Alongside them, the lapsed-deadline edge appliances &mdash; NetScaler, FortiMail, Cisco SD-WAN Manager &mdash; stay on assume-compromise because web shells and stolen sessions outlive the fix.</p>
+      <p>Pulling the other way, the <strong>13 October Microsoft support cliff</strong> is now four days out, where the option to patch legacy Windows and Office disappears entirely. The binding control this week is therefore <strong>identity and credential hygiene</strong> &mdash; rotation, session invalidation, phishing-resistant MFA and secret-store audit &mdash; not patch cadence. The attacker's path has shifted from &ldquo;exploit what you did not patch&rdquo; to &ldquo;log in with what already leaked.&rdquo;</p>
+      <div class="ag-take">
+        <b>For Group</b>
+        Treat the <strong>Fortinet edge</strong> and the <strong>Atlassian Data Center estate</strong> as the two priorities of the week &mdash; one needs credential rotation, session termination and MFA more than a patch; the other needs an immediate patch to the fixed builds and a compromise hunt. Hold every lapsed-KEV edge appliance (NetScaler CVE-2026-88779, FortiMail, Cisco SD-WAN Manager, Apple, SharePoint ToolShell/Warlock) on assume-compromise. Before 13&nbsp;October confirm no Windows Server 2012 R2, Windows 10, Office 2021 / LTSC 2021 or 2016 LTSB system is left without a migration path or purchased ESU. Standing: Dell CSM (inventory &lt; 1.18.0) and GitLab AI Gateway carried; Micron / Broadcom AI-compute lock-ins; EU AI Act Art.&nbsp;50 marking due 2&nbsp;Dec&nbsp;2026 (~54 days); CRA Art.&nbsp;14 in force; NIS2 / DORA autumn convergence; EU DMA AWS+Azure gatekeeper decision due by November.
+      </div>
+    </div>
+
+    <div class="diff">
+      <h3>&#128260; What's changed since Issue #84</h3>
+      <div class="diff-list">
+        <div class="diff-item">
+          <div class="diff-states"><span class="st old">&mdash;</span><span class="arrow">&rarr;</span><span class="st new">new signal</span></div>
+          <div class="diff-topic">FortiBleed &mdash; FBI/USSS warn Fortinet credential campaign still active</div>
+          <div class="diff-detail">On <strong>6 Oct</strong> the FBI and US Secret Service issued a joint advisory that <strong>FortiBleed</strong> &mdash; a credential-harvesting campaign against internet-facing FortiGate firewalls and SSL-VPN gateways &mdash; remains active. It abuses reused / leaked credentials and legacy SHA-256 password storage (a Go tool, FortigateSniffer, intercepts auth traffic; hashes cracked offline); <strong>86,644</strong> working device credentials across 194 countries counted as of 19 Jun; access sold to INC and Lynx ransomware. <strong>Patching alone does not fix it.</strong> [Fact]</div>
+        </div>
+        <div class="diff-item">
+          <div class="diff-states"><span class="st old">&mdash;</span><span class="arrow">&rarr;</span><span class="st new">new signal</span></div>
+          <div class="diff-topic">Atlassian critical unauth file access &mdash; CVE-2026-21589</div>
+          <div class="diff-detail">On <strong>5 Oct</strong> Atlassian disclosed <strong>CVE-2026-21589</strong> (CVSS 9.3), a critical unauthenticated file-access flaw affecting <strong>all versions of eight self-managed Data Center products</strong> (Bitbucket, Confluence, Jira Software, Jira Service Management, Bamboo, Crowd, Crucible/Fisheye). Fixed builds released; no confirmed exploitation of customer instances, but in-the-wild exploitation attempts reported against honeypots within hours. [Fact]</div>
+        </div>
+        <div class="diff-item">
+          <div class="diff-states"><span class="st old">act &middot; deadline 7 Oct</span><span class="arrow">&rarr;</span><span class="st new">deadline lapsed &rarr; assume-compromise</span></div>
+          <div class="diff-topic">NetScaler CVE-2026-88779 deadline has passed</div>
+          <div class="diff-detail">The CISA KEV federal deadline (<strong>7 Oct</strong>) for the SAML-precondition NetScaler DoS flaw (CVSS 8.7) has now lapsed. watchTowr reproduced it and confirms it is <strong>denial-of-service only</strong> (not RCE), and patched honeypots were hit. Posture moves to verify-and-hunt / assume-compromise for any appliance reachable before upgrade; fixed in 14.1-73.41 / 13.1-64.28 (not last week's …-73.37 / …-64.23). [Fact]</div>
+        </div>
+        <div class="diff-item">
+          <div class="diff-states"><span class="st old">T&minus;7</span><span class="arrow">&rarr;</span><span class="st new">T&minus;4 &middot; Patch Tuesday</span></div>
+          <div class="diff-topic">Microsoft 13 October support cliff now four days out</div>
+          <div class="diff-detail">The simultaneous <strong>13 Oct</strong> lifecycle end &mdash; Windows Server 2012 R2 final ESU year, Windows 10 commercial ESU year one, Windows Server 2022 mainstream&rarr;extended, Office 2021 / LTSC 2021 EOL and Windows 10 Enterprise 2016 LTSB &mdash; is now four days out and is itself October Patch Tuesday. Scope unchanged; also added this window: a <strong>8 Oct CISA KEV batch</strong> of five long-known CVEs (Apache Struts, ISC BIND, ProFTPD, Strapi, ONLYOFFICE). [Fact]</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+    <!-- ACTION REQUIRED -->
+  <section id="action" style="border:none;padding-top:34px">
+    <div class="action-band reveal">
+      <div class="kicker">Action Required</div>
+      <div class="action-head">
+        <h2>Lock down the Fortinet edge against FortiBleed (credentials, not a patch); patch the Atlassian Data Center estate against CVE-2026-21589 and hunt; and hold every lapsed-KEV edge appliance &mdash; NetScaler, FortiMail, Cisco SD-WAN, Apple, SharePoint ToolShell/Warlock &mdash; on assume-compromise</h2>
+        <span class="action-sub">7 decisions &middot; assign owner &amp; date</span>
+      </div>
+      <div class="actions">
+        <div class="act">
+          <div class="num">01</div>
+          <div>
+            <span class="domain-tag">Security &amp; Operational Resilience &middot; NEW &middot; FBI/USSS advisory (6 Oct) &middot; campaign ongoing &middot; patch alone insufficient</span>
+            <h4>Lock down the Fortinet edge against the FortiBleed credential campaign &mdash; rotation and MFA, not a patch</h4>
+            <div class="sug"><b>Suggested action &middot; </b> Rotate all FortiGate administrative and SSL-VPN user credentials, terminate active sessions and session cookies, enforce phishing-resistant MFA, audit for attacker-created administrator accounts, and restrict internet-facing management / VPN interfaces. Where administrators have been locked out, assume device integrity is lost and plan a rebuild. FortiBleed is not a single CVE: it abuses reused / leaked credentials and legacy SHA-256 password storage, so a software patch does not remediate it. Consequence of inaction: an attacker already holding valid credentials walks in through the VPN / firewall, creates persistence, locks out admins, and hands the foothold to a ransomware operator (INC, Lynx) &mdash; with no vulnerability to patch.</div>
+            <div class="meta-row"><span>Owner: <b>Network Edge / Firewall Ops + Remote Access + Identity Infra + SecOps (Threat Hunt)</b></span><span>By when: <b>immediately (FBI/USSS advisory 6 Oct; campaign ongoing)</b></span></div>
+          </div>
+        </div>
+        <div class="act">
+          <div class="num">02</div>
+          <div>
+            <span class="domain-tag">Security &amp; Operational Resilience &middot; NEW &middot; CVSS 9.3 &middot; advisory 5 Oct &middot; honeypot exploitation attempts</span>
+            <h4>Patch every self-managed Atlassian Data Center product against CVE-2026-21589 and hunt for compromise</h4>
+            <div class="sug"><b>Suggested action &middot; </b> Upgrade all affected instances &mdash; Bitbucket, Confluence, Jira Software, Jira Service Management, Bamboo, Crowd, Crucible / Fisheye Data Center &mdash; to the fixed builds (e.g. Confluence 9.2.26 / 10.2.19; Jira 10.3.26 / 11.3.12; Bitbucket 9.4.26 / 10.2.8 / 10.5.1). Where immediate patching is impossible, restrict network reach; check instances for signs of compromise and rotate any secrets / tokens stored in them. Consequence of inaction: an unauthenticated attacker reads files from the platforms holding AG's source code, pipelines, tickets and the credentials that unlock the rest of the estate.</div>
+            <div class="meta-row"><span>Owner: <b>Platform Engineering / DevOps + Collaboration + SecOps</b></span><span>By when: <b>this week (critical; exploitation attempts within hours of disclosure)</b></span></div>
+          </div>
+        </div>
+        <div class="act">
+          <div class="num">03</div>
+          <div>
+            <span class="domain-tag">Security &amp; Operational Resilience &middot; carried &middot; deadline lapsed (7 Oct) &middot; assume-compromise</span>
+            <h4>NetScaler CVE-2026-88779 &mdash; deadline lapsed; move from patch to verify-and-hunt</h4>
+            <div class="sug"><b>Suggested action &middot; </b> Confirm every SAML-configured NetScaler ADC / Gateway is on 14.1-73.41 / 13.1-64.28 (FIPS 14.1-73.41 FIPS / 13.1-37.282) &mdash; not the late-September zero-day builds (14.1-73.37 / 13.1-64.23), which do not contain this fix. For any appliance reachable before upgrade, hunt for DoS abuse and post-exploitation and treat as assume-compromise now the 7 Oct federal deadline has passed; watchTowr confirms the flaw is DoS-only (not RCE), and patched honeypots were hit. Consequence of inaction: a repeatable memory-overflow DoS on the remote-access / load-balancing front door for staff and partners.</div>
+            <div class="meta-row"><span>Owner: <b>Network Edge / Remote Access + SecOps (Threat Hunt)</b></span><span>By when: <b>immediately (KEV deadline lapsed 7 Oct; targeted exploitation)</b></span></div>
+          </div>
+        </div>
+        <div class="act">
+          <div class="num">04</div>
+          <div>
+            <span class="domain-tag">Security &amp; Operational Resilience &middot; carried &middot; deadline lapsed (4 Oct) &middot; assume-compromise</span>
+            <h4>FortiMail CVE-2026-104286 &mdash; hold on assume-compromise</h4>
+            <div class="sug"><b>Suggested action &middot; </b> Confirm all FortiMail on a fixed train (8.0.2 / 7.6.7 / 7.4.9; the 7.2 branch migrates to 7.4+) with the management interface off the internet and IBE disabled via CLI. For any appliance internet-reachable before patch, hunt (unexpected files, web shells, config changes) and rotate secrets. Consequence of inaction: unauthenticated file-write &rarr; RCE on the gateway in the trust path for all mail; an un-hunted once-exposed appliance is a standing foothold.</div>
+            <div class="meta-row"><span>Owner: <b>Messaging / Email Security Gateway + SecOps (Threat Hunt)</b></span><span>By when: <b>immediately (deadline lapsed 4 Oct; active zero-day)</b></span></div>
+          </div>
+        </div>
+        <div class="act">
+          <div class="num">05</div>
+          <div>
+            <span class="domain-tag">Security &amp; Operational Resilience &middot; carried &middot; KEV (30 Sept) &middot; no workaround</span>
+            <h4>Cisco Catalyst SD-WAN Manager CVE-2026-76504 &mdash; isolate, patch, hunt</h4>
+            <div class="sug"><b>Suggested action &middot; </b> Inventory every Catalyst SD-WAN Manager (formerly vManage), apply Cisco's interim mitigation (restrict management access to trusted hosts, firewall the control components) and upgrade to a fixed train &mdash; 20.9.10.1 / 20.12.8.2 / 20.15.6.1 / 20.18.4.1 / 26.1.2.1 / 26.2.1 (releases before 20.9 migrate); there is no workaround. Hunt for unauthenticated admin-API use, unexpected config / template pushes and new admin sessions; assume-compromise any manager reachable before patch. Consequence of inaction: unauthenticated admin control of the entire SD-WAN fabric &mdash; routing, policy and segmentation across all sites.</div>
+            <div class="meta-row"><span>Owner: <b>Network Edge / SD-WAN Operations + SecOps (Threat Hunt)</b></span><span>By when: <b>immediately (KEV 30 Sept; active exploitation; no workaround)</b></span></div>
+          </div>
+        </div>
+        <div class="act">
+          <div class="num">06</div>
+          <div>
+            <span class="domain-tag">Security &amp; Operational Resilience &middot; carried &middot; actively exploited (targeted)</span>
+            <h4>Apple CoreGraphics CVE-2026-86950 &mdash; patch executive and high-risk devices</h4>
+            <div class="sug"><b>Suggested action &middot; </b> Deploy Apple's 28 Sept fixes for CVE-2026-86950 (CoreGraphics out-of-bounds write &rarr; RCE on a crafted file, CVSS 8.8): macOS 26.7.1 / 15.8.1 and the corresponding iOS / iPadOS updates. Prioritise executive, board, finance and IT-admin devices and high-value approval endpoints, then complete the fleet on the managed cycle. Consequence of inaction: an espionage-grade file-based RCE against unpatched high-value endpoints.</div>
+            <div class="meta-row"><span>Owner: <b>Endpoint / Digital Workplace (EUC) + Mobile / MDM + SecOps</b></span><span>By when: <b>high-risk devices now; fleet per CISA KEV timeline</b></span></div>
+          </div>
+        </div>
+        <div class="act">
+          <div class="num">07</div>
+          <div>
+            <span class="domain-tag">Security &amp; Operational Resilience &middot; carried &middot; lapsed &rarr; verify-and-hunt &middot; SharePoint named-actor</span>
+            <h4>Hold the lapsed-KEV wall on assume-compromise &mdash; SharePoint ToolShell has an active ransomware operator (Warlock)</h4>
+            <div class="sug"><b>Suggested action &middot; </b> Everything whose KEV clock has lapsed stays on verify-and-hunt. Keep the on-prem SharePoint entry (CVE-2026-65660, 8.8) at the top: the Warlock ransomware actor is actively exploiting the SharePoint &ldquo;ToolShell&rdquo; chain &mdash; disabling defences and deploying ransomware &mdash; so confirm every on-prem SharePoint Server is patched / mitigated and hunt for ToolShell post-exploitation (web shells, disabled EDR, suspicious service accounts). The rest of the wall holds: WordPress CVE-2026-87902 (9.2), MikroTik RouterOS CVE-2026-67279 (6.9); WSO2 CVE-2026-5430 (9.8) + Adobe Commerce CVE-2026-71362 (9.1); the Check Point (CVE-2026-93616 / CVE-2026-85102), Arista VeloCloud (CVE-2026-93952, 10.0) and F5 BIG-IP APM (CVE-2026-94127, 9.8) cluster; Zyxel GS1900 CVE-2026-7273, Veeam CVE-2026-32996, and the standing backlog (Cisco ISE, Linux kernel trio, Windows EoP, Chrome, SEG, Cisco FMC, NetScaler CVE-2026-19490, FortiOS, N-central, vCenter, Acronis). Confirm fixes deployed, run vendor IoC hunts, rotate FMC static credentials, restrict management-plane access. Consequence of inaction: each is an admin / root / SYSTEM pivot or edge foothold past the point where patching alone remediates &mdash; and SharePoint has a confirmed ransomware endgame.</div>
+            <div class="meta-row"><span>Owner: <b>Collaboration / SharePoint + Digital / Web + API Platform + Network Edge/Firewall Ops + SD-WAN + Identity Infra + Endpoint + SecOps</b></span><span>By when: <b>immediately (lapsed / exploited)</b></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FILTER BAR -->
+  <div class="filterbar" id="filterbar">
+    <div class="fgroup">
+      <span class="flabel">Domain</span>
+      <span class="chip dom on" data-dom="all">All</span>
+      <span class="chip dom" data-dom="sec">Security &amp; Resilience</span>
+      <span class="chip dom" data-dom="platform">Platform &amp; Cloud</span>
+    </div>
+    <div class="fgroup">
+      <span class="flabel">Severity</span>
+      <span class="chip sev sev-crit on" data-sev="crit"><span class="sw crit"></span>Critical</span>
+      <span class="chip sev sev-watch on" data-sev="watch"><span class="sw watch"></span>Watch</span>
+      <span class="chip sev sev-fyi on" data-sev="fyi"><span class="sw fyi"></span>FYI</span>
+    </div>
+    <label class="toggle"><input type="checkbox" id="actionOnly">Action only</label>
+  </div>
+
+  <div id="grid"></div>
+  <div class="empty" id="empty">No items match the current filter.</div>
+
+    <!-- RADAR -->
+  <section id="radar">
+    <div class="kicker">&#128225; Radar &mdash; early &amp; longer-horizon signals</div>
+    <div class="radar">
+      <div class="ritem"><span class="rdot"></span><div class="rtext"><b>CISA KEV batch (8 Oct) &mdash; five long-known exploited CVEs added.</b> Apache Struts (CVE-2016-3081), ISC BIND (CVE-2015-5477), ProFTPD (CVE-2015-3306), Strapi and ONLYOFFICE Docs Server &mdash; legacy and open-source components newly flagged as exploited. The Group-relevant angle is any embedded Apache Struts or ISC BIND. <span class="nt">Next trigger: Struts or BIND confirmed in Group's estate, or a mass-scan campaign against the newer entries.</span></div></div>
+      <div class="ritem"><span class="rdot"></span><div class="rtext"><b>IDCF Cloud (Japan) ransomware outage &mdash; regional-cloud concentration is an availability risk.</b> A ransomware attack took IDCF's East Japan Region 1 offline for ~495 companies and local governments from 7 Oct with no restoration date given. A reminder that single-region / single-provider concentration is a resilience exposure, not only a security one. <span class="nt">Next trigger: a comparable incident at a provider in Group's European / Turkish footprint, or the same actor targeting managed-cloud operators.</span></div></div>
+      <div class="ritem"><span class="rdot"></span><div class="rtext"><b>EU regulatory clocks advance.</b> EU AI Act Article 50 marking for pre-existing generative AI is now ~54 days out (2 Dec 2026); GPAI enforcement live; CRA Article 14 reporting in force since 11 Sept; NIS2 / DORA autumn convergence continues; the EU DMA AWS+Azure cloud-gatekeeper decision is due by November. <span class="nt">Next trigger: a first GPAI enforcement action, Commission guidance on Art. 50 marking formats, or the DMA designation decision.</span></div></div>
+      <div class="ritem"><span class="rdot"></span><div class="rtext"><b>Storage control plane and AI-gateway attack surface carry.</b> Dell Container Storage Modules (DSA-2026-234, six critical CVEs up to CVSS 10.0, fixed 1.18.0) and the GitLab AI Gateway RCE (CVE-2026-1868, fixed 19.4.1 / 19.3.3 / 19.2.7) hold with no new state &mdash; inventory CSM &lt; 1.18.0 and any self-managed GitLab Duo / AI Gateway. <span class="nt">Next trigger: a public PoC, a KEV addition, or either confirmed in Group's estate.</span></div></div>
+      <div class="ritem"><span class="rdot"></span><div class="rtext"><b>AI compute stays locked in multi-year and vendor-financed &mdash; carried TCO watchpoint.</b> Micron's ~$100B of take-or-pay hyperscaler memory contracts through 2030 (HBM / DRAM shortages guided to end-2027) and Broadcom's offer to lend Anthropic up to $42B to lease chips hold with no new state &mdash; hardening Group's on-prem AI TCO and vendor-concentration assumptions (Broadcom = VMware). <span class="nt">Next trigger: a further HBM4 yield / ramp or DRAM spot move, another vendor-financed compute megadeal, or a credit signal from a key Group infra vendor.</span></div></div>
+    </div>
+  </section>
+
+  <!-- LEGEND -->
+  <section style="border-bottom:none">
+    <div class="kicker">Severity Key</div>
+    <div class="legend">
+      <div class="li"><span class="pip" style="background:var(--red)"></span><span><b>Critical</b>Acts on a deadline or live threat — decide this cycle.</span></div>
+      <div class="li"><span class="pip" style="background:var(--amber)"></span><span><b>Watch</b>Material shift to factor into a model or roadmap.</span></div>
+      <div class="li"><span class="pip" style="background:var(--slate)"></span><span><b>FYI</b>Context worth knowing; no action implied.</span></div>
+      <div class="li"><span class="tag-fact" style="margin-top:2px">Fact</span><span style="margin-left:2px">Verified from source.</span></div>
+      <div class="li"><span class="tag-assum" style="margin-top:2px">Assumption</span><span style="margin-left:2px">Editorial inference, not yet confirmed.</span></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="src-line">
+      <strong style="color:var(--navy)">Sources &middot;</strong> FBI / US Secret Service joint advisory (IC3 CSA 261006, 6 Oct) &middot; The Hacker News &middot; SOCRadar &middot; Cybersecurity Dive &middot; The Record &middot; Atlassian security advisory (CVE-2026-21589) &middot; Help Net Security &middot; itnews &middot; Singapore CSA (AL-2026-135) &middot; SecurityWeek &middot; Citrix CTX697174 &middot; CISA KEV (NetScaler CVE-2026-88779 added 4 Oct; 8 Oct batch) &middot; Microsoft Lifecycle &middot; endoflife.ai &middot; Fortinet PSIRT &middot; Cisco PSIRT &middot; Apple &middot; Dell PSIRT DSA-2026-234 &middot; GitLab &middot; Micron &middot; artificialintelligenceact.eu &middot; European Commission &nbsp;&middot;&nbsp; <em>Issue #85 (Friday, 9 October 2026) is a focused, security-dominated edition: the last 24&ndash;48 hours produced material change almost entirely in Security &amp; Operational Resilience, so this edition carries five primary items &mdash; four in that domain and one in Platform &amp; Cloud Economics &mdash; rather than padding other domains. The two lead developments are new: the FBI / US Secret Service &ldquo;FortiBleed&rdquo; advisory on an active credential-harvesting campaign against internet-facing Fortinet firewalls and SSL-VPN gateways (which patching alone does not remediate), and Atlassian CVE-2026-21589 (CVSS 9.3), a critical unauthenticated file-access flaw across eight self-managed Data Center products. NetScaler CVE-2026-88779's federal deadline lapsed on 7 October, moving it to assume-compromise; the Microsoft 13 October support cliff is now four days out; and an 8 October CISA KEV batch, the Japanese IDCF Cloud ransomware outage, the EU regulatory clocks, Dell CSM / GitLab AI Gateway and the Micron / Broadcom AI-compute lock-ins are carried in Radar. AI, data sovereignty, infrastructure / DC, connectivity and the Turkish IT sector recorded no development meeting the 24&ndash;48h materiality bar and are held as Radar or omitted rather than padded. Every date, deadline, CVSS score and fixed-version number cited was verified against the primary or authoritative source before publication.</em>
+    </div>
+    <div class="colophon"><span class="mark">&#9648;</span> Group &middot; Technology Architecture &middot; Daily Sector Intelligence Digest &middot; Issue #85</div>
+  </footer>
+
+
+</div>
+
+<script>
+const DOMAINS = [
+  {id:"sec",      num:"1", title:"Security & Operational Resilience"},
+  {id:"ai",       num:"2", title:"AI & Agentic Systems"},
+  {id:"platform", num:"3", title:"Platform & Cloud Economics"},
+  {id:"dc",       num:"4", title:"Infrastructure & Data Centers"},
+  {id:"gov",      num:"5", title:"Regulation & Compliance"},
+  {id:"sovereign",num:"6", title:"Data Sovereignty & Sovereign AI"},
+  {id:"net",      num:"7", title:"Connectivity & Networking"},
+  {id:"tr",       num:"8", title:"Turkish IT Sector"},
+  {id:"tech",     num:"9", title:"Technology & Sector Shifts"},
+];
+
+const ITEMS = [
+  {dom:"sec",sev:"crit",action:true,status:"act",evidence:"fact",title:"FortiBleed &mdash; the FBI and US Secret Service warn that a credential-harvesting campaign against internet-facing Fortinet firewalls and SSL-VPN gateways is still active, and that patching alone does not fix it: in a joint advisory issued on 6 October (IC3 CSA 261006) the agencies describe &ldquo;FortiBleed&rdquo;, which is not a single CVE but a campaign that abuses reused and leaked credentials, infostealer-log dumps and legacy SHA-256 password storage. Attackers use credential stuffing and password spraying, then deploy a Go-based tool, FortigateSniffer, that intercepts authentication traffic to capture credentials and hashes, which are cracked offline on GPU clusters. SOCRadar counts more than 86,644 working device credentials across 194 countries as of 19 June 2026 (confirmed-compromised, not merely exposed). Once in, attackers create new administrator accounts for persistence, sometimes delete or change the original admins &mdash; locking organisations out &mdash; move laterally, enumerate Active Directory, exfiltrate network-share data and reuse session cookies; the access is sold on to ransomware groups (SOCRadar links INC and Lynx, with 12+ deployments). CISA and vendor guidance is explicit that a software patch alone does not remediate it: rotate credentials, terminate sessions, enforce phishing-resistant MFA, audit for unauthorised accounts, restrict internet-facing interfaces, and rebuild hardware where administrators were locked out.",src:"FBI/USSS advisory (IC3 CSA, 6 Oct) &middot; The Hacker News &middot; SOCRadar",url:"https://thehackernews.com/2026/10/fbi-warns-fortibleed-remains-active.html",why:"<span class='tag-fact'>Fact</span> The FBI and US Secret Service issued a joint advisory on 6 Oct that FortiBleed &mdash; a credential-harvesting campaign on internet-facing FortiGate firewalls and SSL-VPN gateways &mdash; remains active; it abuses leaked/reused credentials and legacy SHA-256 password storage (FortigateSniffer intercepts auth traffic; hashes cracked offline), with 86,644 compromised device credentials across 194 countries counted as of 19 Jun; attackers create admin accounts and lock out the originals, and sell access to INC and Lynx ransomware. Patching alone does not remediate it. <span class='tag-assum'>Assumption</span> Group almost certainly operates FortiGate firewalls and SSL-VPN as part of its network edge and remote access; any device whose credentials appeared in a leak or infostealer log is in scope regardless of patch level. <b>Act:</b> rotate FortiGate admin and SSL-VPN user credentials, terminate sessions/cookies, enforce phishing-resistant MFA, audit for attacker-created admin accounts, restrict internet-facing management/VPN interfaces, and plan a rebuild where admins were locked out. <b>Owner:</b> Network Edge / Firewall Ops + Remote Access + Identity Infra + SecOps &middot; <b>By:</b> immediately (advisory 6 Oct; campaign ongoing). <b>Next trigger:</b> IoCs matching Group FortiGate telemetry, an attacker-created admin account found, a named sector victim, or ransomware traced to Fortinet access."},
+
+  {dom:"sec",sev:"crit",action:true,status:"act",evidence:"fact",title:"A critical unauthenticated file-access flaw (CVE-2026-21589, CVSS 9.3) affects all versions of eight self-managed Atlassian Data Center products &mdash; patch now and hunt for compromise: on 5 October Atlassian disclosed CVE-2026-21589, which it scores CVSS 9.3 (CVSS 4.0, internal assessment). It is an unauthenticated file-access vulnerability affecting all versions of eight self-managed Data Center products: Bitbucket, Confluence, Jira Software, Jira Service Management, Bamboo, Crowd, and Crucible/Fisheye. Fixed builds have been released &mdash; Confluence Data Center 9.2.26 / 10.2.19; Jira Software and Jira Service Management 10.3.26 / 11.3.12 plus 9.12.40 / 5.12.40; Bitbucket 9.4.26 / 10.2.8 / 10.5.1; Bamboo 10.2.24 / 12.1.12; Crowd 6.3.7 / 7.0.3 / 7.1.7 / 7.2.4; Crucible/Fisheye 4.9.15. Atlassian found no evidence of exploitation of its cloud products and cannot confirm whether customer Data Center instances were affected, advising customers to check for signs of compromise; independent reporting notes in-the-wild exploitation attempts against honeypots within hours of disclosure. Multiple national CERTs (including Singapore's CSA, AL-2026-135) have urged immediate patching.",src:"Atlassian advisory (5 Oct) &middot; Help Net Security &middot; Singapore CSA AL-2026-135",url:"https://www.helpnetsecurity.com/2026/10/06/atlassian-cve-2026-21589/",why:"<span class='tag-fact'>Fact</span> CVE-2026-21589 (CVSS 9.3) is a critical unauthenticated file-access flaw affecting all versions of eight self-managed Atlassian Data Center products (Bitbucket, Confluence, Jira Software, Jira Service Management, Bamboo, Crowd, Crucible/Fisheye); disclosed 5 Oct with fixed builds; no confirmed exploitation of customer instances, but honeypot exploitation attempts reported within hours. <span class='tag-assum'>Assumption</span> A group of Group's scale very likely runs one or more of these Data Center products as core developer-collaboration and ITSM platforms; an unauthenticated file read exposes source, pipeline configuration and the secrets and tokens stored in them. <b>Act:</b> upgrade all affected instances to the fixed builds this week; where immediate patching is impossible, restrict network reach; check instances for compromise and rotate any stored secrets/tokens. <b>Owner:</b> Platform Engineering / DevOps + Collaboration + SecOps &middot; <b>By:</b> this week (critical; exploitation attempts within hours). <b>Next trigger:</b> a public PoC, confirmed exploitation of real Data Center instances, a KEV addition, or signs of compromise in Group's Atlassian estate."},
+
+  {dom:"sec",sev:"crit",action:true,status:"act",evidence:"fact",title:"NetScaler CVE-2026-88779's federal deadline has lapsed &mdash; the SAML-precondition DoS flaw moves from a patch task to verify-and-hunt / assume-compromise: the CISA KEV federal remediation deadline (7 October) for CVE-2026-88779 has now passed. The flaw (CVSS 8.7, Citrix &ldquo;high severity&rdquo;) is a memory overflow that an attacker can trigger repeatedly to force denial-of-service on NetScaler ADC and Gateway appliances configured as a SAML service provider or identity provider; watchTowr reproduced it and confirms it only crashes systems (DoS, not RCE), and Kevin Beaumont reported exploitation attempts against patched honeypots. Crucially, the builds that fixed the late-September zero-days (14.1-73.37 / 13.1-64.23) do not contain this fix &mdash; fixed builds are 14.1-73.41 / 13.1-64.28 (FIPS 14.1-73.41 FIPS / 13.1-37.282). With the deadline lapsed, any SAML-configured appliance reachable before upgrade should be verified and hunted, not merely queued for patch.",src:"SecurityWeek &middot; The Hacker News &middot; Citrix CTX697174 &middot; CISA KEV (added 4 Oct)",url:"https://www.securityweek.com/exploitation-of-citrix-netscaler-zero-day-hits-appliances-patched-days-earlier/",why:"<span class='tag-fact'>Fact</span> The CISA KEV federal deadline (7 Oct) for CVE-2026-88779 has lapsed; it is a memory-overflow &rarr; repeatable DoS (CVSS 8.7) on NetScaler ADC/Gateway where SAML (SP or IdP) is configured; watchTowr confirms DoS-only (not RCE); patched honeypots were hit; fixed in 14.1-73.41 / 13.1-64.28 (FIPS equivalents), which the September zero-day builds (14.1-73.37 / 13.1-64.23) do not contain. <span class='tag-assum'>Assumption</span> NetScaler sits at Group's remote-access / load-balancing edge and is already in scope for the September CVE-2026-88771 / 88772 hunt, so any SAML-enabled vServer is in scope and a repeatable DoS there is a staff / partner remote-access outage. <b>Act:</b> confirm the correct fixed build (not last week's zero-day build), hunt any appliance reachable before upgrade, and fold it into the lapsed-KEV assume-compromise posture. <b>Owner:</b> Network Edge / Remote Access + SecOps (Threat Hunt) &middot; <b>By:</b> immediately (KEV deadline lapsed 7 Oct; targeted exploitation). <b>Next trigger:</b> a public PoC, a named victim, DoS telemetry on a Group NetScaler, or escalation from DoS toward RCE."},
+
+  {dom:"sec",sev:"crit",action:true,status:"act",evidence:"fact",full:true,title:"The lapsed-KEV wall holds &mdash; FortiMail, the September NetScaler zero-days, Cisco SD-WAN Manager, Apple CoreGraphics and SharePoint ToolShell/Warlock all stay on assume-compromise with no new state this window: everything whose KEV clock has lapsed stays on verify-and-hunt. FortiMail CVE-2026-104286 (CVSS 9.8, unauthenticated file-write &rarr; RCE via the management interface; fixed 8.0.2 / 7.6.7 / 7.4.9; deadline lapsed 4 Oct), the September NetScaler zero-days CVE-2026-88771 / 88772 (web shells survive the patch), Cisco Catalyst SD-WAN Manager CVE-2026-76504 (unauthenticated admin-API bypass, CVSS 9.8, no workaround, KEV 30 Sept) and Apple CoreGraphics CVE-2026-86950 (out-of-bounds write &rarr; RCE on a crafted file, CVSS 8.8, actively exploited, targeted) all hold their posture with no new state. On-prem SharePoint &ldquo;ToolShell&rdquo; (CVE-2026-65660, 8.8) remains elevated: the named Warlock ransomware operator is actively exploiting it, disabling defences and deploying ransomware. The broader wall &mdash; WordPress CVE-2026-87902 (9.2), MikroTik CVE-2026-67279; WSO2 CVE-2026-5430 (9.8) + Adobe Commerce CVE-2026-71362 (9.1); the Check Point, Arista VeloCloud (CVE-2026-93952, 10.0) and F5 BIG-IP APM (CVE-2026-94127, 9.8) cluster; Zyxel, Veeam and the standing appliance backlog &mdash; holds.",src:"CISA KEV &middot; Fortinet PSIRT &middot; Cisco PSIRT &middot; Apple &middot; The Hacker News",url:"https://www.cisa.gov/known-exploited-vulnerabilities-catalog",why:"<span class='tag-fact'>Fact</span> Each lapsed-KEV item holds with no new state this window: FortiMail CVE-2026-104286 (9.8, fixed 8.0.2/7.6.7/7.4.9), September NetScaler CVE-2026-88771/88772, Cisco Catalyst SD-WAN Manager CVE-2026-76504 (9.8, no workaround), Apple CoreGraphics CVE-2026-86950 (8.8, targeted), and on-prem SharePoint ToolShell CVE-2026-65660 (8.8) with the named Warlock ransomware operator active. <span class='tag-assum'>Assumption</span> Each is on a system class plausibly in Group's estate; each is an admin / root / SYSTEM pivot or edge foothold past the point where patching alone remediates. <b>Act:</b> confirm fixes deployed, run vendor IoC hunts, rotate FMC static credentials, restrict management-plane access, and keep SharePoint ToolShell at the top of the hunt. <b>Owner:</b> Collaboration/SharePoint + Network Edge/Firewall Ops + SD-WAN + Messaging + Endpoint + Identity Infra + SecOps &middot; <b>By:</b> immediately (deadlines lapsed / items exploited). <b>Next trigger:</b> IoCs matching Group telemetry, a named Group-sector victim, new ToolShell-adjacent CVEs, or a credible all-clear on the appliance backlog."},
+
+  {dom:"platform",sev:"watch",action:false,status:"prepare",evidence:"fact",title:"Four days to the 13 October Microsoft support cliff &mdash; Windows Server 2012 R2, Windows 10 commercial ESU year one, Windows Server 2022 mainstream and Office 2021 all reach end-of-support on the same day: on 13 October 2026 &mdash; also the month's Patch Tuesday, and therefore the final security bundle for some of these products &mdash; several Microsoft lifecycle clocks run out at once. Windows Server 2012 / 2012 R2 reaches the end of its final Extended Security Update year: after this date there is no patch available at any price. Windows 10's first commercial ESU year ends, forcing a choice between buying escalating ESU years through 2028 or migrating to Windows 11. Windows Server 2022 leaves mainstream support for extended support (security fixes continue to 2031, but features and non-security updates stop). Office 2021 and Office LTSC 2021 reach complete end of support with no ESU programme, and Windows 10 Enterprise 2016 LTSB &mdash; common in kiosk, OT and industrial installations &mdash; ends its ten-year cycle. The simultaneity is the risk: any lingering legacy Windows / Office estate becomes, in one week, unpatchable and a standing compliance and security liability.",src:"Microsoft Lifecycle &middot; endoflife.ai",url:"https://endoflife.ai/article-october-13-2026",why:"<span class='tag-fact'>Fact</span> On 13 Oct 2026 (also Patch Tuesday, four days out) Windows Server 2012 / 2012 R2 final ESU year ends (no patch at any price after), Windows 10 commercial ESU year one ends, Windows Server 2022 moves mainstream &rarr; extended, Office 2021 &amp; LTSC 2021 reach EOL (no ESU), and Windows 10 Enterprise 2016 LTSB ends its ten-year cycle. <span class='tag-assum'>Assumption</span> A group of Anadolu Group's scale plausibly retains some Windows Server 2012 R2 hosts, un-migrated Windows 10 endpoints, Office 2021 installs or 2016 LTSB OT / kiosk devices; each becomes unpatchable or ESU-dependent after the cliff, and a post-cliff zero-day would have no vendor fix. <b>Prepare:</b> before 13 Oct, confirm no in-scope Windows Server 2012 R2, Windows 10, Office 2021 / LTSC 2021 or 2016 LTSB system remains without a migration path or a purchased ESU subscription; where any remains, isolate it and schedule migration / ESU now. <b>Owner:</b> Infrastructure / Windows Platform + Endpoint / Digital Workplace + Compliance. <b>Next trigger:</b> an inventory finding affected systems in the estate, or a 13 Oct Patch-Tuesday zero-day affecting a now-unsupported product."},
+];
+
+const SEVLABEL = {crit:"Critical",watch:"Watch",fyi:"FYI"};
+
+function govWhy(){
+  return `<div class="why">
+    <span class="wl">Why it matters for Group</span>
+    EU AI Act enforcement is live and <b>not</b> paused. Article 50's transparency duties apply immediately to all in-scope systems, but the <b>marking obligation for generative AI already on the market carries a transitional deadline of 2 December 2026 (~54 days)</b>. Separately, <b>CRA Article 14 reporting is in force</b> (since 11 Sept).
+    <table class="compliance">
+      <tr><th>Obligation</th><th>Original</th><th>New</th><th>Status</th></tr>
+      <tr><td>GPAI enforcement (fines up to &euro;15M / 3% turnover)</td><td>2 Aug 2026</td><td>2 Aug 2026 <em>unchanged</em></td><td><span class="badge b-live">Live</span></td></tr>
+      <tr><td>Art. 50 marking (generative AI)</td><td>2 Aug 2026</td><td>2 Aug 2026 (new) &middot; 2 Dec 2026 (pre-existing)</td><td><span class="badge b-live">Live &middot; ~54 days</span></td></tr>
+      <tr><td>CRA Art. 14 reporting (24h/72h/14-day, ENISA platform)</td><td>&mdash;</td><td>in force 11 Sept 2026</td><td><span class="badge b-live">Live</span></td></tr>
+      <tr><td>Annex III HRAIS (recruitment, credit scoring)</td><td>2 Aug 2026</td><td>2 Dec 2027</td><td><span class="badge b-def">Deferred</span></td></tr>
+      <tr><td>Annex I HRAIS (medical devices, radio equipment)</td><td>2 Aug 2027</td><td>2 Aug 2028</td><td><span class="badge b-def">Deferred</span></td></tr>
+    </table>
+  </div>`;
+}
+
+function cardHTML(it){
+  const why = it.gov ? govWhy() : `<div class="why"><span class="wl">Why it matters for Group</span>${it.why}</div>`;
+  return `<div class="card ${it.sev} ${it.full?'full':''}" data-dom="${it.dom}" data-sev="${it.sev}" data-action="${it.action?1:0}">
+    <span class="sevtag"><span class="pip"></span>${SEVLABEL[it.sev]}</span>
+    <h3>${it.title}</h3>
+    <div class="src"><a href="${it.url}" target="_blank" rel="noopener">${it.src} ↗</a></div>
+    ${why}
+  </div>`;
+}
+
+function render(){
+  const grid = document.getElementById('grid');
+  grid.innerHTML = '';
+  DOMAINS.forEach(d=>{
+    const items = ITEMS.filter(i=>i.dom===d.id);
+    if(!items.length) return; // hide domains with zero items
+    const sec = document.createElement('section');
+    sec.id = d.id; sec.dataset.section = d.id; sec.dataset.empty = "0";
+    sec.innerHTML = `
+      <div class="dom-head">
+        <div class="dom-num">${d.num}</div>
+        <div class="dom-titleblock">
+          <h2>${d.title}</h2>
+          <div class="dcount">${items.length} items · <span class="visc">${items.length}</span> shown</div>
+        </div>
+      </div>
+      <div class="cards">${items.map(cardHTML).join('')}</div>`;
+    grid.appendChild(sec);
+  });
+  applyFilters();
+}
+
+const state = {dom:"all", sev:new Set(["crit","watch","fyi"]), actionOnly:false};
+
+function applyFilters(){
+  let anyVisible=false;
+  document.querySelectorAll('section[data-section]').forEach(sec=>{
+    let shown=0;
+    sec.querySelectorAll('.card').forEach(c=>{
+      const okDom = state.dom==="all" || c.dataset.dom===state.dom;
+      const okSev = state.sev.has(c.dataset.sev);
+      const okAct = !state.actionOnly || c.dataset.action==="1";
+      const vis = okDom && okSev && okAct;
+      c.style.display = vis?'':'none';
+      if(vis){shown++;anyVisible=true;}
+    });
+    sec.style.display = shown ? '' : 'none';
+    const v = sec.querySelector('.visc'); if(v) v.textContent = shown;
+  });
+  document.getElementById('empty').style.display = anyVisible?'none':'block';
+}
+
+// domain chips
+document.querySelectorAll('.chip.dom').forEach(ch=>{
+  ch.addEventListener('click',()=>{
+    document.querySelectorAll('.chip.dom').forEach(x=>x.classList.remove('on'));
+    ch.classList.add('on');
+    state.dom = ch.dataset.dom;
+    applyFilters();
+  });
+});
+// severity chips (multi-toggle)
+document.querySelectorAll('.chip.sev').forEach(ch=>{
+  ch.addEventListener('click',()=>{
+    const s = ch.dataset.sev;
+    if(state.sev.has(s)){state.sev.delete(s);ch.classList.remove('on');}
+    else{state.sev.add(s);ch.classList.add('on');}
+    applyFilters();
+  });
+});
+document.getElementById('actionOnly').addEventListener('change',e=>{
+  state.actionOnly = e.target.checked; applyFilters();
+});
+
+render();
+
+// stagger reveal for cards on load
+window.addEventListener('load',()=>{
+  document.querySelectorAll('.card').forEach((c,i)=>{
+    c.style.animation='rise .5s cubic-bezier(.2,.7,.2,1) forwards';
+    c.style.animationDelay=(Math.min(i,12)*0.035)+'s';
+    c.style.opacity=0;
+  });
+});
+</script>
+</body>
+</html>
