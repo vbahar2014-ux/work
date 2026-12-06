@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Sector Intelligence Digest — 1 December 2026 · Group Technology Architecture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Hanken+Grotesk:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f6f3ec;
+    --paper-2:#efeae0;
+    --ink:#1b2a3a;
+    --ink-soft:#42546a;
+    --navy:#1b3a5c;
+    --navy-deep:#142c45;
+    --red:#c8102e;
+    --red-deep:#9c0c23;
+    --amber:#b7791f;
+    --slate:#64748b;
+    --line:#d9d2c4;
+    --line-strong:#c3baa8;
+    --card:#fffdf8;
+    --shadow:0 1px 0 rgba(20,44,69,.04), 0 8px 24px -16px rgba(20,44,69,.35);
+    --serif:'Fraunces',Georgia,serif;
+    --sans:'Hanken Grotesk',system-ui,sans-serif;
+    --mono:'IBM Plex Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:130px}
+  body{
+    font-family:var(--sans);
+    color:var(--ink);
+    background-color:var(--paper);
+    background-image:
+      radial-gradient(circle at 12% -10%, rgba(27,58,92,.05), transparent 40%),
+      radial-gradient(circle at 100% 0%, rgba(200,16,46,.04), transparent 35%);
+    background-attachment:fixed;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.5;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.03'/%3E%3C/svg%3E");
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px;position:relative;z-index:2}
+
+  /* ---------- MASTHEAD ---------- */
+  .masthead{padding:34px 0 22px;border-bottom:3px double var(--navy)}
+  .brandline{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+  .brand{font-family:var(--mono);font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--navy);font-weight:600}
+  .brand .mark{color:var(--red)}
+  .brand .co{font-size:1.5em}
+  .issue{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--ink-soft)}
+  h1.title{
+    font-family:var(--serif);font-weight:600;font-size:clamp(38px,6.5vw,76px);
+    line-height:.95;letter-spacing:-.02em;color:var(--navy-deep);margin:14px 0 10px;
+    font-optical-sizing:auto;
+  }
+  .title .em{font-style:italic;color:var(--red)}
+  .dateline{display:flex;gap:18px;flex-wrap:wrap;font-family:var(--mono);font-size:12px;color:var(--ink-soft);letter-spacing:.04em}
+  .dateline b{color:var(--navy);font-weight:600}
+
+  /* ---------- PUBLISH BANNER ---------- */
+  .pubwarn{margin:18px 0 0;background:rgba(200,16,46,.07);border:1px solid var(--line-strong);border-left:4px solid var(--red);
+    border-radius:10px;padding:13px 16px;font-size:13px;color:var(--ink-soft);line-height:1.55}
+  .pubwarn b{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--red-deep);display:inline-block;margin-right:6px}
+  .pubwarn code{font-family:var(--mono);font-size:11px;background:var(--paper-2);padding:1px 5px;border-radius:4px}
+
+  /* ---------- STICKY NAV ---------- */
+  .nav{position:sticky;top:0;z-index:40;background:rgba(246,243,236,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-strong)}
+  .nav-inner{max-width:1180px;margin:0 auto;padding:9px 28px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  .nav a{font-family:var(--mono);font-size:11px;letter-spacing:.03em;text-decoration:none;color:var(--ink-soft);
+    padding:5px 9px;border-radius:6px;display:inline-flex;align-items:center;gap:6px;transition:.15s;white-space:nowrap}
+  .nav a:hover{background:var(--paper-2);color:var(--navy)}
+  .nav a .ct{font-weight:600;color:var(--navy);font-size:10px;background:var(--paper-2);padding:1px 5px;border-radius:20px}
+  .nav a.reds{color:var(--red);font-weight:600}
+  .nav a.reds .dot{width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 0 3px rgba(200,16,46,.15)}
+  .nav-sep{flex:1}
+
+  section{padding:38px 0;border-bottom:1px solid var(--line)}
+  .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--red);font-weight:600;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+  .kicker::after{content:"";flex:1;height:1px;background:var(--line-strong)}
+
+  /* ---------- EXEC BRIEF ---------- */
+  .brief{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 24px;box-shadow:var(--shadow)}
+  .brief p{font-size:16px;color:var(--ink-soft);max-width:72ch}
+  .brief p strong{color:var(--navy);font-weight:700}
+
+  /* ---------- HERO (pattern + diff) ---------- */
+  .hero{display:grid;grid-template-columns:1.15fr 1fr;gap:42px;align-items:start}
+  .pattern .ph{font-family:var(--serif);font-size:clamp(24px,3vw,34px);line-height:1.12;color:var(--navy-deep);font-weight:600;margin-bottom:16px;letter-spacing:-.01em}
+  .pattern .ph .teeth{color:var(--red);font-style:italic}
+  .pattern p{font-size:16.5px;color:var(--ink-soft);margin-bottom:14px;max-width:54ch}
+  .pattern p strong{color:var(--navy);font-weight:700}
+  .pattern .ag-take{border-left:3px solid var(--red);padding:8px 0 8px 16px;font-size:15.5px;color:var(--ink)}
+  .pattern .ag-take b{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--red);display:block;margin-bottom:4px}
+
+  .diff h3{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--navy);margin-bottom:14px;font-weight:600}
+  .diff-list{display:flex;flex-direction:column;gap:11px}
+  .diff-item{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:12px 14px;box-shadow:var(--shadow)}
+  .diff-states{display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:11px;margin-bottom:5px;flex-wrap:wrap}
+  .st{padding:2px 7px;border-radius:5px;letter-spacing:.02em}
+  .st.old{background:var(--paper-2);color:var(--slate)}
+  .st.new{background:rgba(200,16,46,.1);color:var(--red-deep);font-weight:600}
+  .arrow{color:var(--red);font-weight:700}
+  .diff-topic{font-weight:700;font-size:13.5px;color:var(--navy-deep)}
+  .diff-detail{font-size:13px;color:var(--ink-soft);margin-top:3px}
+
+  /* ---------- ACTION REQUIRED ---------- */
+  .action-band{background:linear-gradient(180deg,var(--navy-deep),var(--navy));color:#fff;border-radius:14px;padding:26px 28px;box-shadow:0 20px 50px -28px rgba(20,44,69,.7)}
+  .action-band .kicker{color:#ff8a98}
+  .action-band .kicker::after{background:rgba(255,255,255,.18)}
+  .action-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px;margin-bottom:4px}
+  .action-head h2{font-family:var(--serif);font-size:26px;font-weight:600;letter-spacing:-.01em}
+  .action-sub{font-family:var(--mono);font-size:11px;color:rgba(255,255,255,.6);letter-spacing:.05em}
+  .actions{margin-top:18px;display:flex;flex-direction:column;gap:12px}
+  .act{display:grid;grid-template-columns:auto 1fr;gap:16px;padding:16px 18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-left:4px solid var(--red);border-radius:10px}
+  .act .num{font-family:var(--serif);font-size:30px;color:rgba(255,255,255,.35);line-height:1;font-weight:600}
+  .act h4{font-size:15.5px;font-weight:700;margin-bottom:7px;line-height:1.3}
+  .act .domain-tag{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#ffb3bd}
+  .act .sug{font-size:13.5px;color:rgba(255,255,255,.82);margin:6px 0 10px}
+  .act .sug b{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#ff8a98;font-weight:600}
+  .act .meta-row{display:flex;gap:22px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;color:rgba(255,255,255,.55)}
+  .act .meta-row span b{color:#fff;font-weight:600}
+
+  /* ---------- FILTER BAR ---------- */
+  .filterbar{position:sticky;top:42px;z-index:30;background:rgba(246,243,236,.94);backdrop-filter:blur(8px);
+    border:1px solid var(--line-strong);border-radius:12px;padding:12px 16px;margin:30px 0 0;
+    display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+  .fgroup{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  .flabel{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--slate);margin-right:2px}
+  .chip{font-family:var(--mono);font-size:11px;letter-spacing:.02em;border:1px solid var(--line-strong);background:var(--card);
+    color:var(--ink-soft);padding:5px 11px;border-radius:20px;cursor:pointer;transition:.15s;user-select:none}
+  .chip:hover{border-color:var(--navy);color:var(--navy)}
+  .chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .chip.sev-crit.on{background:var(--red);border-color:var(--red)}
+  .chip.sev-watch.on{background:var(--amber);border-color:var(--amber)}
+  .chip.sev-fyi.on{background:var(--slate);border-color:var(--slate)}
+  .chip .sw{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:middle}
+  .sw.crit{background:var(--red)} .sw.watch{background:var(--amber)} .sw.fyi{background:var(--slate)}
+  .toggle{margin-left:auto;display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;color:var(--ink-soft);cursor:pointer}
+  .toggle input{appearance:none;width:34px;height:19px;background:var(--line-strong);border-radius:20px;position:relative;cursor:pointer;transition:.2s}
+  .toggle input::after{content:"";position:absolute;width:15px;height:15px;background:#fff;border-radius:50%;top:2px;left:2px;transition:.2s}
+  .toggle input:checked{background:var(--red)}
+  .toggle input:checked::after{left:17px}
+
+  /* ---------- RANKED CARDS ---------- */
+  .ranked-head{display:flex;align-items:baseline;gap:14px;margin:34px 0 20px}
+  .ranked-head .rn{font-family:var(--serif);font-size:44px;font-weight:600;color:var(--line-strong);line-height:.8}
+  .ranked-head h2{font-family:var(--serif);font-size:26px;font-weight:600;color:var(--navy-deep);letter-spacing:-.01em;line-height:1.05}
+  .ranked-head .dcount{font-family:var(--mono);font-size:11px;color:var(--slate);letter-spacing:.06em;margin-top:3px}
+
+  .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:18px 20px;box-shadow:var(--shadow);
+    position:relative;display:flex;flex-direction:column;transition:transform .15s, box-shadow .15s;border-left-width:4px}
+  .card:hover{transform:translateY(-2px);box-shadow:0 14px 34px -20px rgba(20,44,69,.5)}
+  .card.crit{border-left-color:var(--red)}
+  .card.watch{border-left-color:var(--amber)}
+  .card.fyi{border-left-color:var(--slate)}
+  .card .toprow{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:9px}
+  .card .sevtag{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;
+    text-transform:uppercase;font-weight:600}
+  .card.crit .sevtag{color:var(--red)} .card.watch .sevtag{color:var(--amber)} .card.fyi .sevtag{color:var(--slate)}
+  .sevtag .pip{width:9px;height:9px;border-radius:50%}
+  .crit .pip{background:var(--red)} .watch .pip{background:var(--amber)} .fyi .pip{background:var(--slate)}
+  .card .domlabel{font-family:var(--mono);font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--slate);
+    background:var(--paper-2);padding:2px 7px;border-radius:5px}
+  .card .statustag{font-family:var(--mono);font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;font-weight:600;padding:2px 7px;border-radius:5px}
+  .statustag.act{background:rgba(200,16,46,.12);color:var(--red-deep)}
+  .statustag.prepare{background:rgba(183,121,31,.14);color:var(--amber)}
+  .statustag.monitor{background:rgba(27,58,92,.1);color:var(--navy)}
+  .card h3{font-size:16px;font-weight:700;line-height:1.28;color:var(--navy-deep);margin-bottom:10px}
+  .card .src{font-family:var(--mono);font-size:11px;margin-bottom:12px}
+  .card .src a{color:var(--navy);text-decoration:none;border-bottom:1px dotted var(--line-strong)}
+  .card .src a:hover{color:var(--red);border-color:var(--red)}
+  .card .why{margin-top:auto;background:var(--paper);border-radius:8px;padding:11px 13px;font-size:13.5px;color:var(--ink-soft)}
+  .card .why .wl{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--navy);font-weight:600;display:block;margin-bottom:4px}
+  .card .why b{color:var(--navy);font-weight:700}
+  .card .trig{margin-top:9px;font-family:var(--mono);font-size:11px;color:var(--slate);line-height:1.5}
+  .card .trig b{color:var(--navy);font-weight:600;letter-spacing:.04em}
+  .tag-fact{font-family:var(--mono);font-size:9.5px;background:rgba(27,58,92,.1);color:var(--navy);padding:1px 5px;border-radius:4px;letter-spacing:.05em;text-transform:uppercase;font-weight:600}
+  .tag-inf{font-family:var(--mono);font-size:9.5px;background:rgba(100,116,139,.16);color:var(--slate);padding:1px 5px;border-radius:4px;letter-spacing:.05em;text-transform:uppercase;font-weight:600}
+  .tag-assum{font-family:var(--mono);font-size:9.5px;background:rgba(183,121,31,.14);color:var(--amber);padding:1px 5px;border-radius:4px;letter-spacing:.05em;text-transform:uppercase;font-weight:600}
+  .card.full{grid-column:1/-1}
+
+  /* compliance table inside gov card */
+  table.compliance{width:100%;border-collapse:collapse;margin:6px 0 12px;font-size:12.5px}
+  table.compliance th{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;text-align:left;
+    color:var(--slate);border-bottom:1.5px solid var(--line-strong);padding:7px 10px;font-weight:600}
+  table.compliance td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  table.compliance tr:last-child td{border-bottom:none}
+  .badge{font-family:var(--mono);font-size:10px;font-weight:600;padding:2px 8px;border-radius:20px;letter-spacing:.04em;white-space:nowrap}
+  .b-live{background:rgba(200,16,46,.12);color:var(--red-deep)}
+  .b-def{background:var(--paper-2);color:var(--slate)}
+  .b-new{background:rgba(27,58,92,.12);color:var(--navy)}
+
+  .empty{display:none;text-align:center;padding:40px;font-family:var(--mono);font-size:13px;color:var(--slate)}
+
+  /* ---------- RADAR ---------- */
+  .radar-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .radar-item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:13px 15px;box-shadow:var(--shadow)}
+  .radar-item .rtop{display:flex;align-items:center;gap:9px;margin-bottom:6px}
+  .radar-item .rdom{font-family:var(--mono);font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--slate);background:var(--paper-2);padding:2px 7px;border-radius:5px}
+  .radar-item h4{font-size:14px;font-weight:700;color:var(--navy-deep);line-height:1.3}
+  .radar-item p{font-size:12.5px;color:var(--ink-soft);margin-top:4px}
+  .radar-item .trig{margin-top:7px;font-family:var(--mono);font-size:10.5px;color:var(--slate)}
+  .radar-item .trig b{color:var(--navy);font-weight:600}
+
+  /* ---------- LEGEND + FOOTER ---------- */
+  .legend{display:flex;gap:28px;flex-wrap:wrap;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:16px 22px}
+  .legend .li{display:flex;gap:9px;align-items:flex-start;font-size:13px;color:var(--ink-soft);max-width:240px}
+  .legend .pip{width:11px;height:11px;border-radius:50%;margin-top:4px;flex:none}
+  .legend .li b{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--navy)}
+  footer{padding:34px 0 60px}
+  footer .src-line{font-family:var(--mono);font-size:11px;color:var(--slate);line-height:1.9;letter-spacing:.02em}
+  footer .method{margin-top:14px;font-size:13px;color:var(--ink-soft);line-height:1.65;max-width:80ch}
+  footer .colophon{margin-top:18px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--navy);border-top:1px solid var(--line);padding-top:16px}
+  footer .colophon .mark{color:var(--red)}
+
+  .reveal{opacity:0;transform:translateY(14px);animation:rise .6s cubic-bezier(.2,.7,.2,1) forwards}
+  @keyframes rise{to{opacity:1;transform:none}}
+
+  @media(max-width:860px){
+    .hero{grid-template-columns:1fr;gap:32px}
+    .cards{grid-template-columns:1fr}
+    .radar-list{grid-template-columns:1fr}
+    .act{grid-template-columns:1fr}
+    .act .num{display:none}
+    h1.title{font-size:44px}
+    .filterbar{top:40px}
+  }
+  @media print{
+    .nav,.filterbar,body::before{display:none}
+    .card,.act,.diff-item{break-inside:avoid;box-shadow:none}
+    body{background:#fff}
+  }
+</style>
+</head>
+<body>
+
+<!-- MASTHEAD -->
+<header class="masthead">
+  <div class="wrap">
+    <div class="brandline">
+      <div class="brand"><span class="mark">▰</span> <span class="co">Group</span> · Technology Architecture</div>
+      <div class="issue">ISSUE #110 · 3 DOMAINS · 4 ITEMS</div>
+    </div>
+    <h1 class="title">Daily Sector <span class="em">Intelligence</span> Digest</h1>
+    <div class="dateline">
+      <span><b>Tuesday, 1 December 2026</b></span>
+      <span>2 critical · 2 watch · 0 fyi</span>
+      <span>3 Act decisions</span>
+      <span>~5 min read</span>
+    </div>
+    <div class="pubwarn">
+      <b>Live site not updated</b> https://digest.blackbox.icu/ still shows Issue #82 (3 Oct) — now 28 editions behind (#83–#110). This run reached the Mac over the device bridge, but there is still no publishing path from the session: the n8n MCP server is not registered (no <code>execute_workflow</code> / <code>get_workflow_execution</code>; <code>RefreshMcpTools</code> lists no n8n server), so the "GitHub Push" workflow <code>BAZBpmqMpMjMbnIM</code> cannot be triggered the intended way, and the cloud container cannot push to <code>vbahar2014-ux/work</code> (not an authorised source repo for the git proxy; <code>gh_token.txt</code> empty). Edition delivered by e-mail and Slack and saved to the project folder; failure alert sent. To restore the live site: register the n8n MCP in the session (or supply the workflow's webhook URL with an egress allowance), add <code>vbahar2014-ux/work</code> as an authorised source repo, put a GitHub PAT into <code>gh_token.txt</code> for <code>cloud-publish.sh</code>, or run the n8n workflow / <code>publish.sh</code> on the Mac while online to push the #83–#110 backlog.
+    </div>
+  </div>
+</header>
+
+<!-- STICKY NAV -->
+<nav class="nav">
+  <div class="nav-inner" id="navinner">
+    <a href="#gov">Regulation <span class="ct">1</span></a>
+    <a href="#sec">Security <span class="ct">2</span></a>
+    <a href="#dc">Data Centers <span class="ct">1</span></a>
+    <span class="nav-sep"></span>
+    <a href="archive.html">Past editions ↗</a>
+    <a href="#action" class="reds"><span class="dot"></span> 3 need action</a>
+  </div>
+  <!-- issue #110 · Tuesday 1 Dec 2026 -->
+</nav>
+
+<div class="wrap">
+
+  <!-- EXECUTIVE BRIEF -->
+  <section class="reveal" style="border-bottom:1px solid var(--line)">
+    <div class="kicker">⚡ Executive Brief</div>
+    <div class="brief">
+      <p>Two dated obligations converge on tomorrow. <strong>The EU AI Act's Article 50(2) content-marking requirement for pre-existing generative-AI systems and its new Article 5 NCII/CSAM prohibition both go live on 2 December — now T‑1</strong>; at the same time <strong>CISA added two more exploited flaws to its KEV catalogue on 30 November — a TYPO3 CMS information-disclosure flaw (CVE‑2026‑125160) and the Rejetto HFS weak-PRNG flaw (CVE‑2026‑61500)</strong>, while <strong>GeoServer's two exploited flaws passed their federal remediation date (now overdue) and the MiCollab / vCenter / Outlook backlog aged another day</strong>. Underneath, memory-market guidance from Micron and SK Hynix (30 Nov) pushed the expected DRAM-shortage relief out to 2028 at the earliest. For AG this is two clocks at zero — a regulatory go-live it does not control and a security-remediation backlog already past its dates — over a structural memory-cost signal that tightens server-refresh economics. Do three things: make Article 50(2) marking live before tomorrow and confirm no generative service can produce Art. 5-prohibited content; close the overdue KEV estate and inventory any TYPO3 web properties (and stray Rejetto HFS instances); and fold the longer memory-shortage horizon into the FY27 refresh and on-prem-AI TCO plan. Outside this core the window produced no fresh card-level events — AI operating models, sovereignty, networking and the Turkish sector sit in Radar or carried watchpoints — so this is a deliberately short edition, not a padded one.</p>
+    </div>
+  </section>
+
+  <!-- HERO: PATTERN + DIFF -->
+  <section class="hero reveal" style="border-bottom:1px solid var(--line)">
+    <div class="pattern">
+      <div class="kicker">⚡ Pattern of the Day</div>
+      <div class="ph">Two clocks strike zero: a <span class="teeth">compliance go-live</span> meets an overdue exploit backlog.</div>
+      <p>The 24–48h window produced no new attack campaign; what moved is the calendar — and it moved in two directions at once. Tomorrow the EU AI Act's content-marking obligation and its new NCII/CSAM prohibition become enforceable, a governance deadline AG does not control. The same day the exploited-software list grew: CISA added a TYPO3 CMS flaw and the Rejetto HFS flaw to its KEV catalogue on 30 November, and GeoServer and Drupal slipped past their own federal remediation dates while the MiCollab / vCenter / Outlook backlog aged another day. The through-line is that more and more of what AG runs — European web CMS, geospatial servers, conferencing, hypervisors — and the AI content it generates are now governed by externally-set, dated obligations: regulatory go-lives and federal remediation dates, both of which are now at or past zero.</p>
+      <p>Underneath both clocks sits a slower one. Micron and SK Hynix used 30 November to warn that the AI-driven memory shortage is not ending soon — relief now seen no earlier than 2028 — which pushes out the cost assumption behind any FY27 server-refresh or on-prem-AI plan. The disciplined reading is to treat the 2 December AI-marking go-live and the overdue-KEV closure as the <strong>same class of dated obligation</strong> and run both to completion this cycle, rather than as a compliance task and a security task on separate tracks.</p>
+      <div class="ag-take">
+        <b>For Group</b>
+        Make Article 50(2) marking live before tomorrow (2 Dec) and confirm no generative service can produce Art. 5-prohibited content; in parallel close the overdue KEV estate (GeoServer / Drupal now past their dates; MiCollab / vCenter / Outlook) and inventory any TYPO3 instances and stray Rejetto HFS deployments against the &lt;24h internet-facing patch SLA; and factor the extended memory-shortage horizon into the FY27 refresh and on-prem-AI TCO plan.
+      </div>
+    </div>
+
+    <div class="diff">
+      <h3>🔄 What's changed since Issue #109</h3>
+      <div class="diff-list">
+        <div class="diff-item">
+          <div class="diff-states"><span class="st old">T‑2</span><span class="arrow">→</span><span class="st new">T‑1 · live tomorrow 2 Dec</span></div>
+          <div class="diff-topic">EU AI Act Art. 50(2) marking + Art. 5 ban</div>
+          <div class="diff-detail">Both obligations go live tomorrow, 2 December: machine-readable marking of output from pre‑2 Aug 2026 generative-AI systems, and the Article 5 ban on AI-generated non-consensual intimate imagery / CSAM. The Digital Omnibus (Reg (EU) 2026/1744) deferred Annex III high-risk to 2 Dec 2027 but did <em>not</em> move the 2 December transparency date.</div>
+        </div>
+        <div class="diff-item">
+          <div class="diff-states"><span class="st old">no additions 28–30 Nov</span><span class="arrow">→</span><span class="st new">+2 KEV · 30 Nov</span></div>
+          <div class="diff-topic">CISA KEV — two new exploited flaws added 30 Nov</div>
+          <div class="diff-detail">CISA added <b>CVE‑2026‑125160</b> (TYPO3 CMS information disclosure) and <b>CVE‑2026‑61500</b> (Rejetto HTTP File Server weak PRNG — the relay tied to the GreyNoise "GT13" campaign), both on evidence of active exploitation. Confirmed on the CISA alert page; now governed by BOD 26‑04.</div>
+        </div>
+        <div class="diff-item">
+          <div class="diff-states"><span class="st old">T‑0 · federal date</span><span class="arrow">→</span><span class="st new">overdue · T+1</span></div>
+          <div class="diff-topic">GeoServer CVE‑2026‑120705 / ‑129243 · Drupal</div>
+          <div class="diff-detail">GeoServer's 30 November federal remediation date has passed — now overdue — with exploitation ongoing and chains to command execution; Drupal core CVE‑2026‑132165 remains overdue from 27 Nov.</div>
+        </div>
+        <div class="diff-item">
+          <div class="diff-states"><span class="st old">+7d / +6d · MiCollab +2d</span><span class="arrow">→</span><span class="st new">+8d / +7d · MiCollab +3d</span></div>
+          <div class="diff-topic">Overdue KEV estate — MiCollab / vCenter / Outlook</div>
+          <div class="diff-detail">The MiCollab / Xen Orchestra / Juniper / Danfoss cluster is now ~3 days past its 28 Nov date; vCenter CVE‑2026‑123890 is +8d and the Outlook / Chrome / BroadWorks cluster +7d. Danfoss CVE‑2025‑41450 and MiCollab CVE‑2026‑133311 remain due 9 Dec.</div>
+        </div>
+        <div class="diff-item">
+          <div class="diff-states"><span class="st old">dc radar</span><span class="arrow">→</span><span class="st new">card · 30 Nov guidance</span></div>
+          <div class="diff-topic">Memory shortage horizon extends (DRAM / HBM)</div>
+          <div class="diff-detail">Promoted from carried Radar to a card: on 30 November Micron and SK Hynix warned the AI-driven memory shortage is not ending soon, with relief seen no earlier than 2028 (SK Hynix: possibly past 2030) — a planning-horizon change for AG's server-refresh and on-prem-AI TCO.</div>
+        </div>
+        <div class="diff-item">
+          <div class="diff-states"><span class="st old">card (30 Nov)</span><span class="arrow">→</span><span class="st new">Radar · no change</span></div>
+          <div class="diff-topic">OpenShift CVE‑2026‑136125 · 1Password · Hex.pm</div>
+          <div class="diff-detail">No new development on any of these: OpenShift cluster-admin escalation drops from a card to Radar (non-default gate, not exploited, no fix change); 1Password stays an open Act (confirm / contain), Hex.pm an open watchpoint. Carried, not re-carded.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACTION REQUIRED -->
+  <section id="action" style="border:none;padding-top:34px">
+    <div class="action-band reveal">
+      <div class="kicker">Decisions &amp; Actions</div>
+      <div class="action-head">
+        <h2>Three items are on a clock</h2>
+        <span class="action-sub">Act items — assign owner &amp; date</span>
+      </div>
+      <div class="actions">
+        <div class="act">
+          <div class="num">01</div>
+          <div>
+            <span class="domain-tag">Regulation &amp; Compliance</span>
+            <h4>Make EU AI Act Article 50(2) content marking live before tomorrow (2 December, now T‑1) — and confirm no service can produce Art. 5-prohibited content, which is banned the same day</h4>
+            <div class="sug"><b>Action · </b> Inventory every place AG generates customer-facing AI content from systems placed on the market before 2 August 2026 and make machine-readable marking live by 2 December, using at least two techniques per the Commission's guidelines (signed tamper-evident metadata + imperceptible watermarking) plus a detection mechanism; confirm no generative service can produce Art. 5 non-consensual intimate imagery / CSAM; plan the high-risk roadmap to the deferred 2027/2028 dates.</div>
+            <div class="meta-row"><span>Owner: <b>AI Governance + Legal/Compliance</b></span><span>By when: <b>2 Dec 2026 (T‑1, tomorrow); watermark-detection interoperability 2 Feb 2027</b></span></div>
+            <div class="meta-row" style="margin-top:7px"><span>Trigger: <b>Regulation (EU) 2026/1744 in force 27 Jul 2026; the Digital Omnibus deferred Annex III high-risk to 2 Dec 2027 but did not move the 2 December transparency date; Commission final guidelines (20 Jul 2026) + Code of Practice set the standard</b></span></div>
+            <div class="meta-row" style="margin-top:4px"><span>If ignored: <b>unmarked pre-existing generative-AI content is non-compliant from 2 December, and any service able to generate Art. 5-prohibited content is in breach of a hard prohibition</b></span></div>
+          </div>
+        </div>
+        <div class="act">
+          <div class="num">02</div>
+          <div>
+            <span class="domain-tag">Security &amp; Operational Resilience</span>
+            <h4>Close the overdue exploited-infrastructure estate — GeoServer / Drupal now past their federal dates; MiCollab cluster +3d past 28 Nov, vCenter CVE‑2026‑123890 +8d, Outlook / Chrome / BroadWorks +7d</h4>
+            <div class="sug"><b>Action · </b> Treat any still-unpatched internet-facing instance as assume-compromise: evidence per-asset closure; GeoServer → 3.0.2 / 2.28.6 / 2.27.7 and Drupal core → 11.4.13 / 11.3.22 / 10.6.22 (or block <code>/core/install.php</code> and the WFS stored-query path); apply Mitel KB000129195 / restrict external access, Xen Orchestra 6.9.2 / 6.10.1, Juniper Session Smart 7.0.5 / 7.1.7 / 7.2.3, Danfoss AK‑SM per vendor; remove management interfaces from untrusted networks and hunt pre-patch compromise on vCenter first (rogue admins, SAML/STS changes).</div>
+            <div class="meta-row"><span>Owner: <b>Web / GIS Platform + Virtualisation/VMware + Unified Comms + Network Edge + Endpoint/M365 + OT/Facilities + SecOps</b></span><span>By when: <b>immediate (all overdue); Danfoss CVE‑2025‑41450 + MiCollab CVE‑2026‑133311 due 9 Dec</b></span></div>
+            <div class="meta-row" style="margin-top:7px"><span>Trigger: <b>GeoServer (30 Nov) and Drupal (27 Nov) federal dates passed with exploitation ongoing; MiCollab CVE‑2026‑133323 is unauthenticated 10.0 command execution; vCenter run as a zero-day since ~early September (Google/Mandiant)</b></span></div>
+            <div class="meta-row" style="margin-top:4px"><span>If ignored: <b>unauthenticated file-read-to-RCE on geospatial servers, public Drupal takeover, command execution on conferencing, hypervisor-management takeover and an exposed cold-chain OT controller — all past their federal dates against an agentic tempo</b></span></div>
+          </div>
+        </div>
+        <div class="act">
+          <div class="num">03</div>
+          <div>
+            <span class="domain-tag">Security &amp; Operational Resilience</span>
+            <h4>Confirm and contain 1Password exposure (carried — no new disclosure since 26 November, when 1Password disclosed a breach of its own systems)</h4>
+            <div class="sug"><b>Action · </b> Confirm whether AG or any opco uses 1Password Business/Teams; check for individual breach notifications; brief affected users on targeted phishing; verify integrity of recent 1Password client updates; note invitation/recovery codes were lengthened from six digits to ten characters.</div>
+            <div class="meta-row"><span>Owner: <b>Identity &amp; Access Management + SecOps</b></span><span>By when: <b>immediate</b></span></div>
+            <div class="meta-row" style="margin-top:7px"><span>Trigger: <b>an attacker took over an employee GitHub account, copied private source, reached CI/CD and pushed code to backend services; a limited set of customer account metadata was accessed (vaults/secrets were not)</b></span></div>
+            <div class="meta-row" style="margin-top:4px"><span>If ignored: <b>affected 1Password users are prime phishing targets, and backend-code integrity for a secrets vendor goes unverified</b></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FILTER BAR -->
+  <div class="filterbar" id="filterbar">
+    <div class="fgroup" id="domchips">
+      <span class="flabel">Domain</span>
+      <span class="chip dom on" data-dom="all">All</span>
+    </div>
+    <div class="fgroup">
+      <span class="flabel">Severity</span>
+      <span class="chip sev sev-crit on" data-sev="crit"><span class="sw crit"></span>Critical</span>
+      <span class="chip sev sev-watch on" data-sev="watch"><span class="sw watch"></span>Watch</span>
+      <span class="chip sev sev-fyi on" data-sev="fyi"><span class="sw fyi"></span>FYI</span>
+    </div>
+    <label class="toggle"><input type="checkbox" id="actionOnly">Action only</label>
+  </div>
+
+  <div class="ranked-head">
+    <div class="rn">§</div>
+    <div class="ranked-titleblock">
+      <h2>Ranked Intelligence Signals</h2>
+      <div class="dcount"><span class="visc">4</span> of 4 shown · ordered by decision relevance &amp; urgency</div>
+    </div>
+  </div>
+
+  <div class="cards" id="grid"></div>
+  <div class="empty" id="empty">No items match the current filter.</div>
+
+  <!-- RADAR -->
+  <section style="border-bottom:1px solid var(--line)">
+    <div class="kicker">📡 Radar — early &amp; longer-horizon signals</div>
+    <div class="radar-list" id="radar"></div>
+  </section>
+
+  <!-- LEGEND -->
+  <section style="border-bottom:none">
+    <div class="kicker">Severity &amp; Evidence Key</div>
+    <div class="legend">
+      <div class="li"><span class="pip" style="background:var(--red)"></span><span><b>Critical</b>Acts on a deadline or live threat — decide this cycle.</span></div>
+      <div class="li"><span class="pip" style="background:var(--amber)"></span><span><b>Watch</b>Material shift to factor into a model or roadmap.</span></div>
+      <div class="li"><span class="pip" style="background:var(--slate)"></span><span><b>FYI</b>Context worth knowing; no action implied.</span></div>
+      <div class="li"><span class="tag-fact" style="margin-top:2px">Fact</span><span style="margin-left:2px">Verified from source.</span></div>
+      <div class="li"><span class="tag-inf" style="margin-top:2px">Inference</span><span style="margin-left:2px">Informed reading, not yet confirmed.</span></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="src-line">
+      <strong style="color:var(--navy)">Sources ·</strong> CISA KEV alert, 30 Nov 2026 (CVE‑2026‑125160 TYPO3 CMS information disclosure &amp; CVE‑2026‑61500 Rejetto HFS weak PRNG — confirmed on the CISA alert page) · The Hacker News / CISA KEV (GeoServer CVE‑2026‑120705 &amp; CVE‑2026‑129243, federal date 30 Nov now passed; watchTowr / Eye Security / Rapid7 exploitation &amp; chains, chain end CVE‑2026‑129245; Drupal core CVE‑2026‑132165) · CISA KEV (carried 25–26 Nov MiCollab / Xen Orchestra / Juniper / Danfoss cluster now +3d; overdue vCenter CVE‑2026‑123890 +8d, Outlook / Chrome / BroadWorks +7d, Aspera / Barracuda / ESX) · artificialintelligenceact.eu / European Commission final transparency guidelines (20 Jul 2026) &amp; Code of Practice (Reg (EU) 2026/1744; Art. 50(2) &amp; Art. 5 due 2 Dec 2026; detection interoperability 2 Feb 2027; Digital Omnibus deferred Annex III to 2 Dec 2027 without moving the 2 Dec transparency date) · Windows Latest / TrendForce (DRAM / HBM shortage guidance from Micron &amp; SK Hynix, 30 Nov) · Red Hat Security / cvebrief (OpenShift CVE‑2026‑136125, 30 Nov, CVSS 8.7 — Radar) · The Hacker News / BleepingComputer (SAP November Patch Day four CVSS 10.0 flaws, 10 Nov — Radar) · The Hacker News / GreyNoise (Check Point "GT13", carried) · aiagentstore.ai / market coverage (enterprise agentic-AI platforms, 1 Dec — Radar) · KVKK (AI &amp; employment symposium, 30 Nov; carried domestic-cloud).
+    </div>
+    <div class="method">
+      <strong style="color:var(--navy)">Methodology ·</strong> Issue #110 (Tuesday, 1 December 2026) follows Issue #109 (Monday, 30 November 2026). The 24–48h window produced no new attack campaign; the movement is the calendar, moving in two directions at once. The lead is a hard governance date advancing to T‑1: EU AI Act Article 50(2) content marking and the new Article 5 NCII/CSAM prohibition both go live tomorrow, 2 December 2026, locked under the in-force Digital Omnibus (Regulation (EU) 2026/1744), which deferred Annex III high-risk to 2 Dec 2027 but did not move the 2 December transparency date. The one genuinely new security event is CISA adding two exploited flaws to its KEV catalogue on 30 November — CVE‑2026‑125160 (TYPO3 CMS information disclosure) and CVE‑2026‑61500 (Rejetto HFS weak PRNG) — confirmed by reading the CISA alert page directly; TYPO3 is a plausible AG/opco web exposure and the Rejetto HFS flaw is the relay tied to the 'GT13' campaign. GeoServer's two exploited flaws passed their 30 Nov federal date and are now overdue, Drupal remains overdue from 27 Nov, and the MiCollab (+3d), vCenter (+8d) and Outlook / Chrome / BroadWorks (+7d) clusters run further past their dates. A fourth card promotes the DRAM / HBM memory shortage from carried Radar on a fresh 30 Nov datapoint — Micron and SK Hynix warning relief is not imminent (no earlier than 2028, possibly past 2030) — a planning-horizon change for AG's server-refresh and on-prem-AI TCO. The edition publishes 4 primary items (Regulation ×1, Security ×2, Data Centers ×1) plus 5 Radar signals and 3 open Act decisions; it is deliberately short because the window produced no further fresh card-level events for AG — the OpenShift cluster-admin escalation (CVE‑2026‑136125, 30 Nov) is demoted to Radar with no development, SAP's four unauthenticated CVSS‑10 flaws (10 Nov) remain a standing exposure in Radar, and AI operating models, sovereignty, networking and the Turkish sector sit in Radar or carried watchpoints. Fact / Inference are labelled on each item; CVE identifiers, KEV add-dates and the two 30 Nov additions were corroborated directly against the CISA alert page (whose automated retrieval is normally blocked), and remaining KEV detail from security press should be reconciled against the CISA catalogue.
+    </div>
+    <div class="colophon"><span class="mark">▰</span> Group · Technology Architecture · Daily Sector Intelligence Digest · Issue #110</div>
+  </footer>
+
+</div>
+
+<script>
+const DOMAINS = [
+  {id:"platform",  num:"1", title:"Platform & Cloud Economics",        label:"Platform"},
+  {id:"ai",        num:"2", title:"AI & Agentic Systems",              label:"AI & Agentic"},
+  {id:"sovereign", num:"3", title:"Data Sovereignty & Sovereign AI",   label:"Sovereignty"},
+  {id:"gov",       num:"4", title:"Regulation & Compliance",           label:"Regulation"},
+  {id:"sec",       num:"5", title:"Security & Operational Resilience",  label:"Security"},
+  {id:"dc",        num:"6", title:"Infrastructure & Data Centers",      label:"Data Centers"},
+  {id:"net",       num:"7", title:"Connectivity & Networking",         label:"Connectivity"},
+  {id:"tr",        num:"8", title:"Turkish IT Sector",                  label:"Turkish IT"},
+  {id:"tech",      num:"9", title:"Technology & Sector Shifts",         label:"Tech & Sector"},
+];
+const DOMMAP = Object.fromEntries(DOMAINS.map(d=>[d.id,d]));
+const STATUSLABEL = {act:"Act", prepare:"Prepare", monitor:"Monitor"};
+
+// Ranked by decision relevance & urgency
+const ITEMS = [
+  {dom:"gov",sev:"crit",status:"act",action:true,full:true,gov:true,
+   title:"EU AI Act Article 50(2) content marking goes live tomorrow, 2 December (now T‑1) — the one hard governance date, locked under the in-force Digital Omnibus (Regulation (EU) 2026/1744); the Art. 5 NCII/CSAM ban applies the same day",
+   src:"artificialintelligenceact.eu · EC transparency guidelines (20 Jul 2026)",
+   url:"https://artificialintelligenceact.eu/implementation-timeline/"},
+
+  {dom:"sec",sev:"crit",status:"act",action:true,
+   title:"The exploited-infrastructure backlog ages another day — GeoServer and Drupal are now past their federal dates, the MiCollab cluster is +3d, vCenter +8d and Outlook / Chrome / BroadWorks +7d",
+   src:"CISA KEV · The Hacker News (GeoServer)",
+   url:"https://thehackernews.com/2026/11/hackers-exploit-two-geoserver-flaws-as.html",
+   why:"<span class='tag-fact'>Fact</span> GeoServer <b>CVE‑2026‑120705</b> (unauthenticated arbitrary file read via a single WFS request, CVSS 8.6) and <b>CVE‑2026‑129243</b> (incorrect authorization on protected OWS operations, CVSS 8.8) passed their <b>30 November federal remediation date</b> and are now overdue, with in-the-wild exploitation ongoing since 25 Nov (watchTowr) and researcher chains to command execution (chain end CVE‑2026‑129245, CVSS 9.2); fixes 3.0.2 / 2.28.6 / 2.27.7. <b>Drupal core CVE‑2026‑132165</b> (unauthenticated installer takeover via <code>/core/install.php</code>; fixed 11.4.13 / 11.3.22 / 10.6.22) remains overdue from 27 Nov. The ~25–26 Nov cluster — Mitel MiCollab <b>CVE‑2026‑133323</b> (CVSS 10.0, unauthenticated command execution) +4 more, Vates Xen Orchestra <b>CVE‑2026‑133469</b> (admin auth bypass; 6.9.2 / 6.10.1), HPE Juniper Session Smart <b>CVE‑2026‑103406</b> (OS command injection), Danfoss AK‑SM 800A — is now ~3 days past its 28 Nov date (Danfoss CVE‑2025‑41450 + MiCollab CVE‑2026‑133311 still due 9 Dec); vCenter <b>CVE‑2026‑123890</b> is +8d and Outlook / Chrome / BroadWorks +7d, with IBM Aspera Faspex, Barracuda ESG and VMware ESX still open. <span class='tag-inf'>Inference</span> Against the agentic tempo Switzerland's NCSC confirmed, every overdue internet-facing exploited flaw — most on a management or edge plane — is standing exposure to an automated attacker. <b>Decision:</b> move any still-unpatched internet-facing instance to assume-compromise; evidence per-asset closure, remove management interfaces from untrusted networks, hunt pre-patch compromise on vCenter first. <span class='tag-inf'>Note</span> the CISA alert pages block automated retrieval; KEV detail is taken from security press and should be reconciled against the CISA catalogue.",
+   trig:"IoCs in Group telemetry, a weaponised public vCenter or MiCollab exploit, or any named internet-facing asset still unpatched → emergency."},
+
+  {dom:"sec",sev:"watch",status:"prepare",action:false,
+   title:"CISA adds two more exploited flaws to KEV (30 Nov) — a TYPO3 CMS information-disclosure flaw (CVE‑2026‑125160) and the Rejetto HFS weak-PRNG flaw (CVE‑2026‑61500) tied to the 'GT13' campaign",
+   src:"CISA KEV alert (30 Nov)",
+   url:"https://www.cisa.gov/news-events/alerts/2026/11/30/cisa-adds-two-known-exploited-vulnerabilities-catalog",
+   why:"<span class='tag-fact'>Fact</span> On 30 November CISA added two vulnerabilities to its KEV catalogue on evidence of active exploitation: <b>CVE‑2026‑125160</b> (TYPO3 CMS information-disclosure, in the Form component) and <b>CVE‑2026‑61500</b> (Rejetto HTTP File Server — use of a cryptographically weak pseudo-random number generator). Both are now governed by BOD 26‑04, CISA's risk-based remediation directive (the alert carries no fixed public due date). This reverses yesterday's position that no CVEs had been added to KEV on 28–30 Nov. <span class='tag-inf'>Inference</span> TYPO3 is a widely-used European enterprise and public-sector PHP CMS, so an exploited information-disclosure flaw is a plausible exposure on AG or opco web properties. Rejetto HFS is rarely a sanctioned enterprise service, but it is the relay GreyNoise tied to the AI-driven 'GT13' campaign against Check Point management servers — its KEV listing confirms that pivot is being actively used, so a stray HFS instance anywhere in the estate is now a live risk. <b>Decision:</b> inventory any TYPO3 instances across opco web estates and patch to a fixed release; sweep for unsanctioned Rejetto HFS deployments and remove or isolate them; fold both into the &lt;24h internet-facing patch SLA. Conditional on AG actually running the software → <b>Prepare</b>.",
+   trig:"Confirmation that an AG/opco property runs TYPO3 or exposes a Rejetto HFS instance, a public weaponised exploit, or a KEV due date attached → sec card / Act."},
+
+  {dom:"dc",sev:"watch",status:"monitor",action:false,
+   title:"Micron and SK Hynix extend the memory-shortage horizon — DRAM / HBM relief now seen no earlier than 2028, possibly past 2030 (30 Nov)",
+   src:"Windows Latest / TrendForce (30 Nov)",
+   url:"https://www.windowslatest.com/2026/11/30/ram-prices-could-be-cut-in-half-in-2028-and-even-hit-pre-ai-pricing-analysts-say-but-micron-and-sk-hynix-warn-the-shortage-isnt-ending/",
+   why:"<span class='tag-fact'>Fact</span> Coverage dated 30 November reports that while some analysts expect DRAM prices to roughly halve by 2028 (toward 'pre-AI' levels), Micron and SK Hynix have publicly warned the AI-driven memory shortage is <b>not ending soon</b>, with SK Hynix suggesting constraints could persist past 2030. This sits on top of the structural squeeze already tracked — TrendForce guiding conventional DRAM contract prices +10–15% QoQ in Q4 into 1Q27, enterprise SSD prices up sharply, and HBM consuming a rising share of DRAM wafers (toward ~30% by 2027). <span class='tag-inf'>Inference</span> For AG the signal is a planning-horizon change rather than a price event: the memory-cost relief an FY27/FY28 refresh plan might have assumed is pushed out, raising the TCO of both server refresh and on-prem / co-located AI capacity and strengthening the case for timing purchases, locking allocation early, and favouring capacity-efficient designs. <b>Decision:</b> re-check FY27 server-refresh and on-prem-AI TCO assumptions against a multi-year elevated-memory-price scenario; where refresh is unavoidable, lock allocation and pricing with suppliers early. Structural, not a 24–48h price action → <b>Monitor</b>.",
+   trig:"A contract-price move or allocation signal reaching AG's suppliers or cloud regions, or a confirmed multi-quarter price trajectory → platform / dc card."},
+];
+
+const RADAR = [
+  {dom:"sec", title:"OpenShift cluster-admin escalation (CVE‑2026‑136125) — demoted from a card, no development since disclosure",
+   body:"The Red Hat OpenShift cluster-ingress-operator flaw (CVSS 8.7) that escalates a high-privileged user to cluster-admin when the <code>GatewayAPIWithoutOLM</code> feature gate is enabled saw no new development in the window — non-default config, no in-the-wild exploitation, no fix-status change — so it drops from a card to a watch. AG: check whether any opco runs the feature gate; audit cluster-ingress-operator RBAC; restrict the prerequisite privileges; apply Red Hat's fix when shipped.",
+   trig:"Red Hat ships a fix or raises severity, a public PoC appears, or any Group OpenShift cluster is found with the gate enabled → sec card / Act."},
+  {dom:"sec", title:"Agentic attacks stay the backdrop — and newly-disclosed vulns are increasingly in AI-agent tooling itself",
+   body:"Last week's state-level confirmation (Switzerland NCSC: five AI-agent attacks, four successful, three on critical infrastructure) remains the planning assumption behind this edition's &lt;24h patch urgency. The recent disclosure stream adds a twist — several new CVEs are in self-hosted AI-agent frameworks (agent-zero auth bypass, OpenAgents code injection, a Telegram-controlled 'ComputerUseAgent') — so the agent tooling is itself becoming attack surface. AG: hold the &lt;24h internet-facing patch SLA, and inventory any self-hosted agent / LLM-orchestration tooling for auth and isolation before scaling.",
+   trig:"A confirmed agentic attack on an AG opco or sector peer, or an exploited agent-framework CVE → sec card / Act."},
+  {dom:"sec", title:"SAP's four unauthenticated CVSS 10.0 flaws remain a standing AG exposure (not a 24–48h event)",
+   body:"SAP's November Patch Day (10 Nov) fixed four unauthenticated CVSS 10.0 flaws — ICM2SHELL (CVE‑2026‑76964 ICM, CVE‑2026‑89126 Web Dispatcher), PROXYGATE (CVE‑2026‑89103 Gateway) and a SAML 2.0 logon-as-any-user flaw (CVE‑2026‑120017) — with working PoCs held by Onapsis and some affected kernels out of maintenance. Not in CISA KEV yet, so surfaced here (not carded) given AG's heavy SAP estate across opcos. AG: confirm these notes are applied group-wide and watch for a KEV addition.",
+   trig:"CISA KEV addition, public weaponised exploit, or any AG SAP instance found internet-facing and unpatched → sec card / Act."},
+  {dom:"ai", title:"Enterprise agentic-AI platform market consolidates; model-lab posture turns more cautious",
+   body:"In-window market commentary (1 Dec) frames 2026 as the enterprise agentic-AI inflection, with the major platform vendors (Microsoft, Google, AWS, Salesforce, ServiceNow) converging on agent platforms, while the frontier labs signal a more cautious posture on raw capability. No single development changes an AG architecture assumption, but the direction reinforces the need for a deliberate agentic reference architecture — agent identity, tool-access governance, isolation — before AG scales agentic workloads on any one vendor's platform.",
+   trig:"A concrete platform or pricing move by an AG strategic vendor, or an AG decision to standardise on an agent platform → ai card."},
+  {dom:"tr", title:"KVKK keeps shaping AI / employment data guidance; Turkish domestic-cloud momentum continues",
+   body:"The Board held an 'AI in employment & personal-data protection' symposium (30 Nov), a signal it is actively framing AI-in-HR and employment-data guidance relevant to AG's retail and workforce operations; generative-AI and agentic-AI ('Etken Yapay Zekâ') guidance continues, and domestic moves — KKB + Ubicloud sovereign-AI hosting, a national 1 GW data-centre target, Turkcell / Google Cloud data-centre build-out — keep localisation live for AG. None is a binding decision in the 24–48h window; the Türkiye sector is silent at card level today.",
+   trig:"A KVKK decision or binding guidance naming a Group opco/processor, or the loyalty-programme clock reaching an opco → tr card."},
+];
+
+const SEVLABEL = {crit:"Critical",watch:"Watch",fyi:"FYI"};
+
+function govWhy(){
+  return `<div class="why">
+    <span class="wl">Why it matters for Group</span>
+    <span class="tag-fact">Fact</span> The Art. 50(2) obligation to add machine-readable marking to the output of generative-AI systems placed on the market before 2 August 2026 falls due <b>2 December 2026 — tomorrow</b>. The Digital Omnibus on AI is in force as <b>Regulation (EU) 2026/1744</b> (Official Journal 24 July 2026; entry into force 27 July 2026), and while it deferred Annex III high-risk obligations to 2 Dec 2027 and Annex I to 2 Aug 2028, it did <b>not</b> move the 2 December transparency date. A new <b>Article 5 prohibition</b> on AI generating non-consensual intimate imagery or CSAM also applies from 2 Dec 2026. The Commission's <b>final transparency guidelines (20 July 2026)</b> and the Code of Practice on AI-generated content set the standard: at least <b>two machine-readable techniques</b> per output (e.g. signed, tamper-evident metadata plus imperceptible watermarking), a detection mechanism, three finalised EU labelling icons, with free-form text under ~200 tokens exempt from watermarking and content generated before 2 Aug 2026 not requiring retroactive labelling. <span class="tag-inf">Inference</span> November headlines describing a &ldquo;Council approval&rdquo; refer to the 29 June 2026 vote, not a new step — the marking obligation is locked and executable.
+    <table class="compliance">
+      <tr><th>Obligation</th><th>Date</th><th>Status for AG</th></tr>
+      <tr><td>Art. 50(2) marking — pre-existing generative AI</td><td>2 Dec 2026</td><td><span class="badge b-live">Live · T‑1 (tomorrow)</span></td></tr>
+      <tr><td>Art. 5 — non-consensual intimate imagery / CSAM ban</td><td>2 Dec 2026</td><td><span class="badge b-live">New · applies tomorrow</span></td></tr>
+      <tr><td>Art. 50 transparency — new generative-AI systems</td><td>2 Aug 2026</td><td><span class="badge b-live">In force</span></td></tr>
+      <tr><td>Watermark-detection interoperability</td><td>2 Feb 2027</td><td><span class="badge b-new">Upcoming</span></td></tr>
+      <tr><td>Annex III high-risk (recruitment, credit scoring, etc.)</td><td>2 Dec 2027</td><td><span class="badge b-new">Deferred (in force)</span></td></tr>
+      <tr><td>Annex I high-risk (product-embedded)</td><td>2 Aug 2028</td><td><span class="badge b-new">Deferred (in force)</span></td></tr>
+    </table>
+    <b>Decision:</b> inventory every place AG generates customer-facing AI content from pre-existing systems and make machine-readable marking live by 2 December using at least two techniques plus a detection path; plan the high-risk roadmap to the deferred 2027/2028 dates.
+    <div class="trig"><b>Next trigger ·</b> A first Art. 50 enforcement action, or further Commission guidance on acceptable machine-readable marking formats.</div>
+  </div>`;
+}
+
+function cardHTML(it){
+  const d = DOMMAP[it.dom] || {label:it.dom};
+  const why = it.gov ? govWhy() : `<div class="why"><span class="wl">Why it matters for Group</span>${it.why}${it.trig?`<div class="trig"><b>Next trigger ·</b> ${it.trig}</div>`:""}</div>`;
+  return `<div class="card ${it.sev} ${it.full?'full':''}" data-dom="${it.dom}" data-sev="${it.sev}" data-action="${it.action?1:0}">
+    <div class="toprow">
+      <span class="sevtag"><span class="pip"></span>${SEVLABEL[it.sev]}</span>
+      <span style="display:flex;gap:6px;align-items:center">
+        <span class="statustag ${it.status}">${STATUSLABEL[it.status]}</span>
+        <span class="domlabel">${d.label}</span>
+      </span>
+    </div>
+    <h3>${it.title}</h3>
+    <div class="src"><a href="${it.url}" target="_blank" rel="noopener">${it.src} ↗</a></div>
+    ${why}
+  </div>`;
+}
+
+function render(){
+  document.getElementById('grid').innerHTML = ITEMS.map(cardHTML).join('');
+  document.getElementById('radar').innerHTML = RADAR.map(r=>{
+    const d = DOMMAP[r.dom] || {label:r.dom};
+    return `<div class="radar-item">
+      <div class="rtop"><span class="rdom">${d.label}</span></div>
+      <h4>${r.title}</h4>
+      <p>${r.body}</p>
+      <div class="trig"><b>Next trigger ·</b> ${r.trig}</div>
+    </div>`;
+  }).join('');
+  buildDomChips();
+  applyFilters();
+}
+
+// build domain filter chips only for domains present in ITEMS (hide zero-item filters)
+function buildDomChips(){
+  const present = [...new Set(ITEMS.map(i=>i.dom))];
+  const ordered = DOMAINS.filter(d=>present.includes(d.id));
+  const host = document.getElementById('domchips');
+  ordered.forEach(d=>{
+    const n = ITEMS.filter(i=>i.dom===d.id).length;
+    const c = document.createElement('span');
+    c.className = 'chip dom'; c.dataset.dom = d.id;
+    c.innerHTML = `${d.label} <span style="opacity:.6">${n}</span>`;
+    host.appendChild(c);
+  });
+  host.querySelectorAll('.chip.dom').forEach(ch=>{
+    ch.addEventListener('click',()=>{
+      host.querySelectorAll('.chip.dom').forEach(x=>x.classList.remove('on'));
+      ch.classList.add('on'); state.dom = ch.dataset.dom; applyFilters();
+    });
+  });
+}
+
+const state = {dom:"all", sev:new Set(["crit","watch","fyi"]), actionOnly:false};
+
+function applyFilters(){
+  let shown=0;
+  document.querySelectorAll('#grid .card').forEach(c=>{
+    const okDom = state.dom==="all" || c.dataset.dom===state.dom;
+    const okSev = state.sev.has(c.dataset.sev);
+    const okAct = !state.actionOnly || c.dataset.action==="1";
+    const vis = okDom && okSev && okAct;
+    c.style.display = vis?'':'none';
+    if(vis) shown++;
+  });
+  const v = document.querySelector('.visc'); if(v) v.textContent = shown;
+  document.getElementById('empty').style.display = shown?'none':'block';
+}
+
+document.querySelectorAll('.chip.sev').forEach(ch=>{
+  ch.addEventListener('click',()=>{
+    const s = ch.dataset.sev;
+    if(state.sev.has(s)){state.sev.delete(s);ch.classList.remove('on');}
+    else{state.sev.add(s);ch.classList.add('on');}
+    applyFilters();
+  });
+});
+document.getElementById('actionOnly').addEventListener('change',e=>{
+  state.actionOnly = e.target.checked; applyFilters();
+});
+
+render();
+
+window.addEventListener('load',()=>{
+  document.querySelectorAll('.card').forEach((c,i)=>{
+    c.style.animation='rise .5s cubic-bezier(.2,.7,.2,1) forwards';
+    c.style.animationDelay=(Math.min(i,12)*0.045)+'s';
+    c.style.opacity=0;
+  });
+});
+</script>
+</body>
+</html>
