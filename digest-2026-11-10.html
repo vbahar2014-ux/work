@@ -255,10 +255,6 @@
 
 <div class="wrap">
 
-  <div class="pub-alert" style="margin-top:26px">
-    <b>&#9888; Live site not updated this run</b>
-    Web publishing could not complete again this session, so <a href="https://digest.blackbox.icu/">https://digest.blackbox.icu/</a> was not refreshed &mdash; it still shows <b>Issue #82 (3 October)</b>, now <b>nineteen editions behind</b> (#83&ndash;#101). The blocker is credentials, not reachability: from the scheduled cloud run <span style="font-family:var(--mono)">api.github.com</span> is reachable (HTTP 200) and <span style="font-family:var(--mono)">gh</span>/<span style="font-family:var(--mono)">git</span> are installed, but <span style="font-family:var(--mono)">gh_token.txt</span> is still empty (0 bytes) and the environment <span style="font-family:var(--mono)">GITHUB_TOKEN</span> is invalid, so there is no credential to push with; from the device VM both local n8n (<span style="font-family:var(--mono)">localhost:5678</span>) and <span style="font-family:var(--mono)">api.github.com</span> return no response, and no n8n MCP server is registered in the session. This Issue #101, its HTML / Markdown editions and the updated archive are saved to the project folder and delivered by e-mail and Slack. <b>To restore the live site (one-time):</b> paste a fine-grained GitHub token (repo <span style="font-family:var(--mono)">vbahar2014-ux/work</span> only, Contents = Read&nbsp;+&nbsp;Write) into <span style="font-family:var(--mono)">gh_token.txt</span> in the project folder so the cloud run&rsquo;s <span style="font-family:var(--mono)">cloud-publish.sh</span> can push <span style="font-family:var(--mono)">index.html</span> + <span style="font-family:var(--mono)">archive.html</span> + the dated editions and clear the #83&ndash;#101 backlog; or, with the computer and n8n online, run the n8n &ldquo;GitHub Push&rdquo; workflow (<span style="font-family:var(--mono)">BAZBpmqMpMjMbnIM</span>) once so Cloudflare Pages redeploys.
-  </div>
 
     <!-- HERO: EXECUTIVE BRIEF + PATTERN + DIFF -->
   <section class="hero reveal" style="border-bottom:1px solid var(--line)">

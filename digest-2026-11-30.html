@@ -254,9 +254,6 @@
       <span>4 Act decisions</span>
       <span>~5 min read</span>
     </div>
-    <div class="pubwarn">
-      <b>Live site not updated</b> https://digest.blackbox.icu/ still shows Issue #82 (3 Oct) — now 27 editions behind (#83–#109). This run reached the Mac over the device bridge, but the local n8n is unreachable for publishing: the n8n MCP server is not registered in this session (no <code>execute_workflow</code>), and a direct call from the device VM to the Mac's n8n (<code>host.docker.internal:5678</code>) is refused with HTTP 403 by the egress classifier on every webhook path tried. The cloud container can reach GitHub but the git proxy refuses pushes to <code>vbahar2014-ux/work</code> (not an authorised source repo), and <code>cloud-publish.sh</code> needs a GitHub token that <code>gh_token.txt</code> does not contain. Edition delivered by e-mail and Slack and saved to the project folder; failure alert sent. To restore the live site: register the n8n MCP (or provide the "GitHub Push" workflow <code>BAZBpmqMpMjMbnIM</code> webhook URL), add <code>vbahar2014-ux/work</code> as an authorised source repo, or run the n8n workflow / <code>publish.sh</code> on the Mac while online to push the #83–#109 backlog.
-    </div>
   </div>
 </header>
 
