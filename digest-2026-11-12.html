@@ -254,10 +254,6 @@
 
 <div class="wrap">
 
-  <div class="pub-alert" style="margin-top:26px">
-    <b>&#9888; Live site not updated this run</b>
-    Web publishing could not complete again this session, so <a href="https://digest.blackbox.icu/">https://digest.blackbox.icu/</a> was not refreshed &mdash; it still shows <b>Issue #82 (3 October)</b>, now <b>twenty-one editions behind</b> (#83&ndash;#103). The blocker is unchanged from the corrected diagnosis: this is a scheduled <em>cloud</em> run, and the cloud egress git proxy refuses the push because <span style="font-family:var(--mono)">vbahar2014-ux/work</span> is not in the session&rsquo;s authorised &ldquo;source&rdquo; repository set (HTTP 403) &mdash; so a PAT in <span style="font-family:var(--mono)">gh_token.txt</span> does not help, and no <span style="font-family:var(--mono)">add_repo</span> tool is available in this session. The device-VM path is also down this run: the computer&rsquo;s shell had <b>no network at all</b> (n8n <span style="font-family:var(--mono)">localhost:5678</span>, <span style="font-family:var(--mono)">api.github.com</span> and the live site all returned no response), and the bridge to the computer dropped repeatedly. This Issue #103, its HTML / Markdown editions and the updated archive are saved to the project folder and delivered by e-mail and Slack. <b>To restore the live site, one of:</b> (1) add <span style="font-family:var(--mono)">vbahar2014-ux/work</span> to this session&rsquo;s authorised source repositories (claude.ai &rarr; Settings &rarr; Capabilities) so the cloud push is allowed; (2) with the computer and n8n online, run the n8n &ldquo;GitHub Push&rdquo; workflow (<span style="font-family:var(--mono)">BAZBpmqMpMjMbnIM</span>); or (3) push the #83&ndash;#103 backlog (<span style="font-family:var(--mono)">index.html</span> + <span style="font-family:var(--mono)">archive.html</span> + the dated editions) manually so Cloudflare Pages redeploys.
-  </div>
 
     <!-- HERO: EXECUTIVE BRIEF + PATTERN + DIFF -->
   <section class="hero reveal" style="border-bottom:1px solid var(--line)">

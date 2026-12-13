@@ -254,9 +254,6 @@
       <span>3 Act decisions</span>
       <span>~5 min read</span>
     </div>
-    <div class="pubwarn">
-      <b>Live site not updated</b> https://digest.blackbox.icu/ still shows Issue #82 (3 Oct) — now 28 editions behind (#83–#110). This run reached the Mac over the device bridge, but there is still no publishing path from the session: the n8n MCP server is not registered (no <code>execute_workflow</code> / <code>get_workflow_execution</code>; <code>RefreshMcpTools</code> lists no n8n server), so the "GitHub Push" workflow <code>BAZBpmqMpMjMbnIM</code> cannot be triggered the intended way, and the cloud container cannot push to <code>vbahar2014-ux/work</code> (not an authorised source repo for the git proxy; <code>gh_token.txt</code> empty). Edition delivered by e-mail and Slack and saved to the project folder; failure alert sent. To restore the live site: register the n8n MCP in the session (or supply the workflow's webhook URL with an egress allowance), add <code>vbahar2014-ux/work</code> as an authorised source repo, put a GitHub PAT into <code>gh_token.txt</code> for <code>cloud-publish.sh</code>, or run the n8n workflow / <code>publish.sh</code> on the Mac while online to push the #83–#110 backlog.
-    </div>
   </div>
 </header>
 
