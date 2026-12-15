@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Daily Sector Intelligence Digest — Monday, 14 December 2026 · Issue #118</title>
+<title>Daily Sector Intelligence Digest — Tuesday, 15 December 2026 · Issue #119</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Hanken+Grotesk:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -245,13 +245,13 @@
   <div class="wrap">
     <div class="brandline">
       <div class="brand"><span class="mark">&#9648;</span> <span class="co">Group</span> &middot; Technology Architecture</div>
-      <div class="issue">ISSUE #118 &middot; 3 DOMAINS &middot; 6 ITEMS</div>
+      <div class="issue">ISSUE #119 &middot; 3 DOMAINS &middot; 6 ITEMS</div>
     </div>
     <h1 class="title">Daily Sector <span class="em">Intelligence</span> Digest</h1>
     <div class="dateline">
-      <span><b>Monday, 14 December 2026</b></span>
-      <span>4 critical &middot; 2 watch &middot; 0 fyi</span>
-      <span>5 Act &middot; 1 Prepare &middot; 0 Monitor</span>
+      <span><b>Tuesday, 15 December 2026</b></span>
+      <span>5 critical &middot; 1 watch &middot; 0 fyi</span>
+      <span>5 Act &middot; 0 Prepare &middot; 1 Monitor</span>
       <span>~5 min read</span>
     </div>
   </div>
@@ -260,14 +260,14 @@
 <!-- STICKY NAV -->
 <nav class="nav">
   <div class="nav-inner" id="navinner">
-    <a href="#grid">Security <span class="ct">3</span></a>
     <a href="#grid">Platform <span class="ct">2</span></a>
+    <a href="#grid">Security <span class="ct">3</span></a>
     <a href="#grid">AI & Agentic <span class="ct">1</span></a>
     <span class="nav-sep"></span>
     <a href="archive.html">Past editions &#8599;</a>
     <a href="#action" class="reds"><span class="dot"></span> 5 need action</a>
   </div>
-  <!-- issue #118 &middot; Monday, 14 December 2026 -->
+  <!-- issue #119 &middot; Tuesday, 15 December 2026 -->
 </nav>
 
 <div class="wrap">
@@ -276,7 +276,7 @@
   <section class="reveal" style="border-bottom:1px solid var(--line)">
     <div class="kicker">&#9889; Executive Brief</div>
     <div class="brief">
-      <p><strong>Two control planes that hold the keys to everything else were hit at once: HashiCorp confirmed that the HCP Terraform breach reached customers and the service has been offline since 9 December with no restoration date, while Microsoft showed NemesIIS attackers using an agentic framework (ARTEX) to hunt ASP.NET machine keys, database credentials and Vault references seconds after compromise — and the HTTP.sys 'IIS2Bleed' flaw that can leak the same keys is now being probed.</strong> AG exposure sits in the cloud-credential and infrastructure-as-code layer (any opco using HCP Terraform), the Windows / IIS / .NET web tier (including Windows Server 2012 / 2012 R2 hosts with no NemesIIS update), and the NetScaler remote-access edge, where Google / Mandiant document a China-nexus SharePoint zero-day campaign with a bootkit that survives firmware upgrades. Act today: confirm HCP Terraform use and rotate the credentials it held, finish NemesIIS key and secret rotation and retire unpatchable 2012-era hosts, run Citrix's updated IoC scanner before upgrading NetScaler to the six-flaw fix, close the Vite KEV deadline that falls today, and decide the Office Online Server exit (17 days left). This is a short Monday edition: nothing in sovereignty, regulation, data centres, networking or the Turkish IT sector cleared the 24–48h bar.</p>
+      <p><strong>Microsoft Azure had two separate failures in 24 hours — a global Storage outage (13–14 Dec, about 11 hours, 58 of 64 public regions, Host Agent memory corruption) and a West Europe Azure DNS fault (14 Dec) that disrupted Entra ID, Graph, managed identities, Teams, SharePoint and OneDrive — while Etherscan confirmed it was breached through NemesIIS and IIS2Bleed, the first public confirmation that IIS2Bleed is exploited in the wild.</strong> AG's exposure is concentrated in its Microsoft cloud and identity dependency (with West Europe the likely home region for many tenants), its IIS / .NET web tier, and developer workstations, where a Vite implant now steals Claude Code, Codex and Gemini CLI credentials and a hijacked MCP server shipped malware. Act this week: run an AG impact and failover review against Microsoft's preliminary post-incident review due 17 Dec, treat IIS2Bleed as exploited (patch or disable HTTP/2 and HTTP/3, rotate keys), finish Terraform credential rotation before re-enabling HCP Terraform, and revoke and rotate AI-tool credentials on any exposed dev host.</p>
     </div>
   </section>
 
@@ -284,47 +284,52 @@
   <section class="hero reveal" style="border-bottom:1px solid var(--line)">
     <div class="pattern">
       <div class="kicker">&#9889; Pattern of the Day</div>
-      <div class="ph">The <span class="teeth">control plane</span> is the target.</div>
-      <p>This cycle's incidents share one shape: attackers are going after the systems that hold credentials for everything else. HCP Terraform stores state files, workspace variables and provider credentials for whole cloud estates; ASP.NET machine keys sign every session on a web farm; a NetScaler gateway fronts every remote user; and AI coding-agent folders now hold tokens and instructions that malware is built to steal.</p>
-      <p>Two things make it worse. Persistence outlives the fix — stolen keys survive the NemesIIS patch and the FLASHHILL bootkit survives a NetScaler firmware upgrade — and the attacker side is now agentic, with Microsoft seeing ARTEX start hunting secrets within about a second of code execution. Remediation has to move at the same speed: inventory what each control plane held, rotate it at the source, and verify integrity rather than assume a patch or upgrade cleaned the box.</p>
+      <div class="ph">Concentration is <span class="teeth">the risk you already accepted</span>.</div>
+      <p>This cycle's events share one lesson: the biggest exposures sit in shared layers that AG does not run but depends on completely. One Azure host-agent fault took storage and VMs down in 58 regions at once; a day later one region's DNS resolvers took identity and Microsoft 365 with them; HCP Terraform has been dark for six days and can only return when each customer re-enables its own tenant.</p>
+      <p>The same concentration shows up on the attacker side: a single IIS / ASP.NET flaw pair is now confirmed against a named company, and a single dev-server bug is being used to harvest the credentials of every AI coding tool on the box. Region pairs, async replication and 'the vendor will fix it' are assumptions, not controls — they need testing against what actually broke this week.</p>
       <div class="ag-take">
         <b>For Group</b>
-        Treat every credential-bearing control plane as a blast-radius question, not a patch ticket: confirm whether any opco runs HCP Terraform and rotate what it held, finish NemesIIS machine-key and secret rotation across IIS farms (and isolate 2012 / 2012 R2 hosts that cannot be patched), run Citrix's IoC scanner on every NetScaler before and after the upgrade, and put developer AI-agent folders and skills under the same secrets discipline.
+        Turn this week's outages into evidence, not anecdotes: record what failed for AG during the Azure Storage and West Europe DNS windows, check whether failover would have helped given asynchronous replication, and decide where identity and DNS need a second path. In parallel, close IIS2Bleed as an exploited flaw, gate the HCP Terraform re-enable on completed rotation, and treat AI coding-tool credentials as production secrets.
       </div>
     </div>
 
     <div class="diff">
-      <h3>&#128260; What&rsquo;s changed since Issue #117</h3>
+      <h3>&#128260; What&rsquo;s changed since Issue #118</h3>
       <div class="diff-list">
         <div class="diff-item">
           <div class="diff-states"><span class="st old">not carded</span><span class="arrow">&rarr;</span><span class="st new">NEW · crit Act</span></div>
-          <div class="diff-topic">NEW Act — HCP Terraform breach reached customers; service offline</div>
-          <div class="diff-detail">HashiCorp confirmed on 11 Dec that a <b>small subset of customers</b> was impacted; HCP Terraform has been <b>offline since 9 Dec</b> with no restoration date as of 12 Dec. Not covered in earlier editions.</div>
+          <div class="diff-topic">NEW Act — Azure global Storage outage and West Europe DNS / identity fault</div>
+          <div class="diff-detail">Two separate incidents in 24 hours: <b>58 of 64 regions</b> for ~11 hours (13–14 Dec), then West Europe DNS taking down <b>Entra ID, Graph and M365</b> (14 Dec). Preliminary PIR due ~17 Dec.</div>
         </div>
         <div class="diff-item">
-          <div class="diff-states"><span class="st old">not carded</span><span class="arrow">&rarr;</span><span class="st new">NEW · crit Act</span></div>
-          <div class="diff-topic">NEW Act — SharePoint zero-day campaign + NetScaler firmware-surviving bootkit + six critical NetScaler flaws</div>
-          <div class="diff-detail">GTIG / Mandiant (11 Dec) tie <b>SharePoint CVE-2026-56164</b> pre-patch exploitation to Plume Castle and a <b>FLASHHILL</b> NetScaler bootkit; Citrix fixed <b>six critical CVEs</b> the same day.</div>
+          <div class="diff-states"><span class="st old">Probing only</span><span class="arrow">&rarr;</span><span class="st new">Exploited (Fact)</span></div>
+          <div class="diff-topic">IIS2Bleed CVE-2026-145705 — confirmed exploited; chains to unauthenticated RCE</div>
+          <div class="diff-detail">Etherscan confirms breach via <b>NemesIIS + IIS2Bleed</b> (14 Dec). If unpatched, disable HTTP/2 and HTTP/3 in HTTP.sys.</div>
         </div>
         <div class="diff-item">
-          <div class="diff-states"><span class="st old">Inference</span><span class="arrow">&rarr;</span><span class="st new">Fact</span></div>
-          <div class="diff-topic">NemesIIS — agentic secret-hunting confirmed; 2012 / 2012 R2 have no update</div>
-          <div class="diff-detail">Microsoft (12 Dec) confirms <b>ARTEX</b> hunting machine keys, DB credentials and Vault references; Huntress count rises to <b>3,374 servers / ~3,051 orgs</b>. Rotation scope widens from machine keys to all secrets in IIS / deployment configs.</div>
+          <div class="diff-states"><span class="st old">Offline, no date</span><span class="arrow">&rarr;</span><span class="st new">Restoration targeted; customer re-enable</span></div>
+          <div class="diff-topic">HCP Terraform — restoration targeted 01:00 UTC 15 Dec, IOCs published</div>
+          <div class="diff-detail">Each customer must <b>re-enable its tenant</b>; restoration not yet confirmed at last check; data accessed still undisclosed.</div>
         </div>
         <div class="diff-item">
-          <div class="diff-states"><span class="st old">Monitor (state)</span><span class="arrow">&rarr;</span><span class="st new">Act (folded into card 1)</span></div>
-          <div class="diff-topic">IIS2Bleed CVE-2026-145705 — first probing observed</div>
-          <div class="diff-detail">Previdian sees <b>61 probing attempts from 7 IPs</b> against the HTTP.sys flaw that can leak <code>web.config</code> including the machineKey. Not yet exploited or in KEV.</div>
+          <div class="diff-states"><span class="st old">Prepare</span><span class="arrow">&rarr;</span><span class="st new">Act</span></div>
+          <div class="diff-topic">AI coding-agent supply chain — now active credential theft</div>
+          <div class="diff-detail">Vite <code>/_sw_rpc</code> implant steals <b>Claude Code, Codex, Gemini CLI</b> credentials; hijacked <b>zotero-mcp-server 0.18.1</b>.</div>
         </div>
         <div class="diff-item">
-          <div class="diff-states"><span class="st old">Radar</span><span class="arrow">&rarr;</span><span class="st new">Act · deadline today</span></div>
-          <div class="diff-topic">Vite CVE-2026-140097 KEV deadline today; IIS / Linux deadline now past</div>
-          <div class="diff-detail">Vite's federal deadline is <b>14 Dec</b>; IIS CVE-2026-105519 and Linux CVE-2026-52910 passed on <b>13 Dec</b>. TeamViewer CVSS 10 client fix (15.84.7) added to the clock set.</div>
+          <div class="diff-states"><span class="st old">Overdue, hardening</span><span class="arrow">&rarr;</span><span class="st new">Still no patch; revised script</span></div>
+          <div class="diff-topic">Mitel MiCollab / MiVoice BVI — continued exploitation, revised hardening</div>
+          <div class="diff-detail">Mitel MISA-2026-0015 (14 Dec): updates still in development; apply revised hardening script.</div>
         </div>
         <div class="diff-item">
-          <div class="diff-states"><span class="st old">not carded</span><span class="arrow">&rarr;</span><span class="st new">NEW · Prepare</span></div>
-          <div class="diff-topic">NEW Prepare — AI coding-agent supply chain</div>
-          <div class="diff-detail">Mops Stealer, TrojanPony agent skills and GitLab's hidden agent instructions make developer AI-agent folders and inputs an attack surface.</div>
+          <div class="diff-states"><span class="st old">Due 14 Dec</span><span class="arrow">&rarr;</span><span class="st new">Deadline passed</span></div>
+          <div class="diff-topic">Vite CVE-2026-140097 KEV deadline passed</div>
+          <div class="diff-detail">Now folded into the AI-tool credential-theft Act item.</div>
+        </div>
+        <div class="diff-item">
+          <div class="diff-states"><span class="st old">Carried</span><span class="arrow">&rarr;</span><span class="st new">Held in state (no change)</span></div>
+          <div class="diff-topic">NetScaler / SharePoint scan (due 16 Dec) and Office Online Server EOL (31 Dec)</div>
+          <div class="diff-detail">No new development, so not re-carded; deadlines unchanged.</div>
         </div>
       </div>
     </div>
@@ -335,63 +340,63 @@
     <div class="action-band reveal">
       <div class="kicker">Decisions &amp; Actions</div>
       <div class="action-head">
-        <h2>Five Act items &mdash; NemesIIS secret rotation, the HCP Terraform credential question, the NetScaler bootkit scan, today&rsquo;s patch clocks and the Office Online Server exit</h2>
+        <h2>Five Act items &mdash; Azure resilience review, confirmed IIS2Bleed exploitation, the HCP Terraform re-enable gate, AI-tool credential theft and the unpatched Mitel / Exchange estate</h2>
         <span class="action-sub">Act items &mdash; assign owner &amp; date</span>
       </div>
       <div class="actions">
         <div class="act">
           <div class="num">01</div>
           <div>
-            <span class="domain-tag">Security &amp; Operational Resilience</span>
-            <h4>NemesIIS attackers now use an agentic framework to hunt machine keys and credentials seconds after compromise — and the HTTP.sys 'IIS2Bleed' flaw that can leak the same keys is being probed</h4>
-            <div class="sug"><b>Action &middot; </b> Apply the 8 Dec .NET Framework and 10 Dec IIS updates and reboot; replace ASP.NET machine keys on every farm (same new pair on all nodes); rotate database credentials, Vault tokens and other secrets held in IIS / deployment configs; apply the December cumulative update on internet-facing HTTP.sys listeners (IIS2Bleed); isolate or retire Windows Server 2012 / 2012 R2 hosts running classic ASP.NET.</div>
-            <div class="meta-row"><span>Owner: <b>Windows Server + Application Platform / .NET + IAM / Secrets + SecOps</b></span><span>By when: <b>Immediate; 2012 / 2012 R2 exception decision by 18 Dec</b></span></div>
-            <div class="meta-row" style="margin-top:7px"><span>Trigger: <b>Microsoft confirms agentic secret-hunting in NemesIIS intrusions (12 Dec); IIS2Bleed probing observed; no update exists for Windows Server 2012 / 2012 R2.</b></span></div>
-            <div class="meta-row" style="margin-top:4px"><span>If ignored: <b>Attackers keep forging sessions and reusing harvested database / Vault credentials after the patch; unpatchable hosts stay an open door into the web tier.</b></span></div>
+            <span class="domain-tag">Platform &amp; Cloud Economics</span>
+            <h4>Two Azure failures in 24 hours: a global Storage outage across 58 of 64 regions, then a West Europe DNS fault that took down Entra ID, Graph and Microsoft 365 workloads</h4>
+            <div class="sug"><b>Action &middot; </b> Collect AG impact for both windows (Storage 13–14 Dec, West Europe DNS 14 Dec) from Azure Service Health and M365 admin; review the preliminary PIR when published; confirm which workloads would have survived via paired-region failover given asynchronous replication; assess a secondary DNS / identity path for critical apps.</div>
+            <div class="meta-row"><span>Owner: <b>Cloud Platform (Azure) + M365 / Identity + BCM / Resilience</b></span><span>By when: <b>Impact log by 16 Dec; review with PIR by 18 Dec</b></span></div>
+            <div class="meta-row" style="margin-top:7px"><span>Trigger: <b>Global Azure Storage outage (58/64 regions, ~11h) and West Europe DNS fault hitting Entra ID and M365 within 24 hours.</b></span></div>
+            <div class="meta-row" style="margin-top:4px"><span>If ignored: <b>AG keeps resilience plans that assume regional failover and always-on identity, both of which failed this week, with no evidence of real impact.</b></span></div>
           </div>
         </div>
         <div class="act">
           <div class="num">02</div>
           <div>
-            <span class="domain-tag">Platform &amp; Cloud Economics</span>
-            <h4>HCP Terraform breached and offline since 9 December — HashiCorp confirms customer impact and gives no restoration date; the IaC control plane holds cloud credentials</h4>
-            <div class="sug"><b>Action &middot; </b> Confirm whether any opco uses HCP Terraform (Terraform Cloud) or HCP Waypoint; where used, rotate the cloud and provider credentials held in workspaces and variable sets (highest privilege first), review OIDC trust policies and cloud audit logs, export state off-platform, pin provider lock files and pause automated Terraform / provider / HashiCorp upgrades until HashiCorp closes the incident.</div>
-            <div class="meta-row"><span>Owner: <b>Cloud Platform / DevOps + IAM + SecOps + Vendor Risk</b></span><span>By when: <b>Inventory today (14 Dec); rotation within 48 hours of confirming use</b></span></div>
-            <div class="meta-row" style="margin-top:7px"><span>Trigger: <b>HashiCorp confirmed customer impact (11 Dec); service still offline with no restoration date (12 Dec).</b></span></div>
-            <div class="meta-row" style="margin-top:4px"><span>If ignored: <b>Cloud credentials stolen from state or variable sets stay valid, giving an attacker direct access to AG cloud estates; IaC change and recovery capability stays down with no fallback.</b></span></div>
+            <span class="domain-tag">Security &amp; Operational Resilience</span>
+            <h4>IIS2Bleed is now exploited in the wild — Etherscan confirms servers breached via NemesIIS and IIS2Bleed; researchers show the 'information leak' chains to unauthenticated RCE</h4>
+            <div class="sug"><b>Action &middot; </b> Confirm the December 2026 cumulative update on every internet-facing IIS / HTTP.sys host; where it is missing, disable HTTP/2 and HTTP/3 in HTTP.sys and reboot; on any host exposed before patching, rotate the machineKey and stored passwords and treat it as compromised; keep the NemesIIS .NET update, key and secret rotation, and 2012 / 2012 R2 isolation on track.</div>
+            <div class="meta-row"><span>Owner: <b>Windows Server + Application Platform / .NET + SecOps / Threat Hunt</b></span><span>By when: <b>Immediate; 2012 / 2012 R2 exception decision by 18 Dec (carried)</b></span></div>
+            <div class="meta-row" style="margin-top:7px"><span>Trigger: <b>Etherscan confirms breach via NemesIIS + IIS2Bleed (14 Dec); researchers demonstrate unauthenticated RCE chain.</b></span></div>
+            <div class="meta-row" style="margin-top:4px"><span>If ignored: <b>Unauthenticated remote code execution and key theft on AG's IIS web tier through a flaw that was being handled as a routine information leak.</b></span></div>
           </div>
         </div>
         <div class="act">
           <div class="num">03</div>
           <div>
-            <span class="domain-tag">Security &amp; Operational Resilience</span>
-            <h4>China-nexus 'Plume Castle' exploited a SharePoint Server zero-day two months before its patch and planted a NetScaler bootkit that survives firmware upgrades — while Citrix fixes six new critical NetScaler flaws</h4>
-            <div class="sug"><b>Action &middot; </b> Run Citrix's updated IoC scanner on every NetScaler ADC / Gateway before and after upgrading to the fixed builds (14.1-73.64 / 13.1-64.43 / FIPS 13.1-37.296; Console 14.1-74.36); audit for unauthorized header-based policies; on SharePoint Server, confirm the July 2026 fix, disable anonymous access on external sites, enable IIS enhanced logging and review IIS / SharePoint directories for implants.</div>
-            <div class="meta-row"><span>Owner: <b>Network Security / Remote Access + SharePoint / Collaboration + SecOps / Threat Hunt</b></span><span>By when: <b>IoC scan by 16 Dec; upgrades by 18 Dec</b></span></div>
-            <div class="meta-row" style="margin-top:7px"><span>Trigger: <b>GTIG / Mandiant campaign disclosure and Citrix advisories CTX697390 / CTX697402 (11 Dec).</b></span></div>
-            <div class="meta-row" style="margin-top:4px"><span>If ignored: <b>A firmware-persistent foothold on the remote-access edge survives routine upgrades, and six critical flaws remain open on the same appliances.</b></span></div>
+            <span class="domain-tag">Platform &amp; Cloud Economics</span>
+            <h4>HCP Terraform restoration targeted for 15 December — but each customer must re-enable its own tenant, and HashiCorp still has not said what the intruder accessed</h4>
+            <div class="sug"><b>Action &middot; </b> For any opco on HCP Terraform: search cloud and SSO logs for the published IOCs; complete rotation of workspace and variable-set credentials; only then re-enable the tenant and resume runs; keep provider lock files pinned and automated HashiCorp upgrades paused.</div>
+            <div class="meta-row"><span>Owner: <b>Cloud Platform / DevOps + IAM + SecOps</b></span><span>By when: <b>Before re-enabling the tenant; IOC check by 16 Dec</b></span></div>
+            <div class="meta-row" style="margin-top:7px"><span>Trigger: <b>HashiCorp restoration target 01:00 UTC 15 Dec with customer-controlled re-enable; IOCs published 14 Dec.</b></span></div>
+            <div class="meta-row" style="margin-top:4px"><span>If ignored: <b>Pipelines resume with credentials an attacker may hold, re-opening access to AG cloud estates.</b></span></div>
           </div>
         </div>
         <div class="act">
           <div class="num">04</div>
           <div>
-            <span class="domain-tag">Security &amp; Operational Resilience</span>
-            <h4>Patch clocks: the Vite dev-server KEV deadline falls today, TeamViewer's CVSS 10 client fix now blocks unpatched clients, the IIS / Linux-kernel deadline has passed, and Exchange OWA is still unpatched</h4>
-            <div class="sug"><b>Action &middot; </b> Push TeamViewer 15.84.7 to all managed clients; confirm no network-reachable Vite dev servers on affected versions; evidence closure of IIS CVE-2026-105519 and Linux CVE-2026-52910; keep Exchange M2 verified (Get-ExchangeServer | fl Name,MitigationsApplied,MitigationsBlocked); schedule Acronis (17 Dec), F5 AI Guardrails (23 Dec) and PAN-OS (24 Dec).</div>
-            <div class="meta-row"><span>Owner: <b>End-User Computing / IT Support + Digital Engineering + Windows / Linux Platform + Messaging + SecOps</b></span><span>By when: <b>Vite and TeamViewer today (14 Dec); Acronis 17 Dec; F5 23 Dec; PAN-OS 24 Dec; Exchange overdue</b></span></div>
-            <div class="meta-row" style="margin-top:7px"><span>Trigger: <b>Vite KEV deadline today; TeamViewer CVSS 10 bulletin; IIS / Linux KEV deadline passed 13 Dec.</b></span></div>
-            <div class="meta-row" style="margin-top:4px"><span>If ignored: <b>Remote code execution on support endpoints and developer hosts, broken remote support when unpatched TeamViewer clients are blocked, and continued exposure on overdue exploited assets.</b></span></div>
+            <span class="domain-tag">AI &amp; Agentic Systems</span>
+            <h4>Attackers now harvest AI coding-tool credentials at scale — a Vite implant steals Claude Code, Codex and Gemini CLI tokens and cloud secrets, and a hijacked MCP server release shipped malware</h4>
+            <div class="sug"><b>Action &middot; </b> Hunt developer hosts and shared dev VMs for network-reachable Vite dev servers and the /_sw_rpc implant; on any hit, terminate the server, remove unknown authorized_keys, revoke AI coding-tool sessions and rotate every secret reachable from env vars or config; inventory MCP servers in use, pin versions, and block zotero-mcp-server 0.18.1 and the tainted GHCR tags.</div>
+            <div class="meta-row"><span>Owner: <b>Digital Engineering / Developer Platform + SecOps + IAM</b></span><span>By when: <b>Hunt and revoke by 16 Dec; MCP inventory and allowlist by 22 Dec</b></span></div>
+            <div class="meta-row" style="margin-top:7px"><span>Trigger: <b>Vite implant targeting AI coding-tool credentials (Lupovis, 12 Dec); hijacked zotero-mcp-server 0.18.1 (10 Dec, disclosed 14 Dec).</b></span></div>
+            <div class="meta-row" style="margin-top:4px"><span>If ignored: <b>Stolen AI-tool tokens and cloud keys give attackers code, repository and cloud access through developer identities.</b></span></div>
           </div>
         </div>
         <div class="act">
           <div class="num">05</div>
           <div>
-            <span class="domain-tag">Platform &amp; Cloud Economics</span>
-            <h4>Office Online Server end of support is 17 days away (31 December 2026) — no on-prem successor for browser Office rendering in SharePoint and Exchange OWA</h4>
-            <div class="sug"><b>Action &middot; </b> Inventory Office Online Server in production across the Group and decide decommission or migration to Microsoft 365 rendering.</div>
-            <div class="meta-row"><span>Owner: <b>Collaboration / M365 Platform + SharePoint + Messaging</b></span><span>By when: <b>Decision this week; end of support 31 Dec 2026</b></span></div>
-            <div class="meta-row" style="margin-top:7px"><span>Trigger: <b>Microsoft end of support 31 Dec 2026 with no on-prem successor; 17 days remain.</b></span></div>
-            <div class="meta-row" style="margin-top:4px"><span>If ignored: <b>An unsupported Office-rendering service stays in the on-prem SharePoint / Exchange path with no security updates.</b></span></div>
+            <span class="domain-tag">Security &amp; Operational Resilience</span>
+            <h4>Still no patch for exploited Mitel MiCollab / MiVoice or the Exchange OWA zero-day — Mitel revises its hardening script; TeamViewer's CVSS 10 chain gets a CVE (CVE-2026-125690)</h4>
+            <div class="sug"><b>Action &middot; </b> Apply Mitel's revised MiCollab hardening script and restrict MiCollab / MiVoice BVI to trusted networks; keep Exchange M2 verified; confirm TeamViewer 15.84.7 coverage; schedule Acronis (17 Dec), F5 AI Guardrails (23 Dec) and PAN-OS (24 Dec).</div>
+            <div class="meta-row"><span>Owner: <b>Unified Communications / Telephony + Messaging + End-User Computing + SecOps</b></span><span>By when: <b>Mitel hardening by 16 Dec; other clocks as listed</b></span></div>
+            <div class="meta-row" style="margin-top:7px"><span>Trigger: <b>Mitel confirms continued exploitation with no patch and revises hardening (14 Dec); Exchange OWA still unpatched.</b></span></div>
+            <div class="meta-row" style="margin-top:4px"><span>If ignored: <b>Exploited, unpatchable voice-collaboration and webmail platforms stay reachable from untrusted networks.</b></span></div>
           </div>
         </div>
       </div>
@@ -445,12 +450,12 @@
   <!-- FOOTER -->
   <footer>
     <div class="src-line">
-      <strong style="color:var(--navy)">Sources &middot;</strong> Microsoft Threat Intelligence / The Hacker News / Huntress / Previdian — NemesIIS CVE-2026-142748 ARTEX secret-hunting, 3,374 servers / ~3,051 orgs, no update for Windows Server 2012 / 2012 R2; IIS2Bleed CVE-2026-145705 probing · HashiCorp HCSEC-2026-64 / The Hacker News / Help Net Security / Cloud Security Alliance / Aikido — HCP Terraform breach and suspension · Google Threat Intelligence Group / Mandiant / The Hacker News — Plume Castle, SharePoint CVE-2026-56164, FLASHHILL NetScaler bootkit · Citrix CTX697390 / CTX697402 — NetScaler CVE-2026-141110 / -141111 / -141112 / -141113 / -141122 / -141123 · CISA KEV / Vite GHSA-p4f5-76q4-ffq7 / Unit 42 — Vite CVE-2026-140097 (due 14 Dec) · TeamViewer TV-2026-1017 — CVSS 10 client RCE chain, fixed 15.84.7 · CISA KEV carried — IIS CVE-2026-105519, Linux CVE-2026-52910, Acronis CVE-2026-87887, F5 CVE-2026-144435, PAN-OS CVE-2026-0342, FortiManager CVE-2026-147577, Exchange OWA CVE-2026-145693 · Microsoft Lifecycle — Office Online Server end of support 31 Dec 2026 · Socket / Air Security / The Hacker News — Mops Stealer, TrojanPony, GitLab hidden agent instructions · Google / Help Net Security / BleepingComputer — Chrome P-256 CA distrust 15 Mar 2027 · Cloudflare blog — 1.1.1.1 withdrawal from Belgium · The Hacker News / BleepingComputer — GitHub internal-repository exposure · Bloomberg — SK Hynix leveraged ETF · Turkish trade press — Turkcell–Google Cloud incentive.
+      <strong style="color:var(--navy)">Sources &middot;</strong> Microsoft Azure status (YG6T-SK8 Storage Host Agent outage; JR7S-M18 West Europe DNS) / Microsoft 365 MO1591835 / Gulf Business / Windows Forum / vonng.com analysis · The Hacker News / Etherscan — NemesIIS + IIS2Bleed breach · The Hacker News / HWG Sababa / Equixly — IIS2Bleed CVE-2026-145705 RCE chain · Previdian / Huntress / Arctic Wolf — NemesIIS CVE-2026-142748 exploitation · HashiCorp HCSEC-2026-64 (updated 14 Dec) and status page — HCP Terraform restoration and IOCs · Lupovis via The Hacker News — Vite CVE-2026-140097 /_sw_rpc implant · The Hacker News — zotero-mcp-server 0.18.1 supply-chain attack · Mitel MISA-2026-0015 via The Hacker News — MiCollab / MiVoice BVI · CISA KEV — MiCollab CVEs, Exchange OWA CVE-2026-145693, Acronis CVE-2026-87887, F5 CVE-2026-144435, PAN-OS CVE-2026-0342 · TeamViewer TV-2026-1017 — CVE-2026-125690 · Guardio via The Hacker News — Microsoft 365 'SoftSeal' spoofing · CSA / SC Media — ENISA CVE root · Europol via The Hacker News — Operation Dystopia (Akira).
     </div>
     <div class="method">
-      <strong style="color:var(--navy)">Methodology &middot;</strong> Issue #118 (Monday, 14 December 2026) follows Issue #117 (Sunday, 13 December 2026). The 24–48h window spans a weekend, so this is a short edition: <strong>six primary items</strong> (three Security, two Platform, one AI) rather than padding to the 8–12 band, within the three-per-domain guard. Two leads — the HCP Terraform breach and the Plume Castle SharePoint / NetScaler campaign — first surfaced on 9–11 Dec and were missed by Issues #116–#117; they are carded now because their status changed inside or at the edge of the window (customer impact confirmed 11 Dec, service still offline 12 Dec; campaign and six NetScaler fixes 11 Dec) and both change AG actions. The AI-agent supply-chain item draws on 9–11 Dec reporting for the same reason. Items rank by exploitation status, directness of AG exposure and deadline proximity. No material 24–48h development was found in data sovereignty, regulation, data centres, networking or the Turkish IT sector (a Resmî Gazete, KVKK / BTK and EU AI Act / CADA scan found nothing new); Chrome's P-256 distrust (announced 3 Dec) is held in Radar as an out-of-window catch-up. CVE IDs, versions and dates come from vendor advisories, CISA and established security-trade reporting; exploitation counts are vendor telemetry snapshots; CVSS figures are as reported and not all NVD-confirmed. Carried watchpoints with no change (SAP November CVSS-10 estate, Broadcom VMSA-2026-0011, EU AI Act Art. 50 / Art. 5, CADA / Gaia-X, AWS / HPE agent governance) are held in state. Fact / Inference are labelled on each item.
+      <strong style="color:var(--navy)">Methodology &middot;</strong> Issue #119 (Tuesday, 15 December 2026) follows Issue #118 (Monday, 14 December 2026). <strong>Six primary items</strong> (three Security, two Platform, one AI) and three Radar signals; the edition stays below the 8–12 band because nothing in data sovereignty, regulation, data centres, networking or the Turkish IT sector cleared the 24–48h bar (EU AI Act / CADA, KVKK / BTK and Resmî Gazete scans found nothing new). Two Azure incidents and the confirmed IIS2Bleed exploitation lead on consequence and directness of AG exposure. Items carried from #118 without new evidence (NetScaler / SharePoint scan due 16 Dec, Office Online Server end of support 31 Dec, NemesIIS key rotation) are held in state rather than re-carded. HCP Terraform restoration was targeted for 01:00 UTC 15 Dec but not confirmed at the last check. Azure root-cause detail comes from Microsoft status notices as reported by trade press; Microsoft's preliminary post-incident review is pending. CVE IDs, versions and dates come from vendor advisories, CISA and established security-trade reporting; exploitation counts are vendor telemetry snapshots. Fact / Inference are labelled on each item.
     </div>
-    <div class="colophon"><span class="mark">&#9648;</span> Group &middot; Technology Architecture &middot; Daily Sector Intelligence Digest &middot; Issue #118</div>
+    <div class="colophon"><span class="mark">&#9648;</span> Group &middot; Technology Architecture &middot; Daily Sector Intelligence Digest &middot; Issue #119</div>
   </footer>
 
 
@@ -473,65 +478,59 @@ const STATUSLABEL = {act:"Act", prepare:"Prepare", monitor:"Monitor"};
 
 // Ranked by decision relevance & urgency
 const ITEMS = [
+  {dom:"platform",sev:"crit",status:"act",action:true,
+   title:"Two Azure failures in 24 hours: a global Storage outage across 58 of 64 regions, then a West Europe DNS fault that took down Entra ID, Graph and Microsoft 365 workloads",
+   src:"Microsoft Azure status (YG6T-SK8, JR7S-M18) / Microsoft 365 MO1591835 / Gulf Business / Windows Forum",
+   url:"https://gulfbusiness.com/en/2026/tech/microsoft-says-azure-outage-broadly-mitigated-after-disruption-across-multiple-regions/",
+   why:"<span class='tag-fact'>Fact</span> <b>Incident YG6T-SK8</b> (about 17:30 UTC 13 Dec to 04:30 UTC 14 Dec): the Host Agent on Azure Storage hosts terminated or failed to start, with signs of memory corruption; warnings covered <b>58 of 64 public regions</b>, with Storage and Virtual Machines affected in all of them and knock-on impact to Key Vault, Cosmos DB, Azure SQL, Service Bus, Container Registry and others (Azure Government and China unaffected). Microsoft says there is no evidence of a cyberattack and has stopped the triggering activity without naming it; a <b>preliminary post-incident review is due about 17 Dec</b>. Separately, <b>JR7S-M18 / MO1591835</b> (10:55–16:00 UTC 14 Dec): unhealthy Azure DNS resolver nodes in <b>West Europe</b> disrupted Azure DNS and Private DNS, Front Door, <b>Entra ID, Microsoft Graph, managed identities</b>, and SharePoint Online, OneDrive, Teams and the M365 admin center. <span class='tag-inf'>Inference</span> AG runs Microsoft 365 and Azure workloads, and West Europe is a common home region for Türkiye- and EU-based tenants; reports note cross-region replication is asynchronous, so failover may not have restored service. <b>Decision:</b> treat both as AG resilience incidents and test failover and identity/DNS assumptions against the PIRs.",
+   trig:"Microsoft's preliminary PIR (~17 Dec) naming the change, a third Azure incident this month, or AG business impact found in the review → resilience escalation / architecture change."},
+
   {dom:"sec",sev:"crit",status:"act",action:true,
-   title:"NemesIIS attackers now use an agentic framework to hunt machine keys and credentials seconds after compromise — and the HTTP.sys 'IIS2Bleed' flaw that can leak the same keys is being probed",
-   src:"Microsoft Threat Intelligence via The Hacker News / Huntress / Previdian",
-   url:"https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html",
-   why:"<span class='tag-fact'>Fact</span> Microsoft (12 Dec) observed the <b>ARTEX agentic offensive framework</b> in many intrusions via <b>NemesIIS CVE-2026-142748</b> (classic ASP.NET on .NET Framework under IIS, CVSS 9.8), searching compromised servers for <b>machineKey settings, database credentials and Vault references</b>. Huntress counts <b>3,374 servers across ~3,051 organisations</b> as of late 11 Dec; new compromises have slowed. Microsoft's guidance: install the 8 Dec .NET Framework update and the 10 Dec IIS out-of-band update (CVE-2026-105519), reboot, <b>replace machine keys</b> (same new pair on every farm node) and <b>rotate other secrets</b> in IIS and deployment config files. <b>Windows Server 2012 / 2012 R2 have no listed update.</b> Separately, Previdian has seen the first probing (61 attempts, 7 IPs) of <b>IIS2Bleed CVE-2026-145705</b> (HTTP.sys out-of-bounds read, CVSS 7.5, fixed in the December updates), which can leak <code>web.config</code> including the machineKey when HTTP/2 or HTTP/3 is on, an 8.3 short name exists for web.config, and an explicit machineKey is set. <span class='tag-inf'>Inference</span> AG's IIS / .NET estate faces a second, non-RCE path to the same keys; any 2012-era host running classic ASP.NET has no patch route and must be isolated or retired. <b>Decision:</b> close patch + reboot + key rotation + secret rotation per farm, and treat 2012 / 2012 R2 classic-ASP.NET hosts as an exception register item this week.",
-   trig:"IIS2Bleed confirmed exploited or added to KEV, an AG host showing ARTEX / web-shell indicators, or any 2012 / 2012 R2 classic-ASP.NET host found internet-facing → incident."},
+   title:"IIS2Bleed is now exploited in the wild — Etherscan confirms servers breached via NemesIIS and IIS2Bleed; researchers show the 'information leak' chains to unauthenticated RCE",
+   src:"The Hacker News / Etherscan / HWG Sababa & Equixly / Previdian / Huntress",
+   url:"https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html",
+   why:"<span class='tag-fact'>Fact</span> Etherscan said on 14 Dec that some of its servers were compromised by exploiting <b>NemesIIS CVE-2026-142748</b> and <b>IIS2Bleed CVE-2026-145705</b>; it patched, rotated keys and credentials and is still scoping data impact. This is the first named victim tying IIS2Bleed to real exploitation (Previdian now counts 74 attempts from 8 IPs). Researchers (HWG Sababa, Equixly) showed IIS2Bleed — rated 7.5 as an HTTP.sys out-of-bounds read — leaks <code>web.config</code> and its machineKey and chains to <b>unauthenticated RCE</b> in about 39 requests when HTTP/2 or HTTP/3 is on, an 8.3 short name exists, and a machineKey is configured. If a host cannot be patched, <b>disable HTTP/2 and HTTP/3 in HTTP.sys and reboot</b> (this breaks gRPC); blocking '~' only closes the web.config route. NemesIIS attempts reached 263,430 from 3,504 IPs (Previdian); payloads include Mallox and Sorry ransomware, a cloud-credential stealer and the TdAgent backdoor. <span class='tag-inf'>Inference</span> IIS2Bleed moves from 'patch in cadence' to emergency on every internet-facing IIS host. <b>Decision:</b> confirm the December cumulative update everywhere, disable HTTP/2 and HTTP/3 where it is missing, and rotate keys on anything exposed before patching.",
+   trig:"CISA KEV addition for CVE-2026-145705, public exploit code, or AG IIS telemetry showing the multi-range request pattern → incident."},
 
   {dom:"platform",sev:"crit",status:"act",action:true,
-   title:"HCP Terraform breached and offline since 9 December — HashiCorp confirms customer impact and gives no restoration date; the IaC control plane holds cloud credentials",
-   src:"HashiCorp HCSEC-2026-64 / The Hacker News / Cloud Security Alliance",
-   url:"https://thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html",
-   why:"<span class='tag-fact'>Fact</span> HashiCorp (IBM) detected malicious activity in its CI on 5 Dec: two automation accounts pushed secret-stealing code to 12 repositories (including Vault, Packer and the AWS, Google and Azure Terraform providers); none reached a default branch or release, and HashiCorp found no evidence its release-signing key was compromised. On 9 Dec it found unauthorized access inside <b>HCP Terraform</b> and suspended the service (HCP Waypoint is also down). On 11 Dec it confirmed a <b>'small subset' of customers was impacted</b> and notified directly; as of 12 Dec the service was still offline with no return date, and the intrusion path and data accessed are undisclosed. Self-managed Terraform, Vault, Packer, Boundary, Consul and Nomad are reported unaffected. <span class='tag-inf'>Inference</span> HCP Terraform workspaces hold state files, variable sets, provider credentials and OIDC trust — for any AG opco using it, those are exposed and IaC pipelines are halted. <b>Decision:</b> confirm use; if used, rotate the highest-privilege cloud credentials first, review OIDC trust and cloud audit logs, keep an off-platform copy of state, and pin provider lock files while pausing automated HashiCorp upgrades.",
-   trig:"A HashiCorp notice to an AG account, disclosure of which data was accessed, a restoration date, or suspicious API activity using Terraform-held credentials → incident / vendor-risk review."},
+   title:"HCP Terraform restoration targeted for 15 December — but each customer must re-enable its own tenant, and HashiCorp still has not said what the intruder accessed",
+   src:"HashiCorp HCSEC-2026-64 (updated 14 Dec) / HashiCorp status page",
+   url:"https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-14-2026/78844",
+   why:"<span class='tag-fact'>Fact</span> HashiCorp's 14 Dec update (19:31 UTC) targets return to service by <b>8 pm ET 14 Dec (01:00 UTC 15 Dec)</b> and says customers must <b>re-enable operations for their tenant</b> and resume at their discretion; at the last check the status page still showed a full outage, so restoration is not yet confirmed. The bulletin publishes IOCs (IP addresses 154.192.25.245, 32.197.127.15, 84.75.40.249; domains euploading[.]com, app.lhr[.]life), repeats that self-managed products are out of scope and that the signing key showed no compromise, and keeps the advice to pin lock files and pause automated HashiCorp upgrades. Intrusion path and data accessed are still undisclosed; secondary reporting says HCP Vault Dedicated backup restore and failback were degraded. <span class='tag-inf'>Inference</span> The re-enable switch is a decision point AG controls: turning it back on before credentials are rotated resumes pipelines with possibly stolen secrets. <b>Decision:</b> make re-enable conditional on completed rotation and an IOC check.",
+   trig:"HashiCorp confirming restoration, disclosure of data accessed, or IOC hits in AG cloud logs → incident / vendor review."},
+
+  {dom:"ai",sev:"crit",status:"act",action:true,
+   title:"Attackers now harvest AI coding-tool credentials at scale — a Vite implant steals Claude Code, Codex and Gemini CLI tokens and cloud secrets, and a hijacked MCP server release shipped malware",
+   src:"Lupovis via The Hacker News / Zotero MCP maintainers / CISA KEV",
+   url:"https://thehackernews.com/2026/12/attackers-exploit-critical-vite-bug-to.html",
+   why:"<span class='tag-fact'>Fact</span> Lupovis (12 Dec, reported 14 Dec) saw attackers exploit <b>Vite CVE-2026-140097</b> (KEV deadline passed 14 Dec) on network-reachable dev servers to plant an implant at a hidden <code>/_sw_rpc</code> path that steals <b>Claude Code, Codex, Gemini CLI and Antigravity credentials</b> plus AWS, Kubernetes, Docker and <code>.env</code> secrets, escalates to root via passwordless sudo or the Docker socket, and plants an SSH key; three versions appeared in seven hours across ~48 addresses in 20 countries. Separately, on 10 Dec an attacker used stolen maintainer credentials to publish <b>zotero-mcp-server 0.18.1</b>, an MCP connector for AI assistants, with a Windows / macOS downloader (0.18.0 is the safe version; GHCR images tagged latest, main, 0.18 and 0.18.1 carry the payload). <span class='tag-inf'>Inference</span> This upgrades yesterday's Prepare item: AI coding-tool tokens and MCP servers are now an active credential-theft target on AG developer machines. <b>Decision:</b> hunt, revoke and rotate now; put MCP servers under a pinned allowlist.",
+   trig:"An AG host with <code>/_sw_rpc</code> or unknown SSH keys, an AG install of zotero-mcp-server 0.18.1, or another hijacked MCP / agent package → incident."},
 
   {dom:"sec",sev:"crit",status:"act",action:true,
-   title:"China-nexus 'Plume Castle' exploited a SharePoint Server zero-day two months before its patch and planted a NetScaler bootkit that survives firmware upgrades — while Citrix fixes six new critical NetScaler flaws",
-   src:"Google Threat Intelligence Group & Mandiant via The Hacker News / Citrix CTX697390, CTX697402",
-   url:"https://thehackernews.com/2026/12/sharepoint-0-day-exploited-2-months-pre.html",
-   why:"<span class='tag-fact'>Fact</span> GTIG and Mandiant (11 Dec) report that Plume Castle (formerly UNC6851; overlaps Microsoft's Storm-2562) exploited <b>SharePoint Server CVE-2026-56164</b> about two months before Microsoft's July 2026 patch, and re-exploited it after May hardening to reload the COLDSTART implant in memory. The actor also compromised <b>NetScaler gateways</b> to reach internal domains and deployed <b>FLASHHILL, a bootkit that survives NetScaler firmware upgrades</b>; Citrix updated its IoC scanner and says to run it as soon as possible. The same day Citrix fixed <b>six critical flaws</b>: CVE-2026-141110 (auth bypass, 9.4, SVM management IP), CVE-2026-141111 / -141112 / -141113 (memory overflows in Gateway / AAA, LB / CS and feature datapaths, 9.3) and NetScaler Console CVE-2026-141122 / -141123 (9.4). Fixed: ADC / Gateway 14.1-73.64 and 13.1-64.43, FIPS / NDcPP 13.1-37.296, Console 14.1-74.36. Citrix reports no exploitation of the six. <span class='tag-inf'>Inference</span> An upgrade alone does not clean a NetScaler that already carries FLASHHILL, so the scan must come first. <b>Decision:</b> scan, then upgrade, then audit configs; hunt SharePoint farms.",
-   trig:"Citrix IoC scanner hit on an AG appliance, exploitation of any of the six new CVEs, or SharePoint IIS-directory indicators → incident."},
+   title:"Still no patch for exploited Mitel MiCollab / MiVoice or the Exchange OWA zero-day — Mitel revises its hardening script; TeamViewer's CVSS 10 chain gets a CVE (CVE-2026-125690)",
+   src:"Mitel MISA-2026-0015 via The Hacker News / CISA KEV / TeamViewer TV-2026-1017",
+   url:"https://thehackernews.com/2026/12/mitel-issues-revised-micollab-hardening.html",
+   why:"<span class='tag-fact'>Fact</span> Mitel (14 Dec) says flaws in <b>MiCollab 10.3 (10.3.0.18) and earlier</b> and <b>MiVoice Business Solution Virtual Instance R2.1.0.9 and earlier</b> are actively exploited, security updates are still in development, and customers should apply its revised hardening script (updated 10 Dec), especially on systems reachable from untrusted networks; five MiCollab CVEs (CVE-2026-133275, -133303, -133311, -133323, -133324) are already in KEV. The <b>Exchange OWA zero-day CVE-2026-145693</b> also still has no patch (M2 mitigation only). TeamViewer's unauthenticated client RCE chain is now tracked as <b>CVE-2026-125690</b> (CVSS 10.0; fixed 15.84.7; watchTowr reproduced it; no exploitation reported). Upcoming: Acronis CVE-2026-87887 (17 Dec), F5 AI Guardrails CVE-2026-144435 (23 Dec), PAN-OS CVE-2026-0342 (24 Dec). <span class='tag-inf'>Inference</span> With no vendor fix for two exploited platforms, AG's control is exposure reduction, not patching. <b>Decision:</b> apply the revised Mitel script and restrict MiCollab / MiVoice to trusted networks now.",
+   trig:"Mitel or Microsoft shipping fixes, IOC hits on AG MiCollab / Exchange, or a public exploit for CVE-2026-125690 → patch-now / incident."},
 
-  {dom:"sec",sev:"crit",status:"act",action:true,
-   title:"Patch clocks: the Vite dev-server KEV deadline falls today, TeamViewer's CVSS 10 client fix now blocks unpatched clients, the IIS / Linux-kernel deadline has passed, and Exchange OWA is still unpatched",
-   src:"CISA KEV / TeamViewer TV-2026-1017 / Unit 42",
-   url:"https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/",
-   why:"<span class='tag-fact'>Fact</span> <b>Vite CVE-2026-140097</b> (dev-server file read / RCE, added to KEV 11 Dec) reaches its federal deadline <b>today, 14 Dec</b>; Unit 42 has seen it used to drop the Havoc C2 framework (fixed 6.4.6 / 7.3.8 / 8.1.7 / 8.2.5 / 8.3.7; only network-reachable dev servers are exposed). <b>TeamViewer</b> bulletin TV-2026-1017 fixes an unauthenticated, no-interaction <b>CVSS 10.0 RCE chain</b> in the Remote, Tensor and ONE clients — update to <b>15.84.7</b>; no exploitation reported, and unpatched clients are reported blocked server-side. The IIS CVE-2026-105519 and Linux-kernel CVE-2026-52910 deadline (13 Dec) has now passed. Still open: Acronis cPanel / Plesk plugin CVE-2026-87887 (17 Dec), F5 AI Guardrails CVE-2026-144435 (23 Dec), PAN-OS CVE-2026-0342 (24 Dec), FortiManager CVE-2026-147577 (patch now), and the Exchange OWA zero-day CVE-2026-145693, still overdue with no patch (M2 mitigation only). <span class='tag-inf'>Inference</span> TeamViewer is widely used for IT support across opcos; a forced client update can break support sessions if not pushed centrally. <b>Decision:</b> push TeamViewer 15.84.7 centrally, close Vite today, verify IIS / Linux closure.",
-   trig:"Public exploit for the TeamViewer chain, any AG network-reachable Vite dev server, Microsoft shipping the Exchange SE fix, or any listed asset past its date → emergency."},
-
-  {dom:"platform",sev:"watch",status:"act",action:true,
-   title:"Office Online Server end of support is 17 days away (31 December 2026) — no on-prem successor for browser Office rendering in SharePoint and Exchange OWA",
-   src:"Microsoft Lifecycle / Microsoft Tech Community",
-   url:"https://techcommunity.microsoft.com/blog/officeeos/announcing-the-retirement-for-office-online-server/4462402",
-   why:"<span class='tag-fact'>Fact</span> Office Online Server retires on <b>31 December 2026</b>; it renders browser Office viewing / co-authoring for on-prem SharePoint Server and document preview in Exchange OWA, and gets no security updates afterwards, with no on-prem replacement. <span class='tag-inf'>Inference</span> Today's SharePoint zero-day disclosure (card 3) and the unpatched Exchange OWA flaw make an unsupported rendering service in the same path harder to justify. <b>Decision:</b> confirm where it runs and decide decommission or Microsoft 365 rendering before the date.",
-   trig:"AG inventory confirms Office Online Server in production → schedule decommission / migration before 31 Dec; any instance past the date → unsupported-service risk escalation."},
-
-  {dom:"ai",sev:"watch",status:"prepare",action:false,
-   title:"AI coding agents become a supply-chain target — malware built to steal .claude / .codex / .gemini folders, trojanized agent skills, and GitLab shipping hidden instructions to agents",
-   src:"Socket / Air Security / The Hacker News",
-   url:"https://thehackernews.com/2026/12/gitlab-quietly-shipped-hidden.html",
-   why:"<span class='tag-fact'>Fact</span> Socket (9 Dec) reports <b>Mops Stealer</b> spread through 3,500+ malicious GitHub repositories and built to copy entire <code>.claude</code>, <code>.codex</code> and <code>.gemini</code> folders (agent credentials, settings and history); Air Security reports <b>413 trojanized copies of coding-agent skills</b> (TrojanPony). On 11 Dec a researcher disclosed that <b>GitLab has shipped hidden instructions for AI coding agents</b> in work-item pages since 19.2 (July), one pointing agents to a gitlab.com file GitLab can change at any time; GitLab merged softer wording the same day, not yet released. Microsoft's ARTEX reporting (card 1) shows the attacker side already runs agents. <span class='tag-inf'>Inference</span> As AG developers adopt coding agents, agent config folders become high-value secrets and any text an agent reads (issues, work items, skills) becomes an instruction channel. <b>Decision:</b> set a developer-agent baseline before wider rollout.",
-   trig:"An AG developer host found with Mops / TrojanPony indicators, a coding-agent CVE exploited in the wild, or a vendor changing agent instructions in a platform AG uses → ai / sec card, Act."}
+  {dom:"sec",sev:"watch",status:"monitor",action:false,
+   title:"'SoftSeal': a Microsoft 365 flaw let attackers send forged mail that Microsoft itself sealed as passing SPF, DMARC and ARC for 100+ brands",
+   src:"Guardio via The Hacker News",
+   url:"https://thehackernews.com/2026/12/microsoft-365-flaw-let-attackers-spoof.html",
+   why:"<span class='tag-fact'>Fact</span> Guardio (14 Dec) disclosed that attackers used a malicious M365 tenant to have spoofed messages sealed by Microsoft so they passed SPF, DMARC and ARC for more than 100 brands (including GitHub, Cisco, Accenture and UBS); the campaign began in October, was reported 9 Nov, and Microsoft shipped an out-of-band Defender for Office 365 fix on 6 Dec. <span class='tag-inf'>Inference</span> AG brands could have been spoofed to customers and partners during October–early December, and internal mail rules that trust Microsoft-authenticated mail were blind to it. <b>Decision:</b> no new action beyond a retro-hunt for spoofed AG-domain mail in that window.",
+   trig:"Evidence of AG-domain spoofing in the Oct–Dec window, or a bypass of Microsoft's 6 Dec fix → sec Act."}
 ];
 
 const RADAR = [
-  {dom:"net", title:"Chrome will distrust ECDSA P-256 CA keys from 15 March 2027 (catch-up, announced 3 Dec)",
-   body:"Google's Chrome Root Program will stop trusting certificates issued from CAs whose keys are ECDSA P-256, from 15 March 2027 (Google's own WE1 intermediate is affected). Missed by earlier editions and outside the 24–48h window, so held as Radar: public-facing AG sites whose certificates chain to a P-256 CA key must be reissued before then.",
-   trig:"CA / certificate-vendor notice to AG, or a certificate inventory showing P-256 CA chains on public sites → platform / net card."},
-  {dom:"net", title:"Cloudflare withdraws 1.1.1.1 from Belgium rather than obey a DNS-blocking order; Cisco OpenDNS also leaves",
-   body:"Cloudflare (blog, ~10 Dec) is pulling its public resolver from Belgium after a court-ordered blocklist with daily fines; Cisco OpenDNS is leaving too, and Quad9 left France in November. Public-resolver availability in EU markets is now shaped by national blocking orders.",
-   trig:"AG devices or sites in Belgium hard-coded to 1.1.1.1 / OpenDNS, or a similar order in a market where AG operates → net card."},
-  {dom:"sec", title:"GitHub: about 4,300 internal repositories copied in the May breach held enterprise-customer support data",
-   body:"GitHub (11 Dec) widened the count of internal repositories exposed in its May supply-chain incident to ~4,300 and confirmed they held mainly operational and administrative customer data, some with names and business contacts; it says data hosted inside customer enterprises was not affected and affected customers were notified.",
-   trig:"A GitHub notification to an AG enterprise account → vendor-risk review."},
-  {dom:"dc", title:"Memory boom shows volatility: the largest SK Hynix leveraged ETF falls more than 80% after a 1,300% run (carried shortage)",
-   body:"Bloomberg (13 Dec) reports the ~$17bn 2x SK Hynix product collapsed after surging 1,300% in six months. A market signal, not price relief: contract DRAM / HBM pricing and allocation remain tight into 2027–2028 for server refresh and on-prem AI.",
-   trig:"Contract-price or allocation signal reaching AG suppliers or cloud regions → dc / platform card."},
-  {dom:"tr", title:"Turkcell–Google Cloud hyperscale data centre advances; Türk Telekom sovereign-cloud push (carried, no change)",
-   body:"The Turkcell–Google Cloud project received investment-incentive approval around 5 December; no new KVKK, BTK or BDDK cloud decision was found in the window.",
-   trig:"A KVKK decision naming a Group opco / processor, a new BTK / BDDK cloud rule, or a concrete capacity commitment affecting AG → tr card."}
+  {dom:"gov", title:"ENISA becomes a top-level CVE root, giving the EU its own vulnerability-numbering authority",
+   body:"CSA / SC Media report ENISA has gained top-level root status in the CVE program. Relevant to NIS2 and the Cyber Resilience Act vulnerability-reporting regime, and to how EU-origin advisories reach AG's vulnerability feeds.",
+   trig:"ENISA issuing CVEs for products in AG's estate, or CRA reporting guidance referencing the ENISA root → gov card."},
+  {dom:"sec", title:"Europol's 'Operation Dystopia' seizes 300+ Akira ransomware servers and domains",
+   body:"Europol-led action (9 Dec, reported 14 Dec) seized over 300 servers and domains and EUR 3M, with an arrest in Romania of a bulletproof-hosting operator. May dent Akira operations short-term; affiliates typically regroup.",
+   trig:"Akira affiliates resurfacing under a new brand, or decryptors released → sec note."},
+  {dom:"platform", title:"Microsoft's final Azure Storage post-incident review expected around 28 December",
+   body:"After the preliminary review (~17 Dec), Microsoft's usual cadence points to a final review about two weeks after mitigation; it should name the change behind the Host Agent memory corruption and any customer-side resilience guidance.",
+   trig:"Final PIR published, or Microsoft changes Storage deployment safeguards → platform card."}
 ];
 
 const SEVLABEL = {crit:"Critical",watch:"Watch",fyi:"FYI"};
