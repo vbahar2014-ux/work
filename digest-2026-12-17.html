@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Sector Intelligence Digest — Thursday, 17 December 2026 · Issue #121</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Hanken+Grotesk:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f6f3ec;
+    --paper-2:#efeae0;
+    --ink:#1b2a3a;
+    --ink-soft:#42546a;
+    --navy:#1b3a5c;
+    --navy-deep:#142c45;
+    --red:#c8102e;
+    --red-deep:#9c0c23;
+    --amber:#b7791f;
+    --slate:#64748b;
+    --line:#d9d2c4;
+    --line-strong:#c3baa8;
+    --card:#fffdf8;
+    --shadow:0 1px 0 rgba(20,44,69,.04), 0 8px 24px -16px rgba(20,44,69,.35);
+    --serif:'Fraunces',Georgia,serif;
+    --sans:'Hanken Grotesk',system-ui,sans-serif;
+    --mono:'IBM Plex Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:130px}
+  body{
+    font-family:var(--sans);
+    color:var(--ink);
+    background-color:var(--paper);
+    background-image:
+      radial-gradient(circle at 12% -10%, rgba(27,58,92,.05), transparent 40%),
+      radial-gradient(circle at 100% 0%, rgba(200,16,46,.04), transparent 35%);
+    background-attachment:fixed;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.5;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.03'/%3E%3C/svg%3E");
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px;position:relative;z-index:2}
+
+  /* ---------- MASTHEAD ---------- */
+  .masthead{padding:34px 0 22px;border-bottom:3px double var(--navy)}
+  .brandline{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+  .brand{font-family:var(--mono);font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--navy);font-weight:600}
+  .brand .mark{color:var(--red)}
+  .brand .co{font-size:1.5em}
+  .issue{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--ink-soft)}
+  h1.title{
+    font-family:var(--serif);font-weight:600;font-size:clamp(38px,6.5vw,76px);
+    line-height:.95;letter-spacing:-.02em;color:var(--navy-deep);margin:14px 0 10px;
+    font-optical-sizing:auto;
+  }
+  .title .em{font-style:italic;color:var(--red)}
+  .dateline{display:flex;gap:18px;flex-wrap:wrap;font-family:var(--mono);font-size:12px;color:var(--ink-soft);letter-spacing:.04em}
+  .dateline b{color:var(--navy);font-weight:600}
+
+  /* ---------- PUBLISH BANNER ---------- */
+  .pubwarn{margin:18px 0 0;background:rgba(200,16,46,.07);border:1px solid var(--line-strong);border-left:4px solid var(--red);
+    border-radius:10px;padding:13px 16px;font-size:13px;color:var(--ink-soft);line-height:1.55}
+  .pubwarn b{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--red-deep);display:inline-block;margin-right:6px}
+  .pubwarn code{font-family:var(--mono);font-size:11px;background:var(--paper-2);padding:1px 5px;border-radius:4px}
+
+  /* ---------- STICKY NAV ---------- */
+  .nav{position:sticky;top:0;z-index:40;background:rgba(246,243,236,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-strong)}
+  .nav-inner{max-width:1180px;margin:0 auto;padding:9px 28px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  .nav a{font-family:var(--mono);font-size:11px;letter-spacing:.03em;text-decoration:none;color:var(--ink-soft);
+    padding:5px 9px;border-radius:6px;display:inline-flex;align-items:center;gap:6px;transition:.15s;white-space:nowrap}
+  .nav a:hover{background:var(--paper-2);color:var(--navy)}
+  .nav a .ct{font-weight:600;color:var(--navy);font-size:10px;background:var(--paper-2);padding:1px 5px;border-radius:20px}
+  .nav a.reds{color:var(--red);font-weight:600}
+  .nav a.reds .dot{width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 0 3px rgba(200,16,46,.15)}
+  .nav-sep{flex:1}
+
+  section{padding:38px 0;border-bottom:1px solid var(--line)}
+  .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--red);font-weight:600;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+  .kicker::after{content:"";flex:1;height:1px;background:var(--line-strong)}
+
+  /* ---------- EXEC BRIEF ---------- */
+  .brief{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 24px;box-shadow:var(--shadow)}
+  .brief p{font-size:16px;color:var(--ink-soft);max-width:72ch}
+  .brief p strong{color:var(--navy);font-weight:700}
+
+  /* ---------- HERO (pattern + diff) ---------- */
+  .hero{display:grid;grid-template-columns:1.15fr 1fr;gap:42px;align-items:start}
+  .pattern .ph{font-family:var(--serif);font-size:clamp(24px,3vw,34px);line-height:1.12;color:var(--navy-deep);font-weight:600;margin-bottom:16px;letter-spacing:-.01em}
+  .pattern .ph .teeth{color:var(--red);font-style:italic}
+  .pattern p{font-size:16.5px;color:var(--ink-soft);margin-bottom:14px;max-width:54ch}
+  .pattern p strong{color:var(--navy);font-weight:700}
+  .pattern .ag-take{border-left:3px solid var(--red);padding:8px 0 8px 16px;font-size:15.5px;color:var(--ink)}
+  .pattern .ag-take b{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--red);display:block;margin-bottom:4px}
+
+  .diff h3{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--navy);margin-bottom:14px;font-weight:600}
+  .diff-list{display:flex;flex-direction:column;gap:11px}
+  .diff-item{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:12px 14px;box-shadow:var(--shadow)}
+  .diff-states{display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:11px;margin-bottom:5px;flex-wrap:wrap}
+  .st{padding:2px 7px;border-radius:5px;letter-spacing:.02em}
+  .st.old{background:var(--paper-2);color:var(--slate)}
+  .st.new{background:rgba(200,16,46,.1);color:var(--red-deep);font-weight:600}
+  .arrow{color:var(--red);font-weight:700}
+  .diff-topic{font-weight:700;font-size:13.5px;color:var(--navy-deep)}
+  .diff-detail{font-size:13px;color:var(--ink-soft);margin-top:3px}
+
+  /* ---------- ACTION REQUIRED ---------- */
+  .action-band{background:linear-gradient(180deg,var(--navy-deep),var(--navy));color:#fff;border-radius:14px;padding:26px 28px;box-shadow:0 20px 50px -28px rgba(20,44,69,.7)}
+  .action-band .kicker{color:#ff8a98}
+  .action-band .kicker::after{background:rgba(255,255,255,.18)}
+  .action-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px;margin-bottom:4px}
+  .action-head h2{font-family:var(--serif);font-size:26px;font-weight:600;letter-spacing:-.01em}
+  .action-sub{font-family:var(--mono);font-size:11px;color:rgba(255,255,255,.6);letter-spacing:.05em}
+  .actions{margin-top:18px;display:flex;flex-direction:column;gap:12px}
+  .act{display:grid;grid-template-columns:auto 1fr;gap:16px;padding:16px 18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-left:4px solid var(--red);border-radius:10px}
+  .act .num{font-family:var(--serif);font-size:30px;color:rgba(255,255,255,.35);line-height:1;font-weight:600}
+  .act h4{font-size:15.5px;font-weight:700;margin-bottom:7px;line-height:1.3}
+  .act .domain-tag{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#ffb3bd}
+  .act .sug{font-size:13.5px;color:rgba(255,255,255,.82);margin:6px 0 10px}
+  .act .sug b{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#ff8a98;font-weight:600}
+  .act .meta-row{display:flex;gap:22px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;color:rgba(255,255,255,.55)}
+  .act .meta-row span b{color:#fff;font-weight:600}
+
+  /* ---------- FILTER BAR ---------- */
+  .filterbar{position:sticky;top:42px;z-index:30;background:rgba(246,243,236,.94);backdrop-filter:blur(8px);
+    border:1px solid var(--line-strong);border-radius:12px;padding:12px 16px;margin:30px 0 0;
+    display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+  .fgroup{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  .flabel{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--slate);margin-right:2px}
+  .chip{font-family:var(--mono);font-size:11px;letter-spacing:.02em;border:1px solid var(--line-strong);background:var(--card);
+    color:var(--ink-soft);padding:5px 11px;border-radius:20px;cursor:pointer;transition:.15s;user-select:none}
+  .chip:hover{border-color:var(--navy);color:var(--navy)}
+  .chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .chip.sev-crit.on{background:var(--red);border-color:var(--red)}
+  .chip.sev-watch.on{background:var(--amber);border-color:var(--amber)}
+  .chip.sev-fyi.on{background:var(--slate);border-color:var(--slate)}
+  .chip .sw{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:middle}
+  .sw.crit{background:var(--red)} .sw.watch{background:var(--amber)} .sw.fyi{background:var(--slate)}
+  .toggle{margin-left:auto;display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;color:var(--ink-soft);cursor:pointer}
+  .toggle input{appearance:none;width:34px;height:19px;background:var(--line-strong);border-radius:20px;position:relative;cursor:pointer;transition:.2s}
+  .toggle input::after{content:"";position:absolute;width:15px;height:15px;background:#fff;border-radius:50%;top:2px;left:2px;transition:.2s}
+  .toggle input:checked{background:var(--red)}
+  .toggle input:checked::after{left:17px}
+
+  /* ---------- RANKED CARDS ---------- */
+  .ranked-head{display:flex;align-items:baseline;gap:14px;margin:34px 0 20px}
+  .ranked-head .rn{font-family:var(--serif);font-size:44px;font-weight:600;color:var(--line-strong);line-height:.8}
+  .ranked-head h2{font-family:var(--serif);font-size:26px;font-weight:600;color:var(--navy-deep);letter-spacing:-.01em;line-height:1.05}
+  .ranked-head .dcount{font-family:var(--mono);font-size:11px;color:var(--slate);letter-spacing:.06em;margin-top:3px}
+
+  .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:18px 20px;box-shadow:var(--shadow);
+    position:relative;display:flex;flex-direction:column;transition:transform .15s, box-shadow .15s;border-left-width:4px}
+  .card:hover{transform:translateY(-2px);box-shadow:0 14px 34px -20px rgba(20,44,69,.5)}
+  .card.crit{border-left-color:var(--red)}
+  .card.watch{border-left-color:var(--amber)}
+  .card.fyi{border-left-color:var(--slate)}
+  .card .toprow{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:9px}
+  .card .sevtag{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;
+    text-transform:uppercase;font-weight:600}
+  .card.crit .sevtag{color:var(--red)} .card.watch .sevtag{color:var(--amber)} .card.fyi .sevtag{color:var(--slate)}
+  .sevtag .pip{width:9px;height:9px;border-radius:50%}
+  .crit .pip{background:var(--red)} .watch .pip{background:var(--amber)} .fyi .pip{background:var(--slate)}
+  .card .domlabel{font-family:var(--mono);font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--slate);
+    background:var(--paper-2);padding:2px 7px;border-radius:5px}
+  .card .statustag{font-family:var(--mono);font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;font-weight:600;padding:2px 7px;border-radius:5px}
+  .statustag.act{background:rgba(200,16,46,.12);color:var(--red-deep)}
+  .statustag.prepare{background:rgba(183,121,31,.14);color:var(--amber)}
+  .statustag.monitor{background:rgba(27,58,92,.1);color:var(--navy)}
+  .card h3{font-size:16px;font-weight:700;line-height:1.28;color:var(--navy-deep);margin-bottom:10px}
+  .card .src{font-family:var(--mono);font-size:11px;margin-bottom:12px}
+  .card .src a{color:var(--navy);text-decoration:none;border-bottom:1px dotted var(--line-strong)}
+  .card .src a:hover{color:var(--red);border-color:var(--red)}
+  .card .why{margin-top:auto;background:var(--paper);border-radius:8px;padding:11px 13px;font-size:13.5px;color:var(--ink-soft)}
+  .card .why .wl{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--navy);font-weight:600;display:block;margin-bottom:4px}
+  .card .why b{color:var(--navy);font-weight:700}
+  .card .trig{margin-top:9px;font-family:var(--mono);font-size:11px;color:var(--slate);line-height:1.5}
+  .card .trig b{color:var(--navy);font-weight:600;letter-spacing:.04em}
+  .tag-fact{font-family:var(--mono);font-size:9.5px;background:rgba(27,58,92,.1);color:var(--navy);padding:1px 5px;border-radius:4px;letter-spacing:.05em;text-transform:uppercase;font-weight:600}
+  .tag-inf{font-family:var(--mono);font-size:9.5px;background:rgba(100,116,139,.16);color:var(--slate);padding:1px 5px;border-radius:4px;letter-spacing:.05em;text-transform:uppercase;font-weight:600}
+  .tag-assum{font-family:var(--mono);font-size:9.5px;background:rgba(183,121,31,.14);color:var(--amber);padding:1px 5px;border-radius:4px;letter-spacing:.05em;text-transform:uppercase;font-weight:600}
+  .card.full{grid-column:1/-1}
+
+  /* compliance table inside gov card */
+  table.compliance{width:100%;border-collapse:collapse;margin:6px 0 12px;font-size:12.5px}
+  table.compliance th{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;text-align:left;
+    color:var(--slate);border-bottom:1.5px solid var(--line-strong);padding:7px 10px;font-weight:600}
+  table.compliance td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  table.compliance tr:last-child td{border-bottom:none}
+  .badge{font-family:var(--mono);font-size:10px;font-weight:600;padding:2px 8px;border-radius:20px;letter-spacing:.04em;white-space:nowrap}
+  .b-live{background:rgba(200,16,46,.12);color:var(--red-deep)}
+  .b-def{background:var(--paper-2);color:var(--slate)}
+  .b-new{background:rgba(27,58,92,.12);color:var(--navy)}
+
+  .empty{display:none;text-align:center;padding:40px;font-family:var(--mono);font-size:13px;color:var(--slate)}
+
+  /* ---------- RADAR ---------- */
+  .radar-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .radar-item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:13px 15px;box-shadow:var(--shadow)}
+  .radar-item .rtop{display:flex;align-items:center;gap:9px;margin-bottom:6px}
+  .radar-item .rdom{font-family:var(--mono);font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--slate);background:var(--paper-2);padding:2px 7px;border-radius:5px}
+  .radar-item h4{font-size:14px;font-weight:700;color:var(--navy-deep);line-height:1.3}
+  .radar-item p{font-size:12.5px;color:var(--ink-soft);margin-top:4px}
+  .radar-item .trig{margin-top:7px;font-family:var(--mono);font-size:10.5px;color:var(--slate)}
+  .radar-item .trig b{color:var(--navy);font-weight:600}
+
+  /* ---------- LEGEND + FOOTER ---------- */
+  .legend{display:flex;gap:28px;flex-wrap:wrap;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:16px 22px}
+  .legend .li{display:flex;gap:9px;align-items:flex-start;font-size:13px;color:var(--ink-soft);max-width:240px}
+  .legend .pip{width:11px;height:11px;border-radius:50%;margin-top:4px;flex:none}
+  .legend .li b{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--navy)}
+  footer{padding:34px 0 60px}
+  footer .src-line{font-family:var(--mono);font-size:11px;color:var(--slate);line-height:1.9;letter-spacing:.02em}
+  footer .method{margin-top:14px;font-size:13px;color:var(--ink-soft);line-height:1.65;max-width:80ch}
+  footer .colophon{margin-top:18px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--navy);border-top:1px solid var(--line);padding-top:16px}
+  footer .colophon .mark{color:var(--red)}
+
+  .reveal{opacity:0;transform:translateY(14px);animation:rise .6s cubic-bezier(.2,.7,.2,1) forwards}
+  @keyframes rise{to{opacity:1;transform:none}}
+
+  @media(max-width:860px){
+    .hero{grid-template-columns:1fr;gap:32px}
+    .cards{grid-template-columns:1fr}
+    .radar-list{grid-template-columns:1fr}
+    .act{grid-template-columns:1fr}
+    .act .num{display:none}
+    h1.title{font-size:44px}
+    .filterbar{top:40px}
+  }
+  @media print{
+    .nav,.filterbar,body::before{display:none}
+    .card,.act,.diff-item{break-inside:avoid;box-shadow:none}
+    body{background:#fff}
+  }
+</style>
+</head>
+<body>
+
+<!-- MASTHEAD -->
+<header class="masthead">
+  <div class="wrap">
+    <div class="brandline">
+      <div class="brand"><span class="mark">&#9648;</span> <span class="co">Group</span> &middot; Technology Architecture</div>
+      <div class="issue">ISSUE #121 &middot; 5 DOMAINS &middot; 7 ITEMS</div>
+    </div>
+    <h1 class="title">Daily Sector <span class="em">Intelligence</span> Digest</h1>
+    <div class="dateline">
+      <span><b>Thursday, 17 December 2026</b></span>
+      <span>3 critical &middot; 3 watch &middot; 1 fyi</span>
+      <span>4 Act &middot; 1 Prepare &middot; 2 Monitor</span>
+      <span>~5 min read</span>
+    </div>
+  </div>
+</header>
+
+<!-- STICKY NAV -->
+<nav class="nav">
+  <div class="nav-inner" id="navinner">
+    <a href="#grid">Connectivity <span class="ct">1</span></a>
+    <a href="#grid">Security <span class="ct">2</span></a>
+    <a href="#grid">Platform <span class="ct">2</span></a>
+    <a href="#grid">Data Centers <span class="ct">1</span></a>
+    <a href="#grid">AI & Agentic <span class="ct">1</span></a>
+    <span class="nav-sep"></span>
+    <a href="archive.html">Past editions &#8599;</a>
+    <a href="#action" class="reds"><span class="dot"></span> 4 need action</a>
+  </div>
+  <!-- issue #121 &middot; Thursday, 17 December 2026 -->
+</nav>
+
+<div class="wrap">
+
+  <!-- EXECUTIVE BRIEF -->
+  <section class="reveal" style="border-bottom:1px solid var(--line)">
+    <div class="kicker">&#9889; Executive Brief</div>
+    <div class="brief">
+      <p><strong>CISA added 22 exploited flaws to KEV on 16 December, most with a 19 December federal deadline. They include Cisco ASA / FTD (CVE-2026-131524, CVSS 10), FortiWeb, F5 BIG-IP, SAP NetWeaver's SAML signature bypass (CVE-2026-120017, CVSS 10), Veeam Service Provider Console and the IIS2Bleed HTTP.sys flaw (CVE-2026-145705), plus older web-app flaws (Next.js, Argo CD, Grafana, Liferay) that Italy's ACN ties to AI-driven intrusion campaigns.</strong> Almost every entry maps to an AG layer (edge firewalls and WAFs, SAP identity, backup management, the IIS web tier and DevOps tooling), and several were patched weeks or months ago, so the exposure is AG's patch backlog rather than new zero-days; separately, PJM warned it may cut power to data centres around Washington next summer, the heart of the largest US cloud region. Act by Saturday: confirm Cisco, Fortinet, F5 and Zyxel edge devices are on fixed builds, close the SAP NetWeaver November fix and Veeam VSPC 9.3 upgrade, finish IIS2Bleed patching alongside the NemesIIS hunt, and sweep the web and DevOps tier for the listed versions; review Copilot spending policies before usage-based model billing reaches AG tenants.</p>
+    </div>
+  </section>
+
+  <!-- HERO: PATTERN + DIFF -->
+  <section class="hero reveal" style="border-bottom:1px solid var(--line)">
+    <div class="pattern">
+      <div class="kicker">&#9889; Pattern of the Day</div>
+      <div class="ph">The <span class="teeth">patch backlog</span> is now the attack surface.</div>
+      <p>Yesterday's 22 KEV additions are not mostly new bugs. They span 2022 (Zyxel, Apple) to this month (IIS2Bleed), and several had vendor fixes for weeks or months: SAP's SAML bypass since November's patch day, Veeam VSPC since 9.3, Next.js and Argo CD since 2024–25. Italy's ACN links 13 of them to AI-driven intrusion campaigns that sweep for whatever is still unpatched.</p>
+      <p>That changes what 'exposure' means for AG. Automated attackers do not pick the newest flaw; they pick every flaw an estate has not closed, and they test them all at once. The useful question is no longer 'is this new?' but 'how long has the fix been sitting in our queue?' — a metric AG's vulnerability programme should track and report like an SLA.</p>
+      <div class="ag-take">
+        <b>For Group</b>
+        Measure and close patch age, not just CVE count: any fix for a KEV-listed flaw older than 30 days on an internet-facing system should be treated as an open incident. This week that means AG's edge firewalls and WAFs, SAP NetWeaver, Veeam VSPC, IIS hosts and the web / DevOps tier before Saturday's deadline.
+      </div>
+    </div>
+
+    <div class="diff">
+      <h3>&#128260; What&rsquo;s changed since Issue #120</h3>
+      <div class="diff-list">
+        <div class="diff-item">
+          <div class="diff-states"><span class="st old">Exploited (vendor / researchers)</span><span class="arrow">&rarr;</span><span class="st new">KEV-listed, due 19 Dec</span></div>
+          <div class="diff-topic">IIS2Bleed CVE-2026-145705 — added to CISA KEV</div>
+          <div class="diff-detail">Confirms the exploitation reported from Etherscan; ties directly to the NemesIIS key rotation.</div>
+        </div>
+        <div class="diff-item">
+          <div class="diff-states"><span class="st old">Prepare (SAP November Patch Day)</span><span class="arrow">&rarr;</span><span class="st new">Act · KEV</span></div>
+          <div class="diff-topic">SAP NetWeaver CVE-2026-120017 — SAML bypass now confirmed exploited</div>
+          <div class="diff-detail">Fix released in November; KEV deadline 19 Dec.</div>
+        </div>
+        <div class="diff-item">
+          <div class="diff-states"><span class="st old">Carried patch clocks (F5 23 Dec)</span><span class="arrow">&rarr;</span><span class="st new">Act · KEV, due 19 Dec</span></div>
+          <div class="diff-topic">Edge devices — Cisco ASA / FTD, FortiWeb, F5 BIG-IP CVE-2026-41225, Zyxel added to KEV</div>
+          <div class="diff-detail">Adds a second F5 flaw with an earlier deadline than the carried CVE-2026-144435.</div>
+        </div>
+        <div class="diff-item">
+          <div class="diff-states"><span class="st old">not carded</span><span class="arrow">&rarr;</span><span class="st new">NEW · Act</span></div>
+          <div class="diff-topic">NEW Act — Veeam VSPC and web / DevOps flaws (Next.js, Argo CD, Grafana, Liferay, AEM) in KEV</div>
+          <div class="diff-detail">Italy's ACN ties 13 entries to AI-driven campaigns.</div>
+        </div>
+        <div class="diff-item">
+          <div class="diff-states"><span class="st old">not carded</span><span class="arrow">&rarr;</span><span class="st new">NEW · Prepare</span></div>
+          <div class="diff-topic">NEW Prepare — Microsoft usage-based Copilot / Dynamics billing and price changes</div>
+          <div class="diff-detail">Copilot model billing via spending policies from mid-December; Power Apps rise 1 Jan.</div>
+        </div>
+        <div class="diff-item">
+          <div class="diff-states"><span class="st old">not carded</span><span class="arrow">&rarr;</span><span class="st new">NEW · Monitor</span></div>
+          <div class="diff-topic">NEW Monitor — PJM data-centre curtailment warning</div>
+          <div class="diff-detail">Summer 2027 risk for US-East cloud regions.</div>
+        </div>
+        <div class="diff-item">
+          <div class="diff-states"><span class="st old">Carried</span><span class="arrow">&rarr;</span><span class="st new">Held in state (no change)</span></div>
+          <div class="diff-topic">vCenter KEV (due 18 Dec), NetScaler (upgrade due 17 Dec), Oracle CPU, HCP Terraform audit logs (28 Dec), orjson, Azure resilience review</div>
+          <div class="diff-detail">No new evidence; deadlines unchanged.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACTION REQUIRED -->
+  <section id="action" style="border:none;padding-top:34px">
+    <div class="action-band reveal">
+      <div class="kicker">Decisions &amp; Actions</div>
+      <div class="action-head">
+        <h2>Four Act items &mdash; 22 new KEV entries with Saturday deadlines across AG's firewalls, SAP, backup console, IIS tier and web apps</h2>
+        <span class="action-sub">Act items &mdash; assign owner &amp; date</span>
+      </div>
+      <div class="actions">
+        <div class="act">
+          <div class="num">01</div>
+          <div>
+            <span class="domain-tag">Connectivity &amp; Networking</span>
+            <h4>Cisco ASA / FTD (CVSS 10), FortiWeb, F5 BIG-IP and Zyxel firewall flaws join KEV with a 19 December deadline — AG's perimeter devices are on the list</h4>
+            <div class="sug"><b>Action &middot; </b> Inventory ASA / FTD, FortiWeb, BIG-IP and Zyxel builds; apply vendor fixes; restrict management interfaces to an admin network; audit FortiWeb and BIG-IP admin accounts and configs for changes since 1 Dec; rotate credentials where unknown accounts appear.</div>
+            <div class="meta-row"><span>Owner: <b>Network Security / Perimeter + SecOps</b></span><span>By when: <b>19 Dec (KEV); admin-account audit by 19 Dec</b></span></div>
+            <div class="meta-row" style="margin-top:7px"><span>Trigger: <b>CISA KEV addition 16 Dec; most entries due 19 Dec.</b></span></div>
+            <div class="meta-row" style="margin-top:4px"><span>If ignored: <b>Root-level compromise of AG's VPN, firewall and WAF layer, with persistence that outlasts the patch.</b></span></div>
+          </div>
+        </div>
+        <div class="act">
+          <div class="num">02</div>
+          <div>
+            <span class="domain-tag">Security &amp; Operational Resilience</span>
+            <h4>SAP NetWeaver's SAML signature bypass (CVE-2026-120017, CVSS 10) and Veeam Service Provider Console flaws are now confirmed exploited — both fixes are weeks old</h4>
+            <div class="sug"><b>Action &middot; </b> Apply SAP's November fix for CVE-2026-120017 on every SAML-enabled NetWeaver AS ABAP system (or disable SAML logon until patched) and review recent SAML admin logons; upgrade Veeam Service Provider Console to 9.3, restrict it to an admin network and check for unknown accounts and job changes.</div>
+            <div class="meta-row"><span>Owner: <b>SAP Basis / ERP + IAM + Backup &amp; Recovery + SecOps</b></span><span>By when: <b>19 Dec (KEV)</b></span></div>
+            <div class="meta-row" style="margin-top:7px"><span>Trigger: <b>KEV addition 16 Dec for fixes released in November (SAP) and earlier (Veeam).</b></span></div>
+            <div class="meta-row" style="margin-top:4px"><span>If ignored: <b>Admin access to SAP ERP without credentials, and attacker control of the backup console AG relies on for ransomware recovery.</b></span></div>
+          </div>
+        </div>
+        <div class="act">
+          <div class="num">03</div>
+          <div>
+            <span class="domain-tag">Security &amp; Operational Resilience</span>
+            <h4>IIS2Bleed (CVE-2026-145705) is formally in KEV — it leaks the machineKey that NemesIIS webshells need, so patching and the webshell hunt are one job</h4>
+            <div class="sug"><b>Action &middot; </b> Confirm the 8 Dec cumulative update on every IIS host; where it is missing or the OS is Server 2016 or older, disable HTTP/2 and HTTP/3 in HTTP.sys or take the site offline; sequence machineKey rotation after the patch; complete the NemesIIS webshell hunt.</div>
+            <div class="meta-row"><span>Owner: <b>Windows Server + Application Platform / .NET + SecOps</b></span><span>By when: <b>18 Dec (hunt); 19 Dec (KEV)</b></span></div>
+            <div class="meta-row" style="margin-top:7px"><span>Trigger: <b>KEV addition 16 Dec; IIS2Bleed chains with NemesIIS.</b></span></div>
+            <div class="meta-row" style="margin-top:4px"><span>If ignored: <b>Rotated keys leak again, and NemesIIS webshells keep working on AG's web tier.</b></span></div>
+          </div>
+        </div>
+        <div class="act">
+          <div class="num">04</div>
+          <div>
+            <span class="domain-tag">Platform &amp; Cloud Economics</span>
+            <h4>Older web and DevOps flaws — Next.js, Argo CD, Grafana, Liferay, Adobe AEM, Apache — enter KEV, linked by Italy's ACN to AI-driven intrusion campaigns</h4>
+            <div class="sug"><b>Action &middot; </b> Query SBOM / asset inventory and container registries for the listed versions; upgrade, or block the &lt;code&gt;x-middleware-subrequest&lt;/code&gt; header for Next.js and restrict Argo CD and Grafana to internal networks until patched.</div>
+            <div class="meta-row"><span>Owner: <b>Application Platform / DevOps + Product engineering leads + SecOps</b></span><span>By when: <b>19 Dec (KEV)</b></span></div>
+            <div class="meta-row" style="margin-top:7px"><span>Trigger: <b>KEV addition 16 Dec; ACN links to AI-driven campaigns.</b></span></div>
+            <div class="meta-row" style="margin-top:4px"><span>If ignored: <b>Automated compromise of AG web portals and CI/CD tooling through flaws fixed long ago.</b></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FILTER BAR -->
+  <div class="filterbar" id="filterbar">
+    <div class="fgroup" id="domchips">
+      <span class="flabel">Domain</span>
+      <span class="chip dom on" data-dom="all">All</span>
+    </div>
+    <div class="fgroup">
+      <span class="flabel">Severity</span>
+      <span class="chip sev sev-crit on" data-sev="crit"><span class="sw crit"></span>Critical</span>
+      <span class="chip sev sev-watch on" data-sev="watch"><span class="sw watch"></span>Watch</span>
+      <span class="chip sev sev-fyi on" data-sev="fyi"><span class="sw fyi"></span>FYI</span>
+    </div>
+    <label class="toggle"><input type="checkbox" id="actionOnly">Action only</label>
+  </div>
+
+  <div class="ranked-head">
+    <div class="rn">&sect;</div>
+    <div class="ranked-titleblock">
+      <h2>Ranked Intelligence Signals</h2>
+      <div class="dcount"><span class="visc">7</span> of 7 shown &middot; ordered by decision relevance &amp; urgency</div>
+    </div>
+  </div>
+
+  <div class="cards" id="grid"></div>
+  <div class="empty" id="empty">No items match the current filter.</div>
+
+  <!-- RADAR -->
+  <section style="border-bottom:1px solid var(--line)">
+    <div class="kicker">&#128225; Radar &mdash; early &amp; longer-horizon signals</div>
+    <div class="radar-list" id="radar"></div>
+  </section>
+
+  <!-- LEGEND -->
+  <section style="border-bottom:none">
+    <div class="kicker">Severity &amp; Evidence Key</div>
+    <div class="legend">
+      <div class="li"><span class="pip" style="background:var(--red)"></span><span><b>Critical</b>Acts on a deadline or live threat &mdash; decide this cycle.</span></div>
+      <div class="li"><span class="pip" style="background:var(--amber)"></span><span><b>Watch</b>Material shift to factor into a model or roadmap.</span></div>
+      <div class="li"><span class="pip" style="background:var(--slate)"></span><span><b>FYI</b>Context worth knowing; no action implied.</span></div>
+      <div class="li"><span class="tag-fact" style="margin-top:2px">Fact</span><span style="margin-left:2px">Verified from source.</span></div>
+      <div class="li"><span class="tag-inf" style="margin-top:2px">Inference</span><span style="margin-left:2px">Informed reading, not yet confirmed.</span></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="src-line">
+      <strong style="color:var(--navy)">Sources &middot;</strong> CISA KEV alert 16 Dec (22 CVEs) via SecurityOnline and WindowsForum — Cisco ASA / FTD, FortiWeb, F5 BIG-IP, Zyxel, SAP NetWeaver, Veeam VSPC, Windows HTTP.sys, Next.js, Argo CD, Grafana, Liferay, Adobe AEM, Apache, ADOdb · SAP November 2026 Patch Day · Veeam KB4893 · Orca Security — IIS2Bleed chain · MetrixData 360 — Microsoft licensing changes, December 2026 · AP via WCVB — PJM data-centre curtailment · Colorado Public Radio — Xcel large-load tariff · TechCrunch via AI Weekly — Allstate SEC filing, Cloudflare compute deal · Techzine / WindowsForum — Azure YG6T-SK8 PIR status · BigGo / 36Kr — Google Gemini Agent GA · Habertürk — Turkcell and Türk Telekom data centres.
+    </div>
+    <div class="method">
+      <strong style="color:var(--navy)">Methodology &middot;</strong> Issue #121 (Thursday, 17 December 2026) follows Issue #120 (Wednesday, 16 December 2026, which ran late). The window covers 15–17 December. <strong>Seven primary items</strong> (two Security, two Platform, one Networking, one Data Centres, one AI) and five Radar signals. Nothing in data sovereignty, regulation or the Turkish IT sector cleared the 24–48h bar (KVKK, BTK, Resmî Gazete and EU AI Act scans found nothing new), so the edition stays below the 8–12 band. The CISA KEV alert page could not be fetched; the CVE list and 19 Dec deadline come from two secondary sources that agree on all 22 entries but not on every due date. The FortiWeb backdoor claim, Azure price rise and Allstate details are single-source or secondary and are labelled. Carried items without new evidence are held in state. Fact / Inference are labelled on each item.
+    </div>
+    <div class="colophon"><span class="mark">&#9648;</span> Group &middot; Technology Architecture &middot; Daily Sector Intelligence Digest &middot; Issue #121</div>
+  </footer>
+
+
+</div>
+
+<script>
+const DOMAINS = [
+  {id:"platform",  num:"1", title:"Platform & Cloud Economics",        label:"Platform"},
+  {id:"ai",        num:"2", title:"AI & Agentic Systems",              label:"AI & Agentic"},
+  {id:"sovereign", num:"3", title:"Data Sovereignty & Sovereign AI",   label:"Sovereignty"},
+  {id:"gov",       num:"4", title:"Regulation & Compliance",           label:"Regulation"},
+  {id:"sec",       num:"5", title:"Security & Operational Resilience",  label:"Security"},
+  {id:"dc",        num:"6", title:"Infrastructure & Data Centers",      label:"Data Centers"},
+  {id:"net",       num:"7", title:"Connectivity & Networking",         label:"Connectivity"},
+  {id:"tr",        num:"8", title:"Turkish IT Sector",                  label:"Turkish IT"},
+  {id:"tech",      num:"9", title:"Technology & Sector Shifts",         label:"Tech & Sector"},
+];
+const DOMMAP = Object.fromEntries(DOMAINS.map(d=>[d.id,d]));
+const STATUSLABEL = {act:"Act", prepare:"Prepare", monitor:"Monitor"};
+
+// Ranked by decision relevance & urgency
+const ITEMS = [
+  {dom:"net",sev:"crit",status:"act",action:true,
+   title:"Cisco ASA / FTD (CVSS 10), FortiWeb, F5 BIG-IP and Zyxel firewall flaws join KEV with a 19 December deadline — AG's perimeter devices are on the list",
+   src:"CISA KEV alert (16 Dec) via SecurityOnline / WindowsForum",
+   url:"https://securityonline.info/cisa-kev-catalog-22-exploited-flaws-cisco-sap-fortiweb/",
+   why:"<span class='tag-fact'>Fact</span> CISA's 16 December KEV update lists <b>Cisco Secure Firewall ASA / FTD CVE-2026-131524</b> (heap overflow, CVSS 10, root code execution per SecurityOnline), <b>FortiWeb CVE-2026-142383</b> (path traversal to admin, CVSS 9.8), <b>F5 BIG-IP CVE-2026-41225</b> (incorrect use of privileged APIs) and <b>Zyxel CVE-2022-0342</b> (authentication bypass, 9.8). Trackers put most of the 22 entries on a <b>19 December</b> federal deadline. WindowsForum reports FortiWeb attackers planting backdoor admin accounts that survive patching (single-source; not verified). The CISA page itself could not be fetched, so CVE-to-date mapping comes from secondary sources. <span class='tag-inf'>Inference</span> AG runs Cisco, Fortinet and F5 at the edge (already carried in state for F5 CVE-2026-144435, due 23 Dec); a patched FortiWeb may still hold attacker accounts. <b>Decision:</b> treat edge-device patching as due Saturday and audit admin accounts on WAFs.",
+   trig:"Any AG ASA / FTD, FortiWeb, BIG-IP or Zyxel device on an affected build after 19 Dec, or an unknown admin account on a WAF → incident."},
+
+  {dom:"sec",sev:"crit",status:"act",action:true,
+   title:"SAP NetWeaver's SAML signature bypass (CVE-2026-120017, CVSS 10) and Veeam Service Provider Console flaws are now confirmed exploited — both fixes are weeks old",
+   src:"CISA KEV (16 Dec) / SAP November 2026 Patch Day / Veeam KB4893",
+   url:"https://www.veeam.com/kb4893",
+   why:"<span class='tag-fact'>Fact</span> KEV now lists <b>SAP NetWeaver AS ABAP CVE-2026-120017</b> — SAML assertions accepted without a valid signature, letting an attacker log in as any user including admins (CVSS 10). SAP fixed it on its <b>November 2026 Patch Day</b>, which AG holds in state as Prepare. It also lists <b>Veeam Service Provider Console CVE-2026-58073</b> (authentication bypass, 9.5) and <b>CVE-2026-58072</b> (path traversal), fixed in <b>VSPC 9.3</b> (KB4893) and reported exploited since early December. <span class='tag-inf'>Inference</span> SAP identity and backup management are both 'crown-jewel' planes: one gives ERP admin, the other reaches the backups AG would need after ransomware. <b>Decision:</b> move the SAP November patch from Prepare to emergency for SAML-enabled systems, and upgrade any VSPC now.",
+   trig:"An AG ABAP system with SAML enabled still unpatched after 19 Dec, unexpected SAML logons, or VSPC below 9.3 → incident."},
+
+  {dom:"sec",sev:"crit",status:"act",action:true,
+   title:"IIS2Bleed (CVE-2026-145705) is formally in KEV — it leaks the machineKey that NemesIIS webshells need, so patching and the webshell hunt are one job",
+   src:"CISA KEV (16 Dec) via WindowsForum / Orca Security / Microsoft December updates",
+   url:"https://windowsforum.com/news/cisa-adds-iis2bleed-and-21-other-exploited-flaws-to-kev-patch-windows-servers.457275/",
+   why:"<span class='tag-fact'>Fact</span> CISA added <b>Windows HTTP.sys CVE-2026-145705</b> ('IIS2Bleed', out-of-bounds read over HTTP/2 or HTTP/3, unauthenticated) to KEV on 16 Dec, superseding earlier 'not exploited' guidance. Microsoft fixed it in the <b>8 Dec</b> updates (KB5134635 Server 2025, KB5133464 Server 2022, KB5134640 Server 2019, per third-party summaries); Server 2016 and older are not listed. Orca shows a chain from the leaked web.config secrets to RCE. NemesIIS (CVE-2026-142748) has been in KEV since 9 Dec. <span class='tag-inf'>Inference</span> An IIS host missing the December update can leak the very keys AG is rotating for NemesIIS, undoing the rotation. <b>Decision:</b> rotate keys only after IIS2Bleed is patched (or HTTP/2 and HTTP/3 are disabled), and finish both by the 18 Dec hunt deadline.",
+   trig:"An AG IIS host without the 8 Dec update, a Server 2016-or-older IIS host on the internet, or HTTP.sys exploit traffic in logs → incident."},
+
+  {dom:"platform",sev:"watch",status:"act",action:true,
+   title:"Older web and DevOps flaws — Next.js, Argo CD, Grafana, Liferay, Adobe AEM, Apache — enter KEV, linked by Italy's ACN to AI-driven intrusion campaigns",
+   src:"CISA KEV (16 Dec) via SecurityOnline / Italian ACN report",
+   url:"https://securityonline.info/cisa-kev-catalog-22-exploited-flaws-cisco-sap-fortiweb/",
+   why:"<span class='tag-fact'>Fact</span> The same KEV batch adds <b>Next.js CVE-2025-29927</b> (middleware authorisation bypass, EPSS 99%), <b>Argo CD CVE-2024-37152</b>, <b>Grafana CVE-2025-4123</b>, three <b>Liferay</b> flaws, <b>Adobe AEM CVE-2025-54249</b> (SSRF), <b>Apache HTTP Server CVE-2024-38474</b>, <b>Tomcat CVE-2023-45648</b> and <b>ADOdb CVE-2025-46337</b> (SQL injection, CVSS 10). SecurityOnline says Italy's ACN ties 13 entries to AI-driven intrusion campaigns. All have had fixes for months. <span class='tag-inf'>Inference</span> These sit in AG's developer platforms, portals and observability stack, which are often patched outside the server cycle and owned by product teams. <b>Decision:</b> run a version sweep across these products and fix or shield by Saturday.",
+   trig:"An internet-facing AG Next.js, Argo CD, Grafana, Liferay or AEM instance on a listed version after 19 Dec → incident."},
+
+  {dom:"platform",sev:"watch",status:"prepare",action:false,
+   title:"Microsoft shifts Copilot and Dynamics 365 agents to usage-based credits, raises Power Apps Premium on 1 January, and is reported to raise Azure prices in seven regions from 1 February",
+   src:"MetrixData 360 licensing digest (14 Dec) / Microsoft announcements",
+   url:"https://metrixdata360.com/top-takes/microsoft-licensing-changes-december-2026/",
+   why:"<span class='tag-fact'>Fact</span> From mid-December, M365 Copilot users who hit model limits can keep their chosen model by spending Copilot Credits, if the tenant's spending policy includes 'Models with usage-based billing'; policies set to <b>auto-apply new services</b> pick this up automatically. Dynamics 365 agents move to usage-scaled credits from <b>4 Jan 2027</b> (MCP tool calls 0.1 credits each). Power Apps Premium rises from $20 to $22 per user from <b>1 Jan 2027</b>. <span class='tag-inf'>Inference</span> The reported 8–17% Azure VM and storage increase in seven regions from 1 Feb 2027 comes from a licensing consultancy and is not yet confirmed by Microsoft. Usage-based agent billing makes AG's Copilot and Dynamics costs depend on tenant settings, not seat counts. <b>Decision:</b> review spending policies before the defaults change AG's bill.",
+   trig:"Microsoft confirming the Azure regional price rise, or Copilot credit consumption appearing on AG invoices → Act."},
+
+  {dom:"dc",sev:"watch",status:"monitor",action:false,
+   title:"PJM says it may have to cut power to data centres around Washington next summer to avoid rolling outages, as 13 states file a FERC complaint",
+   src:"AP via WCVB (16 Dec) / Colorado Public Radio",
+   url:"https://www.wcvb.com/article/mid-atlantic-grid-data-center-demand-outages/74725862",
+   why:"<span class='tag-fact'>Fact</span> PJM, the largest US grid operator, said on 16 Dec it may direct utilities to cut supply to <b>data centres</b> on a rotating basis on the hottest days of summer 2027 to avoid rolling outages in Maryland, northern Virginia and Washington; it would first buy emergency power and seek voluntary cuts, and has temporary DOE authority to take data centres off the grid. Thirteen states and DC filed a FERC complaint the same day seeking to overhaul PJM governance. Separately, Colorado regulators nearly doubled Xcel's proposed data-centre tariff, with 15-year minimum contracts, effective 8 Jan. <span class='tag-inf'>Inference</span> Northern Virginia hosts the largest hyperscaler regions (for example AWS us-east-1 and Azure East US); curtailment would test provider failover rather than AG's own sites. <b>Decision:</b> none yet; note US-East dependencies in resilience planning.",
+   trig:"PJM or a hyperscaler confirming curtailment plans affecting US-East regions, or EU / Turkish grid operators adopting similar rules → Prepare."},
+
+  {dom:"ai",sev:"fyi",status:"monitor",action:false,
+   title:"Allstate tells the SEC its Thanksgiving outage was caused by AI-driven attacks — an early public filing that attributes a business outage to agentic attackers",
+   src:"TechCrunch via AI Weekly (16 Dec) / Allstate SEC filing (15 Dec)",
+   url:"https://aiweekly.co/ai-news-today/edition/2026-12-16",
+   why:"<span class='tag-fact'>Fact</span> Allstate's 15 Dec SEC filing says suspicious activity began on 18 Nov and that AI-driven attacks took applications offline and cut agents off from customer accounts over Thanksgiving (as summarised by TechCrunch; the filing itself was not read). It follows this week's NetScaler exploitation by a suspected AI agent and ACN's report on AI-driven campaigns. <span class='tag-inf'>Inference</span> Disclosure language is starting to name AI attackers, which will shape regulator and board questions on AG's own incident reporting. <b>Decision:</b> none; brief the CISO on how AG would classify an AI-driven attack in NIS2 / SPK reporting.",
+   trig:"A regulator or ENISA issuing guidance on reporting AI-driven attacks → Prepare."}
+];
+
+const RADAR = [
+  {dom:"platform", title:"Microsoft's preliminary Azure Storage review (YG6T-SK8) is due about now and still not found",
+   body:"Microsoft pledged a preliminary review within 72 hours of mitigation, around 17 Dec. It should confirm whether a deployment caused the Host Agent memory corruption, the key input to AG's Azure resilience review (due 18 Dec).",
+   trig:"Preliminary PIR published → platform card."},
+  {dom:"ai", title:"Google's Gemini Agent is generally available, with Claude Opus / Sonnet 5.5 inside its boundary and OpenAI models due in preview",
+   body:"GA was announced 9–10 Dec; team 'Minis' sub-agents with their own mailboxes are in preview. A multi-model agent platform from a hyperscaler shifts the build-versus-buy question for AG's agent roadmap.",
+   trig:"OpenAI models confirmed in preview, or AG agent-platform RFP → ai card."},
+  {dom:"sovereign", title:"Microsoft opens a free in-country data-storage choice for M365 tenants in the UK, Canada, India and Japan",
+   body:"Choices made from 16 Dec take effect 9 Mar 2027 (per MetrixData). It is not offered for Türkiye; watch for expansion to new countries.",
+   trig:"Türkiye or more EU countries added → sovereign card."},
+  {dom:"dc", title:"Cloudflare signs an $8.6B, seven-year CPU compute deal with an unnamed US AI lab",
+   body:"Reported 15 Dec. Edge providers are selling capacity to AI labs, a possible pressure on CDN and Workers capacity and pricing.",
+   trig:"Cloudflare pricing or capacity changes for enterprise plans → net card."},
+  {dom:"tr", title:"Turkcell's $3B data-centre build was targeted to finish rough construction in December",
+   body:"Turkcell had 54 MW in service and expects a hyperscaler region in Türkiye in the second half of 2028 (Habertürk, 11 Nov); Türk Telekom plans a fourth Istanbul site in early 2027. No completion news yet.",
+   trig:"Completion announcement or hyperscaler-region confirmation → tr card."}
+];
+
+const SEVLABEL = {crit:"Critical",watch:"Watch",fyi:"FYI"};
+
+function govWhy(){
+  return `<div class="why">
+    <span class="wl">Why it matters for Group</span>
+    <span class="tag-fact">Fact</span> The Art. 50(2) obligation to add machine-readable marking to the output of generative-AI systems placed on the market before 2 August 2026 <b>went live on 2 December 2026</b> and remains in force. A new <b>Article 5 prohibition</b> on AI generating non-consensual intimate imagery or CSAM also applies from 2 Dec 2026. The next dated clock is watermark-detection interoperability on 2 Feb 2027.
+    <table class="compliance">
+      <tr><th>Obligation</th><th>Date</th><th>Status for AG</th></tr>
+      <tr><td>Art. 50(2) marking — pre-existing generative AI</td><td>2 Dec 2026</td><td><span class="badge b-live">In force</span></td></tr>
+      <tr><td>Art. 5 — non-consensual intimate imagery / CSAM ban</td><td>2 Dec 2026</td><td><span class="badge b-live">In force</span></td></tr>
+      <tr><td>Watermark-detection interoperability</td><td>2 Feb 2027</td><td><span class="badge b-new">Upcoming</span></td></tr>
+    </table>
+    <b>Decision:</b> confirm machine-readable marking is live on customer-facing AI-generated content and that no generative service can produce Art. 5-prohibited content.
+    <div class="trig"><b>Next trigger ·</b> A first Art. 50 enforcement action, or further Commission guidance on acceptable marking formats.</div>
+  </div>`;
+}
+
+function cardHTML(it){
+  const d = DOMMAP[it.dom] || {label:it.dom};
+  const why = it.gov ? govWhy() : `<div class="why"><span class="wl">Why it matters for Group</span>${it.why}${it.trig?`<div class="trig"><b>Next trigger ·</b> ${it.trig}</div>`:""}</div>`;
+  return `<div class="card ${it.sev} ${it.full?'full':''}" data-dom="${it.dom}" data-sev="${it.sev}" data-action="${it.action?1:0}">
+    <div class="toprow">
+      <span class="sevtag"><span class="pip"></span>${SEVLABEL[it.sev]}</span>
+      <span style="display:flex;gap:6px;align-items:center">
+        <span class="statustag ${it.status}">${STATUSLABEL[it.status]}</span>
+        <span class="domlabel">${d.label}</span>
+      </span>
+    </div>
+    <h3>${it.title}</h3>
+    <div class="src"><a href="${it.url}" target="_blank" rel="noopener">${it.src} ↗</a></div>
+    ${why}
+  </div>`;
+}
+
+function render(){
+  document.getElementById('grid').innerHTML = ITEMS.map(cardHTML).join('');
+  document.getElementById('radar').innerHTML = RADAR.map(r=>{
+    const d = DOMMAP[r.dom] || {label:r.dom};
+    return `<div class="radar-item">
+      <div class="rtop"><span class="rdom">${d.label}</span></div>
+      <h4>${r.title}</h4>
+      <p>${r.body}</p>
+      <div class="trig"><b>Next trigger ·</b> ${r.trig}</div>
+    </div>`;
+  }).join('');
+  buildDomChips();
+  applyFilters();
+}
+
+// build domain filter chips only for domains present in ITEMS (hide zero-item filters)
+function buildDomChips(){
+  const present = [...new Set(ITEMS.map(i=>i.dom))];
+  const ordered = DOMAINS.filter(d=>present.includes(d.id));
+  const host = document.getElementById('domchips');
+  ordered.forEach(d=>{
+    const n = ITEMS.filter(i=>i.dom===d.id).length;
+    const c = document.createElement('span');
+    c.className = 'chip dom'; c.dataset.dom = d.id;
+    c.innerHTML = `${d.label} <span style="opacity:.6">${n}</span>`;
+    host.appendChild(c);
+  });
+  host.querySelectorAll('.chip.dom').forEach(ch=>{
+    ch.addEventListener('click',()=>{
+      host.querySelectorAll('.chip.dom').forEach(x=>x.classList.remove('on'));
+      ch.classList.add('on'); state.dom = ch.dataset.dom; applyFilters();
+    });
+  });
+}
+
+const state = {dom:"all", sev:new Set(["crit","watch","fyi"]), actionOnly:false};
+
+function applyFilters(){
+  let shown=0;
+  document.querySelectorAll('#grid .card').forEach(c=>{
+    const okDom = state.dom==="all" || c.dataset.dom===state.dom;
+    const okSev = state.sev.has(c.dataset.sev);
+    const okAct = !state.actionOnly || c.dataset.action==="1";
+    const vis = okDom && okSev && okAct;
+    c.style.display = vis?'':'none';
+    if(vis) shown++;
+  });
+  const v = document.querySelector('.visc'); if(v) v.textContent = shown;
+  document.getElementById('empty').style.display = shown?'none':'block';
+}
+
+document.querySelectorAll('.chip.sev').forEach(ch=>{
+  ch.addEventListener('click',()=>{
+    const s = ch.dataset.sev;
+    if(state.sev.has(s)){state.sev.delete(s);ch.classList.remove('on');}
+    else{state.sev.add(s);ch.classList.add('on');}
+    applyFilters();
+  });
+});
+document.getElementById('actionOnly').addEventListener('change',e=>{
+  state.actionOnly = e.target.checked; applyFilters();
+});
+
+render();
+
+window.addEventListener('load',()=>{
+  document.querySelectorAll('.card').forEach((c,i)=>{
+    c.style.animation='rise .5s cubic-bezier(.2,.7,.2,1) forwards';
+    c.style.animationDelay=(Math.min(i,12)*0.045)+'s';
+    c.style.opacity=0;
+  });
+});
+</script>
+</body>
+</html>
