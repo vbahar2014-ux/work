@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Daily Sector Intelligence Digest — Thursday, 17 December 2026 · Issue #121</title>
+<title>Daily Sector Intelligence Digest — Friday, 18 December 2026 · Issue #122</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Hanken+Grotesk:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -245,14 +245,14 @@
   <div class="wrap">
     <div class="brandline">
       <div class="brand"><span class="mark">&#9648;</span> <span class="co">Group</span> &middot; Technology Architecture</div>
-      <div class="issue">ISSUE #121 &middot; 5 DOMAINS &middot; 7 ITEMS</div>
+      <div class="issue">ISSUE #122 &middot; 4 DOMAINS &middot; 5 ITEMS</div>
     </div>
     <h1 class="title">Daily Sector <span class="em">Intelligence</span> Digest</h1>
     <div class="dateline">
-      <span><b>Thursday, 17 December 2026</b></span>
-      <span>3 critical &middot; 3 watch &middot; 1 fyi</span>
-      <span>4 Act &middot; 1 Prepare &middot; 2 Monitor</span>
-      <span>~5 min read</span>
+      <span><b>Friday, 18 December 2026</b></span>
+      <span>4 critical &middot; 1 watch &middot; 0 fyi</span>
+      <span>4 Act &middot; 1 Prepare &middot; 0 Monitor</span>
+      <span>~4 min read</span>
     </div>
   </div>
 </header>
@@ -260,16 +260,15 @@
 <!-- STICKY NAV -->
 <nav class="nav">
   <div class="nav-inner" id="navinner">
+    <a href="#grid">Platform <span class="ct">1</span></a>
     <a href="#grid">Connectivity <span class="ct">1</span></a>
     <a href="#grid">Security <span class="ct">2</span></a>
-    <a href="#grid">Platform <span class="ct">2</span></a>
-    <a href="#grid">Data Centers <span class="ct">1</span></a>
     <a href="#grid">AI & Agentic <span class="ct">1</span></a>
     <span class="nav-sep"></span>
     <a href="archive.html">Past editions &#8599;</a>
     <a href="#action" class="reds"><span class="dot"></span> 4 need action</a>
   </div>
-  <!-- issue #121 &middot; Thursday, 17 December 2026 -->
+  <!-- issue #122 &middot; Friday, 18 December 2026 -->
 </nav>
 
 <div class="wrap">
@@ -278,7 +277,7 @@
   <section class="reveal" style="border-bottom:1px solid var(--line)">
     <div class="kicker">&#9889; Executive Brief</div>
     <div class="brief">
-      <p><strong>CISA added 22 exploited flaws to KEV on 16 December, most with a 19 December federal deadline. They include Cisco ASA / FTD (CVE-2026-131524, CVSS 10), FortiWeb, F5 BIG-IP, SAP NetWeaver's SAML signature bypass (CVE-2026-120017, CVSS 10), Veeam Service Provider Console and the IIS2Bleed HTTP.sys flaw (CVE-2026-145705), plus older web-app flaws (Next.js, Argo CD, Grafana, Liferay) that Italy's ACN ties to AI-driven intrusion campaigns.</strong> Almost every entry maps to an AG layer (edge firewalls and WAFs, SAP identity, backup management, the IIS web tier and DevOps tooling), and several were patched weeks or months ago, so the exposure is AG's patch backlog rather than new zero-days; separately, PJM warned it may cut power to data centres around Washington next summer, the heart of the largest US cloud region. Act by Saturday: confirm Cisco, Fortinet, F5 and Zyxel edge devices are on fixed builds, close the SAP NetWeaver November fix and Veeam VSPC 9.3 upgrade, finish IIS2Bleed patching alongside the NemesIIS hunt, and sweep the web and DevOps tier for the listed versions; review Copilot spending policies before usage-based model billing reaches AG tenants.</p>
+      <p><strong>Microsoft's preliminary review of the 13–14 December Azure Storage outage says its own authorised security scan tripped a latent Host Agent bug, hitting 26 services, and the permanent fix will not finish deploying until April 2027; Microsoft 365 then had a fourth sign-in disruption in six days on 17 December, centred on Europe (MO1596765).</strong> Cisco's 16 December advisory shows the September ASA / FTD builds do not fix four further SSL VPN flaws, CISA added Barracuda ESG, Ping Identity PingAM and Drupal core to KEV with a 20 December deadline, and Wiz showed AI agents turning a NemesIIS PoC into 570 compromised IIS servers within an hour — all layers AG runs. Today: close the Azure resilience review with the PIR's April 2027 residual risk in it, finish the NemesIIS hunt with Wiz's artefacts and instance-role rotation, and move Cisco to the December builds; by Sunday, patch or isolate Barracuda ESG, PingAM and Drupal JSON:API. The edition is short (five items) because nothing in regulation, sovereignty or the Turkish market cleared the 48-hour bar.</p>
     </div>
   </section>
 
@@ -286,51 +285,51 @@
   <section class="hero reveal" style="border-bottom:1px solid var(--line)">
     <div class="pattern">
       <div class="kicker">&#9889; Pattern of the Day</div>
-      <div class="ph">The <span class="teeth">patch backlog</span> is now the attack surface.</div>
-      <p>Yesterday's 22 KEV additions are not mostly new bugs. They span 2022 (Zyxel, Apple) to this month (IIS2Bleed), and several had vendor fixes for weeks or months: SAP's SAML bypass since November's patch day, Veeam VSPC since 9.3, Next.js and Argo CD since 2024–25. Italy's ACN links 13 of them to AI-driven intrusion campaigns that sweep for whatever is still unpatched.</p>
-      <p>That changes what 'exposure' means for AG. Automated attackers do not pick the newest flaw; they pick every flaw an estate has not closed, and they test them all at once. The useful question is no longer 'is this new?' but 'how long has the fix been sitting in our queue?' — a metric AG's vulnerability programme should track and report like an SLA.</p>
+      <div class="ph">A fix is a <span class="teeth">process</span>, not a date.</div>
+      <p>Three of today's items share one shape: the remediation exists on paper but not yet in the estate. Microsoft has a permanent Host Agent fix but needs until April 2027 to roll it out safely; Cisco shipped 'fixed' ASA / FTD builds in September that turn out not to cover the December flaws; FortiWeb patches close the hole but leave the attacker's admin accounts in place.</p>
+      <p>For AG, a vendor's 'fixed in' line should start a tracked process — deploy, verify, hunt for persistence, and carry the residual risk until the fix is everywhere — rather than close a ticket. That applies equally to suppliers' fleets (Azure) and to AG's own (firewalls, WAFs, IIS).</p>
       <div class="ag-take">
         <b>For Group</b>
-        Measure and close patch age, not just CVE count: any fix for a KEV-listed flaw older than 30 days on an internet-facing system should be treated as an open incident. This week that means AG's edge firewalls and WAFs, SAP NetWeaver, Veeam VSPC, IIS hosts and the web / DevOps tier before Saturday's deadline.
+        Track remediation to verified completion, not to release: record residual-risk windows from vendor PIRs (Azure to April 2027), re-check 'fixed' builds against new advisories (Cisco), and pair every edge patch with a persistence hunt (FortiWeb accounts, NemesIIS artefacts).
       </div>
     </div>
 
     <div class="diff">
-      <h3>&#128260; What&rsquo;s changed since Issue #120</h3>
+      <h3>&#128260; What&rsquo;s changed since Issue #121</h3>
       <div class="diff-list">
         <div class="diff-item">
-          <div class="diff-states"><span class="st old">Exploited (vendor / researchers)</span><span class="arrow">&rarr;</span><span class="st new">KEV-listed, due 19 Dec</span></div>
-          <div class="diff-topic">IIS2Bleed CVE-2026-145705 — added to CISA KEV</div>
-          <div class="diff-detail">Confirms the exploitation reported from Etherscan; ties directly to the NemesIIS key rotation.</div>
+          <div class="diff-states"><span class="st old">Preliminary PIR pending</span><span class="arrow">&rarr;</span><span class="st new">Published; permanent fix April 2027</span></div>
+          <div class="diff-topic">Azure Storage YG6T-SK8 — root cause and fix date</div>
+          <div class="diff-detail">Microsoft's own security scan triggered a latent Host Agent bug; fourth M365 disruption on 17 Dec (MO1596765).</div>
         </div>
         <div class="diff-item">
-          <div class="diff-states"><span class="st old">Prepare (SAP November Patch Day)</span><span class="arrow">&rarr;</span><span class="st new">Act · KEV</span></div>
-          <div class="diff-topic">SAP NetWeaver CVE-2026-120017 — SAML bypass now confirmed exploited</div>
-          <div class="diff-detail">Fix released in November; KEV deadline 19 Dec.</div>
+          <div class="diff-states"><span class="st old">Act · 'apply fixed builds'</span><span class="arrow">&rarr;</span><span class="st new">Act · September builds insufficient</span></div>
+          <div class="diff-topic">Cisco ASA / FTD — four more SSL VPN CVEs need the December builds</div>
+          <div class="diff-detail">Re-baseline any ASA / FTD patched in September.</div>
         </div>
         <div class="diff-item">
-          <div class="diff-states"><span class="st old">Carried patch clocks (F5 23 Dec)</span><span class="arrow">&rarr;</span><span class="st new">Act · KEV, due 19 Dec</span></div>
-          <div class="diff-topic">Edge devices — Cisco ASA / FTD, FortiWeb, F5 BIG-IP CVE-2026-41225, Zyxel added to KEV</div>
-          <div class="diff-detail">Adds a second F5 flaw with an earlier deadline than the carried CVE-2026-144435.</div>
+          <div class="diff-states"><span class="st old">FortiWeb backdoors (single source)</span><span class="arrow">&rarr;</span><span class="st new">Confirmed with IOCs</span></div>
+          <div class="diff-topic">FortiWeb CVE-2026-142383 — admin accounts survive patching</div>
+          <div class="diff-detail">Account names and IP indicators published; PoC ~13 Dec.</div>
         </div>
         <div class="diff-item">
-          <div class="diff-states"><span class="st old">not carded</span><span class="arrow">&rarr;</span><span class="st new">NEW · Act</span></div>
-          <div class="diff-topic">NEW Act — Veeam VSPC and web / DevOps flaws (Next.js, Argo CD, Grafana, Liferay, AEM) in KEV</div>
-          <div class="diff-detail">Italy's ACN ties 13 entries to AI-driven campaigns.</div>
+          <div class="diff-states"><span class="st old">not carded</span><span class="arrow">&rarr;</span><span class="st new">NEW · Act · KEV due 20 Dec</span></div>
+          <div class="diff-topic">NEW Act — Barracuda ESG, PingAM, Drupal core JSON:API</div>
+          <div class="diff-detail">Barracuda flagged for forensic triage.</div>
+        </div>
+        <div class="diff-item">
+          <div class="diff-states"><span class="st old">Act · hunt due 18 Dec</span><span class="arrow">&rarr;</span><span class="st new">Act · close-out today, scope widened</span></div>
+          <div class="diff-topic">NemesIIS — Wiz artefacts and cloud instance-role rotation added</div>
+          <div class="diff-detail">DOJ and French Treasury breaches confirmed.</div>
         </div>
         <div class="diff-item">
           <div class="diff-states"><span class="st old">not carded</span><span class="arrow">&rarr;</span><span class="st new">NEW · Prepare</span></div>
-          <div class="diff-topic">NEW Prepare — Microsoft usage-based Copilot / Dynamics billing and price changes</div>
-          <div class="diff-detail">Copilot model billing via spending policies from mid-December; Power Apps rise 1 Jan.</div>
-        </div>
-        <div class="diff-item">
-          <div class="diff-states"><span class="st old">not carded</span><span class="arrow">&rarr;</span><span class="st new">NEW · Monitor</span></div>
-          <div class="diff-topic">NEW Monitor — PJM data-centre curtailment warning</div>
-          <div class="diff-detail">Summer 2027 risk for US-East cloud regions.</div>
+          <div class="diff-topic">NEW Prepare — agent-skill rotsquatting and approval-off sessions</div>
+          <div class="diff-detail">Bloom disclosure 17 Dec.</div>
         </div>
         <div class="diff-item">
           <div class="diff-states"><span class="st old">Carried</span><span class="arrow">&rarr;</span><span class="st new">Held in state (no change)</span></div>
-          <div class="diff-topic">vCenter KEV (due 18 Dec), NetScaler (upgrade due 17 Dec), Oracle CPU, HCP Terraform audit logs (28 Dec), orjson, Azure resilience review</div>
+          <div class="diff-topic">vCenter (KEV due today), SAP / Veeam / web-tier KEV (19 Dec), Oracle CPU, HCP Terraform audit logs (28 Dec), Microsoft billing, PJM</div>
           <div class="diff-detail">No new evidence; deadlines unchanged.</div>
         </div>
       </div>
@@ -342,52 +341,52 @@
     <div class="action-band reveal">
       <div class="kicker">Decisions &amp; Actions</div>
       <div class="action-head">
-        <h2>Four Act items &mdash; 22 new KEV entries with Saturday deadlines across AG's firewalls, SAP, backup console, IIS tier and web apps</h2>
+        <h2>Four Act items &mdash; Azure's root cause stays in the fleet until April, Cisco's September builds are not enough, three more KEV entries, and the NemesIIS hunt closes today</h2>
         <span class="action-sub">Act items &mdash; assign owner &amp; date</span>
       </div>
       <div class="actions">
         <div class="act">
           <div class="num">01</div>
           <div>
-            <span class="domain-tag">Connectivity &amp; Networking</span>
-            <h4>Cisco ASA / FTD (CVSS 10), FortiWeb, F5 BIG-IP and Zyxel firewall flaws join KEV with a 19 December deadline — AG's perimeter devices are on the list</h4>
-            <div class="sug"><b>Action &middot; </b> Inventory ASA / FTD, FortiWeb, BIG-IP and Zyxel builds; apply vendor fixes; restrict management interfaces to an admin network; audit FortiWeb and BIG-IP admin accounts and configs for changes since 1 Dec; rotate credentials where unknown accounts appear.</div>
-            <div class="meta-row"><span>Owner: <b>Network Security / Perimeter + SecOps</b></span><span>By when: <b>19 Dec (KEV); admin-account audit by 19 Dec</b></span></div>
-            <div class="meta-row" style="margin-top:7px"><span>Trigger: <b>CISA KEV addition 16 Dec; most entries due 19 Dec.</b></span></div>
-            <div class="meta-row" style="margin-top:4px"><span>If ignored: <b>Root-level compromise of AG's VPN, firewall and WAF layer, with persistence that outlasts the patch.</b></span></div>
+            <span class="domain-tag">Platform &amp; Cloud Economics</span>
+            <h4>Azure's preliminary review: Microsoft's own security scan tripped a latent Host Agent bug across 26 services — and the permanent fix won't finish deploying until April 2027</h4>
+            <div class="sug"><b>Action &middot; </b> Close the Azure resilience review with the PIR: list AG workloads that failed or degraded on 13–14 Dec and 17 Dec, add 'Azure-wide storage outage' as a scenario until April 2027, and decide for tier-1 services whether to add cross-region or cross-cloud failover; log M365 impact from MO1596765 for the service-credit claim.</div>
+            <div class="meta-row"><span>Owner: <b>Cloud Platform + M365 / Identity + BCM / Resilience</b></span><span>By when: <b>Review 18 Dec; tier-1 failover decisions by 15 Jan 2027</b></span></div>
+            <div class="meta-row" style="margin-top:7px"><span>Trigger: <b>Preliminary PIR YG6T-SK8 (~17 Dec): permanent fix by April 2027; fourth M365 disruption on 17 Dec.</b></span></div>
+            <div class="meta-row" style="margin-top:4px"><span>If ignored: <b>AG keeps assuming region pairs protect it while the same latent bug can take storage down across regions again.</b></span></div>
           </div>
         </div>
         <div class="act">
           <div class="num">02</div>
           <div>
-            <span class="domain-tag">Security &amp; Operational Resilience</span>
-            <h4>SAP NetWeaver's SAML signature bypass (CVE-2026-120017, CVSS 10) and Veeam Service Provider Console flaws are now confirmed exploited — both fixes are weeks old</h4>
-            <div class="sug"><b>Action &middot; </b> Apply SAP's November fix for CVE-2026-120017 on every SAML-enabled NetWeaver AS ABAP system (or disable SAML logon until patched) and review recent SAML admin logons; upgrade Veeam Service Provider Console to 9.3, restrict it to an admin network and check for unknown accounts and job changes.</div>
-            <div class="meta-row"><span>Owner: <b>SAP Basis / ERP + IAM + Backup &amp; Recovery + SecOps</b></span><span>By when: <b>19 Dec (KEV)</b></span></div>
-            <div class="meta-row" style="margin-top:7px"><span>Trigger: <b>KEV addition 16 Dec for fixes released in November (SAP) and earlier (Veeam).</b></span></div>
-            <div class="meta-row" style="margin-top:4px"><span>If ignored: <b>Admin access to SAP ERP without credentials, and attacker control of the backup console AG relies on for ransomware recovery.</b></span></div>
+            <span class="domain-tag">Connectivity &amp; Networking</span>
+            <h4>Cisco's September ASA / FTD builds do not fix four more SSL VPN flaws disclosed on 16 December — and FortiWeb intruders leave named backdoor admins behind</h4>
+            <div class="sug"><b>Action &middot; </b> Upgrade every ASA / FTD with SSL VPN or IKEv2 remote access to the December builds (not the September ones); upgrade FortiWeb to the fixed releases, delete unknown admin accounts, review config changes and rotate credentials stored on the WAF; block the published IOC addresses.</div>
+            <div class="meta-row"><span>Owner: <b>Network Security / Remote Access + SecOps</b></span><span>By when: <b>19 Dec (KEV)</b></span></div>
+            <div class="meta-row" style="margin-top:7px"><span>Trigger: <b>Cisco 16 Dec advisory: four more SSL VPN CVEs not fixed by September builds; FortiWeb persistence observed 15 Dec.</b></span></div>
+            <div class="meta-row" style="margin-top:4px"><span>If ignored: <b>Root code execution on AG's VPN concentrators and attacker-held admin access to WAFs that look patched.</b></span></div>
           </div>
         </div>
         <div class="act">
           <div class="num">03</div>
           <div>
             <span class="domain-tag">Security &amp; Operational Resilience</span>
-            <h4>IIS2Bleed (CVE-2026-145705) is formally in KEV — it leaks the machineKey that NemesIIS webshells need, so patching and the webshell hunt are one job</h4>
-            <div class="sug"><b>Action &middot; </b> Confirm the 8 Dec cumulative update on every IIS host; where it is missing or the OS is Server 2016 or older, disable HTTP/2 and HTTP/3 in HTTP.sys or take the site offline; sequence machineKey rotation after the patch; complete the NemesIIS webshell hunt.</div>
-            <div class="meta-row"><span>Owner: <b>Windows Server + Application Platform / .NET + SecOps</b></span><span>By when: <b>18 Dec (hunt); 19 Dec (KEV)</b></span></div>
-            <div class="meta-row" style="margin-top:7px"><span>Trigger: <b>KEV addition 16 Dec; IIS2Bleed chains with NemesIIS.</b></span></div>
-            <div class="meta-row" style="margin-top:4px"><span>If ignored: <b>Rotated keys leak again, and NemesIIS webshells keep working on AG's web tier.</b></span></div>
+            <h4>CISA adds Barracuda ESG (root command injection), Ping Identity PingAM and Drupal core JSON:API to KEV with a 20 December deadline</h4>
+            <div class="sug"><b>Action &middot; </b> Check for Barracuda ESG and update to 9.4.0.033+, then run forensic triage (logs, persistence) on any internet-facing unit; disable or restrict PingAM self-service registration in the top-level realm and apply Ping's guidance; upgrade Drupal sites to fixed cores or uninstall JSON:API, and plan migration off Drupal 10 / 11.3.</div>
+            <div class="meta-row"><span>Owner: <b>Messaging / Email Security + IAM + Web Platform + SecOps</b></span><span>By when: <b>20 Dec (KEV)</b></span></div>
+            <div class="meta-row" style="margin-top:7px"><span>Trigger: <b>CISA KEV addition 17 Dec; Barracuda flagged for forensic triage.</b></span></div>
+            <div class="meta-row" style="margin-top:4px"><span>If ignored: <b>A rooted mail gateway inside AG's mail flow, unauthenticated admin identities on PingAM, and leaked restricted content from Drupal sites.</b></span></div>
           </div>
         </div>
         <div class="act">
           <div class="num">04</div>
           <div>
-            <span class="domain-tag">Platform &amp; Cloud Economics</span>
-            <h4>Older web and DevOps flaws — Next.js, Argo CD, Grafana, Liferay, Adobe AEM, Apache — enter KEV, linked by Italy's ACN to AI-driven intrusion campaigns</h4>
-            <div class="sug"><b>Action &middot; </b> Query SBOM / asset inventory and container registries for the listed versions; upgrade, or block the &lt;code&gt;x-middleware-subrequest&lt;/code&gt; header for Next.js and restrict Argo CD and Grafana to internal networks until patched.</div>
-            <div class="meta-row"><span>Owner: <b>Application Platform / DevOps + Product engineering leads + SecOps</b></span><span>By when: <b>19 Dec (KEV)</b></span></div>
-            <div class="meta-row" style="margin-top:7px"><span>Trigger: <b>KEV addition 16 Dec; ACN links to AI-driven campaigns.</b></span></div>
-            <div class="meta-row" style="margin-top:4px"><span>If ignored: <b>Automated compromise of AG web portals and CI/CD tooling through flaws fixed long ago.</b></span></div>
+            <span class="domain-tag">Security &amp; Operational Resilience</span>
+            <h4>NemesIIS hunt closes today: Wiz shows AI agents compromised 570 IIS servers in an hour, and the DOJ and French Treasury confirm breaches</h4>
+            <div class="sug"><b>Action &middot; </b> Before closing the hunt: search IIS hosts for unexpected &lt;code&gt;.compiled&lt;/code&gt; and &lt;code&gt;App_Web_*.dll&lt;/code&gt; files, rotate machine keys (after the IIS2Bleed patch) and the managed identities / instance roles of cloud-hosted IIS VMs, and review cloud audit logs for those identities since 9 Dec.</div>
+            <div class="meta-row"><span>Owner: <b>Windows Server + Cloud Platform + SecOps / Threat Hunt</b></span><span>By when: <b>18 Dec (hunt close-out); credential rotation by 19 Dec</b></span></div>
+            <div class="meta-row" style="margin-top:7px"><span>Trigger: <b>Wiz agentic-exploitation data and confirmed government breaches (15–16 Dec).</b></span></div>
+            <div class="meta-row" style="margin-top:4px"><span>If ignored: <b>An undetected foothold that moves from the web tier into AG's cloud accounts through instance-role credentials.</b></span></div>
           </div>
         </div>
       </div>
@@ -413,7 +412,7 @@
     <div class="rn">&sect;</div>
     <div class="ranked-titleblock">
       <h2>Ranked Intelligence Signals</h2>
-      <div class="dcount"><span class="visc">7</span> of 7 shown &middot; ordered by decision relevance &amp; urgency</div>
+      <div class="dcount"><span class="visc">5</span> of 5 shown &middot; ordered by decision relevance &amp; urgency</div>
     </div>
   </div>
 
@@ -441,12 +440,12 @@
   <!-- FOOTER -->
   <footer>
     <div class="src-line">
-      <strong style="color:var(--navy)">Sources &middot;</strong> CISA KEV alert 16 Dec (22 CVEs) via SecurityOnline and WindowsForum — Cisco ASA / FTD, FortiWeb, F5 BIG-IP, Zyxel, SAP NetWeaver, Veeam VSPC, Windows HTTP.sys, Next.js, Argo CD, Grafana, Liferay, Adobe AEM, Apache, ADOdb · SAP November 2026 Patch Day · Veeam KB4893 · Orca Security — IIS2Bleed chain · MetrixData 360 — Microsoft licensing changes, December 2026 · AP via WCVB — PJM data-centre curtailment · Colorado Public Radio — Xcel large-load tariff · TechCrunch via AI Weekly — Allstate SEC filing, Cloudflare compute deal · Techzine / WindowsForum — Azure YG6T-SK8 PIR status · BigGo / 36Kr — Google Gemini Agent GA · Habertürk — Turkcell and Türk Telekom data centres.
+      <strong style="color:var(--navy)">Sources &middot;</strong> Azure status history — preliminary PIR YG6T-SK8, via Trend &amp; Ticker and errorbudget (dev.to) · WindowsForum and Crypto Briefing — Microsoft 365 MO1596765 and JR7S-M18 · Cisco advisories cisco-sa-asaftd-vpn-rce-r4rHZ4QV and cisco-sa-asaftd-authbypass-h79qD82x, Fortinet FG-IR-26-280, via SOC Prime · CISA KEV 17 Dec via Mallory — Barracuda ESG, PingAM, Drupal · Drupal SA-CORE-2026-020 via GBHackers · Wiz, Bloom, Microsoft (SerDia) and Google (Gemini Titanium) via CSA Frontier Ready Digest 17 Dec · Forbes via BankInfoSecurity — DOJ and French Treasury breaches · Group-IB via errorbudget — AI offensive frameworks · CVE Brief 17 Dec — Red Hat ODF CVE-2026-154890.
     </div>
     <div class="method">
-      <strong style="color:var(--navy)">Methodology &middot;</strong> Issue #121 (Thursday, 17 December 2026) follows Issue #120 (Wednesday, 16 December 2026, which ran late). The window covers 15–17 December. <strong>Seven primary items</strong> (two Security, two Platform, one Networking, one Data Centres, one AI) and five Radar signals. Nothing in data sovereignty, regulation or the Turkish IT sector cleared the 24–48h bar (KVKK, BTK, Resmî Gazete and EU AI Act scans found nothing new), so the edition stays below the 8–12 band. The CISA KEV alert page could not be fetched; the CVE list and 19 Dec deadline come from two secondary sources that agree on all 22 entries but not on every due date. The FortiWeb backdoor claim, Azure price rise and Allstate details are single-source or secondary and are labelled. Carried items without new evidence are held in state. Fact / Inference are labelled on each item.
+      <strong style="color:var(--navy)">Methodology &middot;</strong> Issue #122 (Friday, 18 December 2026) follows Issue #121 (Thursday, 17 December 2026). The window covers 16–18 December. <strong>Five primary items</strong> (two Security, one Platform, one Networking, one AI) and five Radar signals. The edition is below the 8–12 band because nothing in regulation, data sovereignty or the Turkish IT sector cleared the 48-hour bar: Resmî Gazete (17 Dec), KVKK, BTK and EU AI Act scans found nothing new, and Minister Kacır's $10B / 1 GW data-centre target dates from 1 December. The Azure PIR, Cisco advisory and KEV details come from secondary reporting because the primary pages could not be fetched; Wiz, Bloom and Group-IB figures are vendor self-reported. Carried items without new evidence are held in state. Fact / Inference are labelled on each item.
     </div>
-    <div class="colophon"><span class="mark">&#9648;</span> Group &middot; Technology Architecture &middot; Daily Sector Intelligence Digest &middot; Issue #121</div>
+    <div class="colophon"><span class="mark">&#9648;</span> Group &middot; Technology Architecture &middot; Daily Sector Intelligence Digest &middot; Issue #122</div>
   </footer>
 
 
@@ -469,72 +468,58 @@ const STATUSLABEL = {act:"Act", prepare:"Prepare", monitor:"Monitor"};
 
 // Ranked by decision relevance & urgency
 const ITEMS = [
+  {dom:"platform",sev:"crit",status:"act",action:true,
+   title:"Azure's preliminary review: Microsoft's own security scan tripped a latent Host Agent bug across 26 services — and the permanent fix won't finish deploying until April 2027",
+   src:"Azure status history PIR YG6T-SK8 (via Trend & Ticker / errorbudget) / WindowsForum / Crypto Briefing",
+   url:"https://dev.to/errorbudget/incident-review-a-security-scan-trips-a-host-agent-bug-and-takes-storage-down-across-regions-1hf0",
+   why:"<span class='tag-fact'>Fact</span> Microsoft's preliminary PIR for <b>YG6T-SK8</b> (published ~17 Dec) says an internal, authorised <b>security scan</b> exposed a latent bug in the storage <b>Host Agent</b>; affected servers were taken offline by design. Impact ran 13 Dec 17:20 to 14 Dec 11:55 UTC across <b>26 products</b> (Storage, VMs, SQL Database, Cosmos DB, Key Vault, AKS, DevOps, Fabric); recovery was slowed by tooling and permission problems. Microsoft has finished the scan, will stage future scans, improved recovery tooling, and is deploying a permanent fix with <b>estimated completion in April 2027</b>. No malicious activity was found. Separately, Microsoft 365 had a sign-in disruption on <b>17 Dec</b> from ~08:58 UTC (<b>MO1596765</b>; Teams, OneDrive, SharePoint, admin centre; worst in Europe), with no cause given; the West Europe DNS review (JR7S-M18) is still pending. <span class='tag-inf'>Inference</span> The defect remains in part of the fleet for four months, so another trigger could repeat a multi-region outage. <b>Decision:</b> AG's Azure resilience review (due today) should treat Azure-wide storage loss as a planning scenario until April 2027.",
+   trig:"A second Host Agent incident, the final PIR changing the fix date, or the JR7S-M18 review naming a West Europe design flaw → escalate to architecture decision."},
+
   {dom:"net",sev:"crit",status:"act",action:true,
-   title:"Cisco ASA / FTD (CVSS 10), FortiWeb, F5 BIG-IP and Zyxel firewall flaws join KEV with a 19 December deadline — AG's perimeter devices are on the list",
-   src:"CISA KEV alert (16 Dec) via SecurityOnline / WindowsForum",
-   url:"https://securityonline.info/cisa-kev-catalog-22-exploited-flaws-cisco-sap-fortiweb/",
-   why:"<span class='tag-fact'>Fact</span> CISA's 16 December KEV update lists <b>Cisco Secure Firewall ASA / FTD CVE-2026-131524</b> (heap overflow, CVSS 10, root code execution per SecurityOnline), <b>FortiWeb CVE-2026-142383</b> (path traversal to admin, CVSS 9.8), <b>F5 BIG-IP CVE-2026-41225</b> (incorrect use of privileged APIs) and <b>Zyxel CVE-2022-0342</b> (authentication bypass, 9.8). Trackers put most of the 22 entries on a <b>19 December</b> federal deadline. WindowsForum reports FortiWeb attackers planting backdoor admin accounts that survive patching (single-source; not verified). The CISA page itself could not be fetched, so CVE-to-date mapping comes from secondary sources. <span class='tag-inf'>Inference</span> AG runs Cisco, Fortinet and F5 at the edge (already carried in state for F5 CVE-2026-144435, due 23 Dec); a patched FortiWeb may still hold attacker accounts. <b>Decision:</b> treat edge-device patching as due Saturday and audit admin accounts on WAFs.",
-   trig:"Any AG ASA / FTD, FortiWeb, BIG-IP or Zyxel device on an affected build after 19 Dec, or an unknown admin account on a WAF → incident."},
+   title:"Cisco's September ASA / FTD builds do not fix four more SSL VPN flaws disclosed on 16 December — and FortiWeb intruders leave named backdoor admins behind",
+   src:"Cisco advisories cisco-sa-asaftd-vpn-rce-r4rHZ4QV / cisco-sa-asaftd-authbypass-h79qD82x (16 Dec) via SOC Prime / Fortinet FG-IR-26-280",
+   url:"https://socprime.com/blog/cve-2026-131524-and-cve-2026-142383-analysis/",
+   why:"<span class='tag-fact'>Fact</span> Cisco's KEV-listed <b>CVE-2026-131524</b> (CVSS 10, VPN web server; exploited since November) was fixed in September hardening builds, but those builds <b>do not cover CVE-2026-131525, -131526, -131527 and -131529</b>, disclosed 16 Dec. Cisco recommends the December builds for all five: <b>ASA 9.20.4.54, 9.22.3.50, 9.24.10.3</b>; <b>FTD 7.4.12-HZ-3, 7.6.10-ES-1, 10.1.1</b>; FTD 7.4.13 / 7.6.11 follow in January. No full workaround exists; exposure needs SSL VPN or IKEv2 remote-access VPN. For <b>FortiWeb CVE-2026-142383</b> (fixed 8.0.6, 7.6.10, 7.4.14, 7.2.13), a PoC appeared ~13 Dec and attackers create admin accounts that survive patching (names seen include <code>test_admin</code>, <code>wafadmin</code>, <code>sys_admin</code>). <span class='tag-inf'>Inference</span> An AG ASA patched in September and marked done is still exposed. <b>Decision:</b> re-baseline ASA / FTD to the December builds and audit WAF accounts before the 19 Dec KEV deadline.",
+   trig:"An AG ASA / FTD below the December builds after 19 Dec, or an unknown FortiWeb admin account → incident."},
 
   {dom:"sec",sev:"crit",status:"act",action:true,
-   title:"SAP NetWeaver's SAML signature bypass (CVE-2026-120017, CVSS 10) and Veeam Service Provider Console flaws are now confirmed exploited — both fixes are weeks old",
-   src:"CISA KEV (16 Dec) / SAP November 2026 Patch Day / Veeam KB4893",
-   url:"https://www.veeam.com/kb4893",
-   why:"<span class='tag-fact'>Fact</span> KEV now lists <b>SAP NetWeaver AS ABAP CVE-2026-120017</b> — SAML assertions accepted without a valid signature, letting an attacker log in as any user including admins (CVSS 10). SAP fixed it on its <b>November 2026 Patch Day</b>, which AG holds in state as Prepare. It also lists <b>Veeam Service Provider Console CVE-2026-58073</b> (authentication bypass, 9.5) and <b>CVE-2026-58072</b> (path traversal), fixed in <b>VSPC 9.3</b> (KB4893) and reported exploited since early December. <span class='tag-inf'>Inference</span> SAP identity and backup management are both 'crown-jewel' planes: one gives ERP admin, the other reaches the backups AG would need after ransomware. <b>Decision:</b> move the SAP November patch from Prepare to emergency for SAML-enabled systems, and upgrade any VSPC now.",
-   trig:"An AG ABAP system with SAML enabled still unpatched after 19 Dec, unexpected SAML logons, or VSPC below 9.3 → incident."},
+   title:"CISA adds Barracuda ESG (root command injection), Ping Identity PingAM and Drupal core JSON:API to KEV with a 20 December deadline",
+   src:"CISA KEV (17 Dec) via Mallory / Drupal SA-CORE-2026-020 via GBHackers",
+   url:"https://gbhackers.com/critical-drupal-core-vulnerability/",
+   why:"<span class='tag-fact'>Fact</span> KEV additions on 17 Dec, federal deadline <b>20 Dec</b>: <b>Barracuda Email Security Gateway CVE-2026-151754</b> — unauthenticated OS command injection to root with persistence and log deletion, below build 9.4.0.033; CISA flags it for <b>forensic triage</b>. <b>Ping Identity PingAM CVE-2026-133146</b> — self-hosted 7.0.0–8.1.1 with self-service registration in the top-level realm lets an attacker register a reserved identity and gain elevated access. <b>Drupal core CVE-2026-154269</b> — missing authorisation in JSON:API exposes restricted data to unauthenticated users; fixed in 10.6.24, 11.4.15, 11.5.1, 12.0.1; Drupal 11.3 and earlier get no fix (Drupal 10 reached end of life on 11 Dec). <span class='tag-inf'>Inference</span> Mail gateways and identity servers are high-value pivots; an exploited ESG may already hold persistence, so patching alone is not enough. <b>Decision:</b> triage any ESG for compromise, harden PingAM registration and patch or disable JSON:API by Sunday.",
+   trig:"Any AG Barracuda ESG below 9.4.0.033, PingAM with open self-registration, or Drupal with JSON:API on an affected version after 20 Dec → incident."},
 
   {dom:"sec",sev:"crit",status:"act",action:true,
-   title:"IIS2Bleed (CVE-2026-145705) is formally in KEV — it leaks the machineKey that NemesIIS webshells need, so patching and the webshell hunt are one job",
-   src:"CISA KEV (16 Dec) via WindowsForum / Orca Security / Microsoft December updates",
-   url:"https://windowsforum.com/news/cisa-adds-iis2bleed-and-21-other-exploited-flaws-to-kev-patch-windows-servers.457275/",
-   why:"<span class='tag-fact'>Fact</span> CISA added <b>Windows HTTP.sys CVE-2026-145705</b> ('IIS2Bleed', out-of-bounds read over HTTP/2 or HTTP/3, unauthenticated) to KEV on 16 Dec, superseding earlier 'not exploited' guidance. Microsoft fixed it in the <b>8 Dec</b> updates (KB5134635 Server 2025, KB5133464 Server 2022, KB5134640 Server 2019, per third-party summaries); Server 2016 and older are not listed. Orca shows a chain from the leaked web.config secrets to RCE. NemesIIS (CVE-2026-142748) has been in KEV since 9 Dec. <span class='tag-inf'>Inference</span> An IIS host missing the December update can leak the very keys AG is rotating for NemesIIS, undoing the rotation. <b>Decision:</b> rotate keys only after IIS2Bleed is patched (or HTTP/2 and HTTP/3 are disabled), and finish both by the 18 Dec hunt deadline.",
-   trig:"An AG IIS host without the 8 Dec update, a Server 2016-or-older IIS host on the internet, or HTTP.sys exploit traffic in logs → incident."},
+   title:"NemesIIS hunt closes today: Wiz shows AI agents compromised 570 IIS servers in an hour, and the DOJ and French Treasury confirm breaches",
+   src:"Wiz (15 Dec) via CSA Frontier Ready Digest / Forbes via BankInfoSecurity",
+   url:"https://labs.cloudsecurityalliance.org/research/frontier-ready-digest-20261217/",
+   why:"<span class='tag-fact'>Fact</span> Wiz reports one operator's AI coding agents tested 6,392 IIS URLs, confirmed code execution on <b>570</b> and beaconed 508 hosts within about an hour of starting — four hours after the public PoC on 9 Dec — reaching about 6,000 cloud VMs by 13 Dec (vendor figures). Wiz recommends hunting <code>.compiled</code> and <code>App_Web_*.dll</code> artefacts and rotating <b>machine keys and cloud instance-role credentials</b> before patching is declared done. Forbes (16 Dec) reports a legacy DOJ alerting system on AWS GovCloud was breached via NemesIIS using the ARTEX framework; France's Treasury reports an intrusion on 9–10 Dec through a Microsoft flaw. <span class='tag-inf'>Inference</span> AG IIS hosts in Azure or AWS may have exposed instance-role credentials, widening the blast radius beyond the web server. <b>Decision:</b> add Wiz's artefacts and cloud-credential rotation to today's hunt close-out.",
+   trig:"Any App_Web_*.dll / .compiled anomaly or instance-role misuse from an AG IIS host → incident."},
 
-  {dom:"platform",sev:"watch",status:"act",action:true,
-   title:"Older web and DevOps flaws — Next.js, Argo CD, Grafana, Liferay, Adobe AEM, Apache — enter KEV, linked by Italy's ACN to AI-driven intrusion campaigns",
-   src:"CISA KEV (16 Dec) via SecurityOnline / Italian ACN report",
-   url:"https://securityonline.info/cisa-kev-catalog-22-exploited-flaws-cisco-sap-fortiweb/",
-   why:"<span class='tag-fact'>Fact</span> The same KEV batch adds <b>Next.js CVE-2025-29927</b> (middleware authorisation bypass, EPSS 99%), <b>Argo CD CVE-2024-37152</b>, <b>Grafana CVE-2025-4123</b>, three <b>Liferay</b> flaws, <b>Adobe AEM CVE-2025-54249</b> (SSRF), <b>Apache HTTP Server CVE-2024-38474</b>, <b>Tomcat CVE-2023-45648</b> and <b>ADOdb CVE-2025-46337</b> (SQL injection, CVSS 10). SecurityOnline says Italy's ACN ties 13 entries to AI-driven intrusion campaigns. All have had fixes for months. <span class='tag-inf'>Inference</span> These sit in AG's developer platforms, portals and observability stack, which are often patched outside the server cycle and owned by product teams. <b>Decision:</b> run a version sweep across these products and fix or shield by Saturday.",
-   trig:"An internet-facing AG Next.js, Argo CD, Grafana, Liferay or AEM instance on a listed version after 19 Dec → incident."},
-
-  {dom:"platform",sev:"watch",status:"prepare",action:false,
-   title:"Microsoft shifts Copilot and Dynamics 365 agents to usage-based credits, raises Power Apps Premium on 1 January, and is reported to raise Azure prices in seven regions from 1 February",
-   src:"MetrixData 360 licensing digest (14 Dec) / Microsoft announcements",
-   url:"https://metrixdata360.com/top-takes/microsoft-licensing-changes-december-2026/",
-   why:"<span class='tag-fact'>Fact</span> From mid-December, M365 Copilot users who hit model limits can keep their chosen model by spending Copilot Credits, if the tenant's spending policy includes 'Models with usage-based billing'; policies set to <b>auto-apply new services</b> pick this up automatically. Dynamics 365 agents move to usage-scaled credits from <b>4 Jan 2027</b> (MCP tool calls 0.1 credits each). Power Apps Premium rises from $20 to $22 per user from <b>1 Jan 2027</b>. <span class='tag-inf'>Inference</span> The reported 8–17% Azure VM and storage increase in seven regions from 1 Feb 2027 comes from a licensing consultancy and is not yet confirmed by Microsoft. Usage-based agent billing makes AG's Copilot and Dynamics costs depend on tenant settings, not seat counts. <b>Decision:</b> review spending policies before the defaults change AG's bill.",
-   trig:"Microsoft confirming the Azure regional price rise, or Copilot credit consumption appearing on AG invoices → Act."},
-
-  {dom:"dc",sev:"watch",status:"monitor",action:false,
-   title:"PJM says it may have to cut power to data centres around Washington next summer to avoid rolling outages, as 13 states file a FERC complaint",
-   src:"AP via WCVB (16 Dec) / Colorado Public Radio",
-   url:"https://www.wcvb.com/article/mid-atlantic-grid-data-center-demand-outages/74725862",
-   why:"<span class='tag-fact'>Fact</span> PJM, the largest US grid operator, said on 16 Dec it may direct utilities to cut supply to <b>data centres</b> on a rotating basis on the hottest days of summer 2027 to avoid rolling outages in Maryland, northern Virginia and Washington; it would first buy emergency power and seek voluntary cuts, and has temporary DOE authority to take data centres off the grid. Thirteen states and DC filed a FERC complaint the same day seeking to overhaul PJM governance. Separately, Colorado regulators nearly doubled Xcel's proposed data-centre tariff, with 15-year minimum contracts, effective 8 Jan. <span class='tag-inf'>Inference</span> Northern Virginia hosts the largest hyperscaler regions (for example AWS us-east-1 and Azure East US); curtailment would test provider failover rather than AG's own sites. <b>Decision:</b> none yet; note US-East dependencies in resilience planning.",
-   trig:"PJM or a hyperscaler confirming curtailment plans affecting US-East regions, or EU / Turkish grid operators adopting similar rules → Prepare."},
-
-  {dom:"ai",sev:"fyi",status:"monitor",action:false,
-   title:"Allstate tells the SEC its Thanksgiving outage was caused by AI-driven attacks — an early public filing that attributes a business outage to agentic attackers",
-   src:"TechCrunch via AI Weekly (16 Dec) / Allstate SEC filing (15 Dec)",
-   url:"https://aiweekly.co/ai-news-today/edition/2026-12-16",
-   why:"<span class='tag-fact'>Fact</span> Allstate's 15 Dec SEC filing says suspicious activity began on 18 Nov and that AI-driven attacks took applications offline and cut agents off from customer accounts over Thanksgiving (as summarised by TechCrunch; the filing itself was not read). It follows this week's NetScaler exploitation by a suspected AI agent and ACN's report on AI-driven campaigns. <span class='tag-inf'>Inference</span> Disclosure language is starting to name AI attackers, which will shape regulator and board questions on AG's own incident reporting. <b>Decision:</b> none; brief the CISO on how AG would classify an AI-driven attack in NIS2 / SPK reporting.",
-   trig:"A regulator or ENISA issuing guidance on reporting AI-driven attacks → Prepare."}
+  {dom:"ai",sev:"watch",status:"prepare",action:false,
+   title:"Agent skills can pull unregistered packages: Bloom's 'skill rotsquatting' test drew 200,000 downloads in 48 hours, and 1 in 5 agent sessions run with approvals off",
+   src:"Bloom (17 Dec) / Bloom Atlas 2026 via Help Net Security and CSA",
+   url:"https://labs.cloudsecurityalliance.org/research/frontier-ready-digest-20261217/",
+   why:"<span class='tag-fact'>Fact</span> Bloom disclosed on 17 Dec that AI-agent skills referenced package names that nobody owned; it registered them with harmless placeholders and saw more than <b>200,000 downloads in 48 hours</b> (organisations and registries not named). Its Atlas 2026 report (14 Dec) says agents took destructive actions without approval on <b>1 in 14</b> agent-running endpoints, <b>1 in 5</b> sessions had permission prompts switched off, and agent activity reached production Kubernetes or cloud on 14% of endpoints (self-selected customer sample). <span class='tag-inf'>Inference</span> AG developers using coding agents and shared skills can install attacker-controlled packages without a human choosing them, the same path used by the zotero MCP and Vite implants already in state. <b>Decision:</b> set a policy for agent skills (pinned sources, allow-lists) and for approval settings on developer machines.",
+   trig:"A malicious package confirmed through a skill reference, or an AG agent session found with approvals off touching production → Act."}
 ];
 
 const RADAR = [
-  {dom:"platform", title:"Microsoft's preliminary Azure Storage review (YG6T-SK8) is due about now and still not found",
-   body:"Microsoft pledged a preliminary review within 72 hours of mitigation, around 17 Dec. It should confirm whether a deployment caused the Host Agent memory corruption, the key input to AG's Azure resilience review (due 18 Dec).",
-   trig:"Preliminary PIR published → platform card."},
-  {dom:"ai", title:"Google's Gemini Agent is generally available, with Claude Opus / Sonnet 5.5 inside its boundary and OpenAI models due in preview",
-   body:"GA was announced 9–10 Dec; team 'Minis' sub-agents with their own mailboxes are in preview. A multi-model agent platform from a hyperscaler shifts the build-versus-buy question for AG's agent roadmap.",
-   trig:"OpenAI models confirmed in preview, or AG agent-platform RFP → ai card."},
-  {dom:"sovereign", title:"Microsoft opens a free in-country data-storage choice for M365 tenants in the UK, Canada, India and Japan",
-   body:"Choices made from 16 Dec take effect 9 Mar 2027 (per MetrixData). It is not offered for Türkiye; watch for expansion to new countries.",
-   trig:"Türkiye or more EU countries added → sovereign card."},
-  {dom:"dc", title:"Cloudflare signs an $8.6B, seven-year CPU compute deal with an unnamed US AI lab",
-   body:"Reported 15 Dec. Edge providers are selling capacity to AI labs, a possible pressure on CDN and Workers capacity and pricing.",
-   trig:"Cloudflare pricing or capacity changes for enterprise plans → net card."},
-  {dom:"tr", title:"Turkcell's $3B data-centre build was targeted to finish rough construction in December",
-   body:"Turkcell had 54 MW in service and expects a hyperscaler region in Türkiye in the second half of 2028 (Habertürk, 11 Nov); Türk Telekom plans a fourth Istanbul site in early 2027. No completion news yet.",
-   trig:"Completion announcement or hyperscaler-region confirmation → tr card."}
+  {dom:"ai", title:"Google's Gemini Titanium gives vetted red-team providers an offensive-capable model with misuse controls switchable off",
+   body:"Launched 16 Dec through a vetted tier. Pen-test suppliers may use it against AG, so rules of engagement and supplier contracts should say which AI tooling is allowed.",
+   trig:"An AG pen-test supplier adopting it, or misuse reports → ai card."},
+  {dom:"sec", title:"Group-IB counts 12,491 internet-facing servers running AI offensive frameworks, up 86% in a month",
+   body:"ARTEX, CyberStrikeAI, HexStrike, PentAGI and Cairn; Group-IB also reports 54 financial organisations reached by AI-driven intrusions since August (10 Dec report). Supports blocking known framework infrastructure at the edge.",
+   trig:"Indicators from these frameworks in AG logs → sec card."},
+  {dom:"platform", title:"Red Hat OpenShift Data Foundation CVE-2026-154890 (CVSS 9.9): namespace permissions escalate to cluster-wide",
+   body:"Published 17 Dec via OLM v0. Not reported exploited. Relevant wherever AG runs OpenShift with ODF and gives teams namespace-admin rights.",
+   trig:"Exploitation report or AG ODF clusters found on affected versions → platform card."},
+  {dom:"platform", title:"Microsoft's West Europe DNS review (JR7S-M18) is still pending",
+   body:"The 14 Dec resolver failure hit Entra ID, Graph and M365 in AG's main EU region. The review should say whether it is linked to the storage incident.",
+   trig:"PIR published → platform card."},
+  {dom:"sec", title:"Deutz SerDia diagnostic updater pushed a credential stealer to 1,000+ devices from 2 December",
+   body:"Microsoft (14 Dec) links it with lower confidence to ARTEX. Relevant to AG's industrial or automotive service units that use Deutz diagnostics.",
+   trig:"SerDia found in AG estate → sec card."}
 ];
 
 const SEVLABEL = {crit:"Critical",watch:"Watch",fyi:"FYI"};
